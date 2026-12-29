@@ -1,0 +1,15 @@
+# Projeto isolado do capítulo 11 modernizado.
+# Não altera o livro principal. Para ver: quarto preview chapter11.qmd
+project:
+  type: default
+format:
+  html:
+    theme: cosmo
+    toc: true
+    toc-depth: 3
+    number-sections: true
+    embed-resources: true
+    lang: pt-BR
+    lightbox: auto
+execute:
+  freeze: false
