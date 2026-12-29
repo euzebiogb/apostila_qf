@@ -1,0 +1,1116 @@
+# Fármacos Colinérgicos {#sec-colinergicos}
+
+```{=html}
+<link rel="stylesheet" href="assets/interativos.css">
+<script src="assets/interativos.js"></script>
+```
+
+```{python}
+#| include: false
+from molviz import *   # padrão único de visualização do livro
+```
+
+::: {.callout-tip title="Como estudar este capítulo" icon=false}
+Cada fármaco é contado em quatro camadas, sempre com a mesma cor de caixa:
+
+* 📜 **História** — de onde veio a molécula e que problema ela resolvia;
+* ⚛️ **Nível atômico** — quais átomos do fármaco conversam com quais átomos do alvo;
+* 🧪 **SAR** — o que muda quando mudamos a estrutura;
+* ⚠️ **Estrutura → efeito adverso** — por que a molécula também faz o que não queremos.
+
+As figuras 3D seguem um único padrão em todo o livro: **proteína em cinza**, **ligante com carbonos laranja**, **resíduos do sítio com carbonos azul‑petróleo** e interações em tracejado (amarelo = ligação de H, azul = interação iônica, verde = cátion–π, magenta = π–π). Os quadros "✍️ Teste rápido" corrigem na hora; o placar fica no canto da página.
+:::
+
+**Objetivos de aprendizagem.** Ao final, você deverá ser capaz de: (1) relacionar cada etapa da neurotransmissão colinérgica a um ponto de intervenção farmacológica; (2) descrever, em nível de resíduos, o reconhecimento da acetilcolina por receptores e pela acetilcolinesterase; (3) aplicar as regras de SAR de agonistas, inibidores de AChE e antagonistas; (4) prever efeitos adversos a partir da estrutura química (carga, lipofilia, grupos lábeis, semelhança com a ACh).
+
+## O sistema nervoso parassimpático e a acetilcolina
+
+Nenhum outro sistema de mamíferos ou neurotransmissor foi estudado tão exaustivamente quanto o sistema nervoso parassimpático e a acetilcolina (ACh). A ACh é liberada por fibras pré e pós‑ganglionares parassimpáticas, por fibras pré‑ganglionares simpáticas e por algumas pós‑ganglionares simpáticas (glândulas sudoríparas), pelo neurônio motor somático e por várias vias do SNC (@fig-ache-local). Os receptores que a reconhecem são classificados em **muscarínicos** ou **nicotínicos**, conforme respondam aos alcaloides muscarina ou nicotina.
+
+![Vias neuronais dos sistemas nervoso somático e autônomo, destacando a atuação da acetilcolina (ACh), seus receptores nicotínicos (nAChR) e muscarínicos (mAChR), além da noradrenalina (NE) e seus receptores adrenérgicos.](../ache_local.png){#fig-ache-local width="100%"}
+
+* **Somático:** o neurônio motor libera ACh sobre nAChR musculares → contração voluntária.
+* **Parassimpático:** ACh em nAChR ganglionares e, depois, em mAChR dos órgãos‑alvo → bradicardia, aumento da motilidade gastrointestinal, miose, secreção.
+* **Simpático:** ACh em nAChR ganglionares; o neurônio pós‑ganglionar libera noradrenalina sobre receptores α e β.
+
+```{python}
+#| label: fig-ach
+#| fig-cap: "Acetilcolina com seus três elementos farmacofóricos: o amônio quaternário (cátion permanente), o oxigênio carbonílico/éster (aceptor de ligação de H) e o próprio éster, o ponto fraco da molécula. Este é o código de cores 2D usado em todo o livro."
+#| echo: false
+estrutura2d("CC(=O)OCC[N+](C)(C)C", "acetilcolina",
+            papeis={"labil": "[CX3](=O)[OX2]", "cation": "[N+](C)(C)C", "aceptor": "[OX1]=[CX3]"})
+```
+
+Compostos que estimulam o parassimpático são **colinomiméticos** (parassimpaticomiméticos): agonistas diretos dos receptores ou **inibidores da acetilcolinesterase** (AChE). Compostos com afinidade, mas sem atividade intrínseca, são **antagonistas** (anticolinérgicos, parassimpaticolíticos).
+
+### Fisiologia é farmacologia: preveja antes de ler
+
+Compreender o SNA é prever efeitos: um agonista muscarínico reproduz o parassimpático; um antagonista deixa o simpático "sozinho". Antes de olhar a @fig-locais, tente preencher a tabela abaixo e clique nas células para conferir.
+
+::: {.revelar}
+| Órgão / função | Agonista muscarínico | Antagonista muscarínico |
+|---|---|---|
+| Pupila (esfíncter da íris, M₃) | Miose | Midríase (e cicloplegia) |
+| Coração (nó sinoatrial, M₂) | Bradicardia | Taquicardia |
+| Brônquios (M₃) | Broncoconstrição e secreção | Broncodilatação, secreção espessa |
+| Glândulas salivares e sudoríparas (M₃) | Salivação, sudorese | Boca seca, pele quente e seca |
+| Trato gastrointestinal (M₃/M₂) | Cólica, diarreia | Constipação |
+| Bexiga – detrusor (M₃) | Micção | Retenção urinária |
+| SNC (M₁) | — (depende de penetrar a BHE) | Confusão, delirium (aminas terciárias) |
+:::
+
+Repare que a coluna da esquerda resume os efeitos adversos de colinomiméticos (o mnemônico em inglês **SLUDGE**: *salivation, lacrimation, urination, defecation, GI distress, emesis*) e a da direita, os de anticolinérgicos ("seco como um osso, vermelho como beterraba, cego como um morcego, quente como uma lebre, louco como um chapeleiro"). **Efeito terapêutico e efeito adverso são a mesma farmacologia em órgãos diferentes** — a seletividade é que os separa, e seletividade é estrutura química.
+
+![Ações opostas e complementares do parassimpático e do simpático sobre os órgãos‑alvo.](../locais.png){#fig-locais width="100%"}
+
+## A descoberta da neurotransmissão química
+
+::: {.callout-note .historia title="📜 Dale, Loewi e o 'Vagusstoff'" icon=false}
+**1914 — Henry Dale.** Estudando um extrato de esporão‑do‑centeio (*ergot*) contaminado, sem que soubesse, por acetilcolina, Dale observou que ésteres de colina reproduziam ora os efeitos da **muscarina** (do cogumelo *Amanita muscaria*), ora os da **nicotina** (@fig-musnic). O químico Arthur Ewins isolou a ACh do extrato. Dale cunhou o termo *parassimpaticomimético* e, ao notar que o efeito era fugaz, previu a existência de uma esterase tecidual — a AChE, caracterizada duas décadas depois.
+
+**1921 — Otto Loewi.** Segundo o próprio Loewi, o desenho do experimento lhe veio em sonho na noite de Páscoa. Ele estimulou o vago de um coração de rã isolado e transferiu o líquido de perfusão para um segundo coração, que também desacelerou (@fig-loewi). A substância responsável, o *Vagusstoff*, foi identificada como acetilcolina em 1926 (Loewi e Navratil), que também mostraram que a fisostigmina protegia o *Vagusstoff* da degradação. Dale e Loewi dividiram o Nobel de 1936.
+:::
+
+![Estruturas da muscarina e da nicotina: os dois alcaloides que deram nome às duas famílias de receptores.](../mus_nic.png){#fig-musnic width="80%"}
+
+![Esquema do experimento de Loewi com dois corações de rã: o líquido que banhava o coração estimulado pelo vago desacelerou o segundo coração, provando a comunicação química.](../loewi.png){#fig-loewi width="55%"}
+
+### Por que a própria acetilcolina não é um bom fármaco
+
+1. **Falta de seletividade:** ativa todos os mAChR e nAChR ao mesmo tempo.
+2. **Má absorção:** é um amônio quaternário — carga permanente, logo baixíssima difusão passiva através de membranas.
+3. **Rápida degradação:** o éster é hidrolisado em meio ácido e por esterases (AChE e butirilcolinesterase plasmática) (@fig-ace-bre).
+
+![Hidrólise da acetilcolina em ácido acético e colina.](../ach_bre.png){#fig-ace-bre width="80%"}
+
+Toda a química medicinal colinérgica deste capítulo é uma resposta a esses três problemas.
+
+::: {.quiz data-resposta="3"}
+O experimento de Loewi (1921) foi decisivo porque demonstrou que:
+
+- a acetilcolina é hidrolisada por uma esterase
+- existem dois tipos de receptores colinérgicos
+- o sinal do nervo vago pode ser transferido por uma substância química em solução
+- a nicotina e a muscarina têm efeitos opostos
+
+::: {.quiz-exp}
+O segundo coração desacelerou **sem estímulo nervoso**, apenas pelo líquido transferido: a comunicação era química. A existência da esterase foi uma *previsão* de Dale, e a dicotomia muscarínico/nicotínico veio das observações de Dale de 1914.
+:::
+:::
+
+## Receptores colinérgicos: da hipótese à estrutura atômica
+
+Por décadas os receptores foram uma abstração deduzida de curvas dose‑resposta e de estudos de SAR. A ligação de radioligantes nos anos 1970, a purificação do nAChR do órgão elétrico de *Torpedo* (o primeiro receptor de neurotransmissor isolado) e a clonagem dos cinco genes muscarínicos nos anos 1980 transformaram o conceito em proteína. A partir de 2012, estruturas cristalográficas e de crio‑EM dos receptores M₂ e M₃ permitiram, finalmente, olhar os átomos que reconhecem a ACh.
+
+### Receptores muscarínicos (M₁–M₅): GPCRs
+
+Os mAChRs são receptores acoplados à proteína G (classe A), com sete hélices transmembrana. Dois grupos, conforme a proteína G:
+
+| Subtipo | Proteína G | Via | Localização e papel principais |
+|---|---|---|---|
+| **M₁** "neural" | G~q/11~ | ↑ PLC → IP₃/DAG → ↑ Ca²⁺, PKC | Córtex, hipocampo, gânglios; memória (alvo pró‑cognitivo) |
+| **M₂** "cardíaco" | G~i/o~ | ↓ adenilil ciclase → ↓ cAMP; βγ abre canais GIRK (K⁺) | Nó SA e AV; autorreceptor pré‑sináptico |
+| **M₃** "glandular/músculo liso" | G~q/11~ | ↑ PLC → ↑ Ca²⁺ | Brônquios, bexiga, TGI, glândulas, íris, endotélio (NO) |
+| **M₄** | G~i/o~ | ↓ cAMP | Estriado; modula dopamina (alvo antipsicótico) |
+| **M₅** | G~q/11~ | ↑ PLC | Substância negra/ATV; pouco caracterizado |
+
+![Vias de sinalização dos receptores muscarínicos: M₁/M₃/M₅ via Gq–PLC; M₂/M₄ via Gi–adenilil ciclase. Fonte: Int. J. Mol. Sci. 2024, 25, 7560.](../muscarinic.png){#fig-mus width="100%"}
+
+Em vez de decorar a tabela, explore: escolha um subtipo e siga a cadeia que vai da proteína G
+até o efeito adverso que você vai ver no paciente.
+
+```{python}
+#| echo: false
+explorador_subtipos([
+ dict(nome="M₁", cor="#1f5fbf",
+      cadeia=["M₁", "Gq/11", "PLC → IP₃ + DAG", "↑ Ca²⁺ e PKC", "excitação neuronal"],
+      onde="Córtex, hipocampo, gânglios autonômicos e células parietais do estômago.",
+      efeito="Facilita a transmissão no gânglio, participa de memória e aprendizado e estimula a secreção ácida gástrica.",
+      farmacos="Pirenzepina (antagonista, úlcera péptica); xanomelina (agonista M₁/M₄, esquizofrenia); os inibidores de AChE agem indiretamente aqui.",
+      adverso="Bloquear M₁ no SNC é a origem da confusão, do déficit de memória e do delirium dos anticolinérgicos em idosos — a 'carga anticolinérgica'."),
+ dict(nome="M₂", cor="#c62828",
+      cadeia=["M₂", "Gi/o", "↓ adenilil ciclase", "↓ cAMP e abertura de GIRK (K⁺)", "hiperpolarização"],
+      onde="Nó sinoatrial e atrioventricular, músculo liso e terminais pré‑sinápticos (autorreceptor).",
+      efeito="Reduz frequência e velocidade de condução cardíaca; no terminal pré‑sináptico, freia a própria liberação de ACh.",
+      farmacos="Atropina (reverte a bradicardia); glicopirrônio junto da neostigmina; pancurônio o bloqueia sem querer.",
+      adverso="Antagonizar M₂ causa taquicardia (pancurônio, atropina); ativá‑lo demais causa bradicardia e bloqueio AV (inibidores de AChE, betanecol)."),
+ dict(nome="M₃", cor="#2e7d32",
+      cadeia=["M₃", "Gq/11", "PLC → IP₃ + DAG", "↑ Ca²⁺ intracelular", "contração e secreção"],
+      onde="Músculo liso de brônquios, bexiga e trato gastrointestinal; glândulas salivares, sudoríparas e lacrimais; esfíncter da íris e músculo ciliar; endotélio vascular.",
+      efeito="Broncoconstrição, contração do detrusor, peristalse, salivação e sudorese, miose e acomodação; no endotélio, libera NO e vasodilata.",
+      farmacos="Betanecol e pilocarpina (agonistas); ipratrópio e tiotrópio (inalatórios); darifenacina e solifenacina (bexiga); tropicamida (midríase).",
+      adverso="É o subtipo da maior parte dos efeitos adversos dos dois lados: boca seca, visão borrada, constipação e retenção urinária com antagonistas; broncoespasmo, cólica e sudorese com agonistas."),
+ dict(nome="M₄", cor="#6a1b9a",
+      cadeia=["M₄", "Gi/o", "↓ adenilil ciclase", "↓ cAMP", "inibição neuronal"],
+      onde="Estriado e córtex, em neurônios espinhosos médios.",
+      efeito="Freia a liberação de dopamina no estriado — base do efeito antipsicótico dos agonistas M₄.",
+      farmacos="Xanomelina (com tróspio, aprovada em 2024 para esquizofrenia); emraclidina e outros moduladores alostéricos em ensaio.",
+      adverso="Agonistas M₄ não seletivos arrastam M₃ periférico: náusea, vômito e sudorese — exatamente o que o tróspio quaternário foi somado para bloquear."),
+ dict(nome="M₅", cor="#ef6c00",
+      cadeia=["M₅", "Gq/11", "PLC → IP₃ + DAG", "↑ Ca²⁺", "modulação dopaminérgica"],
+      onde="Substância negra, área tegmental ventral e endotélio de vasos cerebrais.",
+      efeito="Modula a liberação de dopamina e o tônus da microcirculação cerebral.",
+      farmacos="Sem fármaco clínico seletivo; moduladores alostéricos negativos em estudo para dependência química.",
+      adverso="Pouco caracterizado em humanos — é o subtipo com menos informação clínica."),
+])
+```
+
+#### O sítio ortostérico em nível atômico
+
+::: {.callout-note .atomico title="⚛️ Como um GPCR reconhece um amônio quaternário" icon=false}
+O sítio da ACh é uma cavidade profunda formada pelas hélices 3, 5, 6 e 7, **conservada nos cinco subtipos** — e essa é a razão central pela qual é tão difícil obter seletividade entre M₁–M₅. Usando a numeração genérica de Ballesteros–Weinstein (o primeiro número indica a hélice), os elementos‑chave são:
+
+* **Asp3.32** (Asp147 no M₃ de rato; Asp103 no M₂): carboxilato que forma a interação iônica com o N⁺ do ligante;
+* uma **"gaiola aromática"** — Tyr3.33, Trp6.48, Tyr6.51, Tyr7.39 e Tyr7.43 — que envolve os grupos metila do amônio por interações **cátion–π** e de van der Waals. É por isso que o N⁺(CH₃)₃ é tão bem reconhecido, e trocar metilas por etilas derruba a atividade;
+* **Asn6.52** (Asn507 no M₃): doadora de ligação de H para o oxigênio carbonílico/éster dos ligantes;
+* acima do sítio ortostérico há um **vestíbulo extracelular** menos conservado — o *sítio alostérico*, onde moduladores seletivos de subtipo se ligam.
+
+A estrutura abaixo (PDB 5ZHP) mostra o receptor M₃ com um antagonista seletivo. Note como o cátion do ligante fica entre Asp147 e a gaiola aromática, enquanto Asn507 ancora o aceptor de H — exatamente o "mapa" que as regras empíricas de SAR haviam previsto décadas antes.
+:::
+
+```{python}
+#| label: fig-m3-complexo
+#| fig-cap: "Sítio ortostérico do receptor muscarínico M₃ de rato com antagonista seletivo (PDB 5ZHP, cadeia A). A lisozima T4 fundida ao receptor para cristalização foi ocultada. Abra a tabela para ver as interações detectadas."
+#| echo: false
+complexo("../5ZHP.pdb", ligante="9EC", cadeia="A", ocultar_resi_acima=999)
+```
+
+Em vez de um esquema desenhado à mão, veja o sítio **achatado a partir da própria estrutura
+cristalográfica**: o diagrama abaixo é gerado por código, projetando a pose do cristal no plano do
+papel. O ligante é o **iperoxo**, um agonista que ocupa o sítio da ACh no receptor M₂ ativo.
+
+```{python}
+#| label: fig-inter-mus
+#| fig-cap: "Mapa de interações do agonista iperoxo no receptor muscarínico M₂ humano ativo (PDB 4MQS). O amônio quaternário faz interação iônica com o Asp103 (3.32) e é envolvido pelas tirosinas 104, 403 e 426 (a gaiola aromática); a Asn404 (6.52) doa a ligação de H ao oxigênio do ligante — exatamente os três elementos que a SAR da acetilcolina havia previsto."
+#| echo: false
+mapa2d("pdbs/4MQS.pdb", "IXO", smiles="C[N+](C)(C)CC#CCOC1=NOCC1")
+```
+
+### Receptores nicotínicos: canais iônicos pentaméricos
+
+Os nAChRs são **canais iônicos ativados por ligante** (família *Cys‑loop*, com GABA~A~, glicina e 5‑HT₃). Cinco subunidades circundam um poro permeável a Na⁺, K⁺ e Ca²⁺; cada subunidade tem quatro hélices transmembrana (M1–M4), e as M2 revestem o poro.
+
+* **Muscular (N~M~):** (α1)₂β1δε no adulto (γ no lugar de ε no feto e em músculo desnervado).
+* **Neuronal (N~N~):** combinações de α2–α10 e β2–β4, como (α4)₂(β2)₃ — o receptor da dependência de nicotina — e o homomérico α7.
+
+![Composição de subunidades de um nAChR muscular (α₂βδε) e de um neuronal típico (α₂β₃).](../nico-tipos.jpg){#fig-n-tips width="80%"}
+
+São necessárias **duas** moléculas de ACh, nas interfaces α/δ e α/ε (muscular) ou α/β (neuronal). A ligação provoca a rotação dos domínios extracelulares que abre o portão hidrofóbico do poro em milissegundos; o influxo de Na⁺ despolariza a membrana.
+
+::: {.callout-note .atomico title="⚛️ A 'caixa aromática' nicotínica e por que fumar não paralisa" icon=false}
+O sítio fica na alça C da subunidade α (que contém o dissulfeto vicinal Cys192–Cys193, assinatura das subunidades α) e é revestido por cinco aromáticos: TyrA, TrpB, TyrC1, TyrC2 (face principal) e TrpD (face complementar). Experimentos de **mutagênese com aminoácidos não naturais** (Dougherty e colaboradores) fluoraram progressivamente o anel do TrpB: a cada flúor, que retira densidade eletrônica π, a potência da ACh caiu de forma linear — a prova experimental de uma **interação cátion–π** com o N⁺ da ACh.
+
+A nicotina (protonada no N pirrolidínico) faz uma cátion–π forte com o TrpB **no receptor neuronal α4β2**, mas fraca no **receptor muscular**, onde uma única diferença de resíduo próxima à alça B altera a forma do TrpB (Xiu *et al.*, *Nature* 2009). Uma diferença de interação em nível atômico explica um fato clínico: a nicotina é viciante em doses que não causam paralisia muscular.
+:::
+
+::: {.quiz data-resposta="2"}
+Por que é tão difícil desenhar agonistas ou antagonistas ortostéricos seletivos para um único subtipo muscarínico (M₁–M₅)?
+
+- Porque os subtipos usam a mesma proteína G
+- Porque os resíduos do sítio ortostérico (Asp3.32, gaiola aromática, Asn6.52) são praticamente idênticos nos cinco subtipos
+- Porque a ACh se liga covalentemente ao receptor
+- Porque os mAChR são canais iônicos sem sítio definido
+
+::: {.quiz-exp}
+O sítio ortostérico é altamente conservado. Por isso a estratégia moderna busca o **vestíbulo alostérico** extracelular, menos conservado, ou explora diferenças cinéticas (tempo de residência), como no tiotrópio. M₂ e M₄ usam G~i~; M₁, M₃ e M₅ usam G~q~ — a proteína G não é o que dificulta a seletividade do ligante.
+:::
+:::
+
+## A neurotransmissão colinérgica e seus pontos de intervenção
+
+Clique em cada elemento da sinapse para ver o que acontece ali e quais fármacos agem naquele
+ponto.
+
+```{python}
+#| echo: false
+sinapse({
+ "captacao": dict(titulo="1. Captação de colina — a etapa limitante",
+   texto="O transportador CHT1, dependente de sódio, recolhe a colina da fenda. Cerca de metade da colina usada vem da própria ACh que acabou de ser hidrolisada: a sinapse recicla seu substrato. Como é a etapa mais lenta, é ela que limita quanto neurotransmissor o terminal consegue repor.",
+   farmaco="Hemicolínio‑3 bloqueia o CHT1 e esvazia os estoques — ferramenta de pesquisa, não fármaco."),
+ "sintese": dict(titulo="2. Síntese pela ChAT",
+   texto="A colina acetiltransferase transfere o grupo acetil da acetil‑CoA (vinda da mitocôndria) para a colina, no citoplasma. A ChAT é o marcador bioquímico do neurônio colinérgico, e sua perda no núcleo basal de Meynert é o achado que originou a hipótese colinérgica da doença de Alzheimer.",
+   farmaco="Nenhum fármaco clínico inibe a ChAT."),
+ "armazenamento": dict(titulo="3. Armazenamento vesicular (VAChT)",
+   texto="O transportador vesicular troca dois prótons por uma molécula de ACh, concentrando‑a dentro da vesícula junto com ATP. Cada vesícula guarda alguns milhares de moléculas — um quantum. Dentro da vesícula a ACh fica protegida das esterases do citoplasma.",
+   farmaco="Vesamicol bloqueia o VAChT (ferramenta experimental)."),
+ "liberacao": dict(titulo="4. Liberação dependente de cálcio",
+   texto="O potencial de ação abre canais de cálcio voltagem‑dependentes; o Ca²⁺ que entra dispara a fusão das vesículas pelo complexo SNARE (sintaxina, SNAP‑25 e sinaptobrevina) e o conteúdo vai para a fenda.",
+   farmaco="Toxina botulínica (cliva o SNAP‑25); aminoglicosídeos e Mg²⁺ reduzem a entrada de cálcio e podem potencializar bloqueadores neuromusculares."),
+ "degradacao": dict(titulo="5. Fim do sinal: a acetilcolinesterase",
+   texto="A AChE hidrolisa a ACh em colina e acetato a uma velocidade próxima do limite de difusão, em menos de um milissegundo. É o que torna a sinapse colinérgica rápida o bastante para controlar músculo.",
+   farmaco="Neostigmina, piridostigmina, donepezila, rivastigmina, galantamina; e, do lado tóxico, organofosforados e carbamatos inseticidas."),
+ "autorreceptor": dict(titulo="6. O freio: autorreceptor M₂ pré‑sináptico",
+   texto="A própria ACh liberada ativa receptores M₂ no terminal, que reduzem a liberação seguinte. É um controle de ganho local, e explica por que bloquear M₂ aumenta a liberação de ACh.",
+   farmaco="Antagonistas M₂ (ou não seletivos, como a atropina) retiram esse freio."),
+ "nicotinico": dict(titulo="7. Receptor nicotínico pós‑sináptico",
+   texto="Canal iônico pentamérico: duas moléculas de ACh abrem o poro e o influxo de Na⁺ despolariza a membrana em milissegundos. Na junção neuromuscular isso gera o potencial de placa e a contração.",
+   farmaco="Suxametônio (agonista despolarizante); rocurônio, vecurônio, cisatracúrio (antagonistas competitivos); nicotina e vareniclina no SNC."),
+ "muscarinico": dict(titulo="8. Receptor muscarínico pós‑sináptico",
+   texto="GPCR de resposta lenta (centenas de milissegundos a segundos): Gq aumenta cálcio e contrai músculo liso e glândulas; Gi reduz cAMP e abre canais de potássio, freando o coração.",
+   farmaco="Betanecol e pilocarpina (agonistas); atropina, ipratrópio, tiotrópio, solifenacina (antagonistas)."),
+}, svg=open("assets/sinapse.svg", encoding="utf-8").read())
+```
+
+| Etapa | Proteína | Ferramenta ou fármaco |
+|---|---|---|
+| Captação de colina (etapa limitante) | CHT1, Na⁺‑dependente | **Hemicolínio‑3** (ferramenta de pesquisa) |
+| Síntese | Colina acetiltransferase (ChAT): acetil‑CoA + colina | — |
+| Armazenamento | VAChT (troca 2 H⁺ por 1 ACh) | Vesamicol (ferramenta) |
+| Liberação | Exocitose Ca²⁺‑dependente; complexo SNARE | **Toxina botulínica** (cliva SNAP‑25) |
+| Ação | mAChR e nAChR | Agonistas e antagonistas |
+| Término | AChE na fenda | **Inibidores de AChE** |
+
+![Biossíntese da acetilcolina pela ChAT.](../bio-sin-ach.png){#fig-biosin width="80%"}
+
+![Hemicolínio‑3: inibidor seletivo do transportador de colina de alta afinidade (CHT1). Note os dois amônios quaternários "disfarçados" de colina.](../hemicol.png){#fig-hemicol width="45%"}
+
+Cada vesícula armazena alguns milhares de moléculas de ACh (um *quantum*), junto com ATP. A AChE é uma das enzimas mais rápidas conhecidas: k~cat~ ≈ 10⁴ s⁻¹ e eficiência k~cat~/K~M~ ≈ 10⁸ M⁻¹ s⁻¹, próxima ao **limite de difusão** — a velocidade de reação é limitada praticamente pelo tempo que o substrato leva para encontrar a enzima. A colina liberada é recaptada pelo CHT1.
+
+## Agonistas colinérgicos: SAR a partir da acetilcolina
+
+::: {.callout-note .sar title="🧪 Regras de SAR dos agonistas (a partir da ACh)" icon=false}
+1. **Nitrogênio catiônico** — de preferência amônio quaternário. Trocar N⁺ por P⁺, S⁺ ou As⁺ derruba a potência (perde‑se a geometria e a densidade de carga ideais para a gaiola aromática).
+2. **Três metilas no N** — etil ou maior: perda rápida de atividade (gaiola aromática estreita). Uma única etila já reduz a eficácia.
+3. **Ponte de dois carbonos** entre N⁺ e o oxigênio do éster.
+4. **Aceptor de ligação de H** (éster ou éter) — dialoga com a Asn6.52.
+5. **"Regra dos cinco" de Ing** — no máximo cinco átomos entre o N e o hidrogênio terminal da cadeia. Cadeias maiores perdem atividade agonista e tendem ao antagonismo.
+:::
+
+![Resumo das regras de SAR dos agonistas colinérgicos.](../rea_ago.png){#fig-rea-ago width="80%"}
+
+```{python}
+#| label: fig-ach-3d
+#| fig-cap: "Conformação de baixa energia da acetilcolina (ETKDG + MMFF94) com a distância N⁺···O do éster. A distância N⁺–O (≈3 a 4,5 Å, conforme a conformação) é o eixo do farmacóforo colinérgico; a molécula é flexível e pode adotar conformações distintas em receptores muscarínicos e nicotínicos."
+#| echo: false
+ligante3d("CC(=O)OCC[N+](C)(C)C", medir=[("[N+]", "[OX2]")])
+```
+
+### Por que a ACh é tão instável: participação do grupo vizinho
+
+Em solução, a ACh adota preferencialmente a conformação *gauche* em torno de O–C–C–N, que aproxima o N⁺ do oxigênio carbonílico. O cátion retira densidade eletrônica da carbonila, tornando o carbono carbonílico mais eletrofílico e acelerando o ataque da água — a **assistência anquimérica** (participação de grupo vizinho).
+
+![Assistência anquimérica na hidrólise da acetilcolina.](../ach_pol.png){#fig-ach-pol width="50%"}
+
+### A matriz das soluções: metacolina, carbacol e betanecol
+
+Duas estratégias resolvem a instabilidade — uma **estérica** (β‑metil que bloqueia o ataque nucleofílico) e outra **eletrônica** (trocar o CH₃ acílico por NH₂, transformando o éster em carbamato, cujo par de elétrons do N doa densidade à carbonila por ressonância). Use os interruptores para combinar as duas modificações e observe o que acontece com estabilidade e seletividade.
+
+```{python}
+#| label: fig-matriz-agonistas
+#| fig-cap: "Matriz de SAR interativa dos ésteres de colina. Átomos em verde = modificação em relação à acetilcolina. Barras em escala qualitativa (comparação relativa, não valores experimentais)."
+#| echo: false
+ACH = "CC(=O)OCC[N+](C)(C)C"
+matriz_sar(
+    ["β‑metil (escudo estérico)", "carbamato (NH₂ no lugar do CH₃ acílico)"],
+    {
+        "00": dict(nome="Acetilcolina", smiles=ACH,
+                   barras=[("estabilidade à hidrólise", 5), ("atividade muscarínica", 100), ("atividade nicotínica", 100)],
+                   texto="Referência: potente nos dois receptores e destruída em segundos."),
+        "10": dict(nome="Metacolina", smiles="CC(=O)OC(C)C[N+](C)(C)C",
+                   barras=[("estabilidade à hidrólise", 20), ("atividade muscarínica", 95), ("atividade nicotínica", 5)],
+                   texto="O β‑metil dificulta a aproximação da água e da AChE (~3× mais estável) e, de bônus, "
+                         "abole quase toda a atividade nicotínica: o sítio nicotínico não acomoda o metil extra. "
+                         "O enantiômero (S) é o eutômero muscarínico. Uso atual: teste de broncoprovocação."),
+        "01": dict(nome="Carbacol", smiles="NC(=O)OCC[N+](C)(C)C",
+                   barras=[("estabilidade à hidrólise", 85), ("atividade muscarínica", 100), ("atividade nicotínica", 90)],
+                   texto="O carbamato resiste à hidrólise (química e enzimática). O NH₂ é bioisóstero do CH₃ "
+                         "para o receptor, mas não para as esterases. Sem seletividade: uso tópico ocular (miose)."),
+        "11": dict(nome="Betanecol", smiles="NC(=O)OC(C)C[N+](C)(C)C",
+                   barras=[("estabilidade à hidrólise", 90), ("atividade muscarínica", 90), ("atividade nicotínica", 3)],
+                   texto="As duas estratégias somadas: estável e muscarínico‑seletivo. Uso: retenção urinária "
+                         "pós‑operatória e atonia vesical. Quaternário: não atravessa a BHE."),
+    },
+    referencia=ACH,
+)
+```
+
+::: {.callout-note .toxico title="⚠️ Estrutura → efeito adverso: o que o betanecol ainda faz" icon=false}
+A seletividade muscarínica do betanecol é **entre receptores** (M vs N), não **entre órgãos**. Ele contrai o detrusor (M₃), mas também a musculatura brônquica (M₃) e reduz a frequência cardíaca (M₂). Por isso é **contraindicado em asma, bradicardia e obstrução mecânica** urinária ou intestinal: a mesma farmacologia que esvazia a bexiga fecha os brônquios. Ser amônio quaternário, por outro lado, é uma vantagem de segurança: não há efeitos centrais.
+:::
+
+::: {.quiz data-resposta="4"}
+Um análogo da ACh tem o CH₃ acílico trocado por NH₂ **e** um metil no carbono β. Qual o perfil esperado?
+
+- Instável e não seletivo
+- Estável, mas ativo nos dois receptores
+- Instável, mas muscarínico‑seletivo
+- Estável e muscarínico‑seletivo
+
+::: {.quiz-exp}
+É o **betanecol**: o carbamato dá estabilidade eletrônica e o β‑metil dá seletividade muscarínica (e alguma proteção estérica). Teste na matriz acima ligando os dois interruptores.
+:::
+:::
+
+### Agonistas "não clássicos": pilocarpina e cevimelina
+
+::: {.callout-note .historia title="📜 Pilocarpina, o jaborandi e o Maranhão" icon=false}
+A pilocarpina é o alcaloide das folhas de *Pilocarpus* (jaborandi; do tupi, "o que faz babar"). Usada por povos indígenas como sialagogo, chegou à medicina europeia nos anos 1870, levada do Brasil à França, e logo foi adotada no tratamento do glaucoma. A principal fonte mundial é *Pilocarpus microphyllus*, nativo do Maranhão e do Pará; o extrativismo intenso levou a espécie à lista de ameaçadas e impulsionou o cultivo, hoje feito majoritariamente no Brasil.
+:::
+
+A pilocarpina não tem amônio quaternário. O nitrogênio N‑3 do imidazol (pK~a~ ≈ 7) está parcialmente protonado em pH fisiológico e faz o papel do N⁺; o **carbonil da lactona** substitui o oxigênio do éster como aceptor de H. Em conformação adequada, a distância N⁺···O reproduz o farmacóforo da ACh (@fig-pilo-ace).
+
+![Comparação espacial da pilocarpina e da acetilcolina.](../pilo_ace.png){#fig-pilo-ace width="80%"}
+
+No glaucoma de ângulo aberto, a ativação de M₃ no músculo ciliar traciona o esporão escleral e abre a malha trabecular, aumentando a drenagem do humor aquoso; no de ângulo fechado, a miose afasta a íris do ângulo. Por via oral (e a cevimelina, agonista M₁/M₃) trata a xerostomia da síndrome de Sjögren e pós‑radioterapia.
+
+```{python}
+#| label: fig-agonistas
+#| fig-cap: "Agonistas colinérgicos lado a lado com o farmacóforo destacado. Mesmo sem o amônio quaternário e sem o éster, os agonistas não clássicos preservam o esqueleto mínimo: um nitrogênio catiônico a poucos átomos de um aceptor de ligação de H."
+#| echo: false
+serie2d([("acetilcolina", "CC(=O)OCC[N+](C)(C)C"),
+         ("muscarina", "C[C@@H]1O[C@@H](C[N+](C)(C)C)C[C@@H]1O"),
+         ("pilocarpina (protonada)", "CC[C@H]1[C@@H](COC1=O)Cc1c[nH+]cn1C"),
+         ("cevimelina (protonada)", "CC1OC2(CS1)C[NH+]1CCC2CC1")],
+        papeis={"cation": "[#7+]", "aceptor": ["[OX1]=[CX3]", "[OX2;R]", "[OX2H]"]}, por_linha=4)
+```
+
+::: {.callout-warning title="Exercício de SAR: cevimelina, muscarina e nicotina" icon=false}
+A cevimelina (Evoxac®) é usada como cloridrato. (1) Desenhe sua forma protonada. (2) Aplique, ponto a ponto, as cinco regras de SAR dos agonistas: quais ela cumpre e quais "contorna"? (3) Repita a análise para a muscarina e a nicotina (@fig-musnic). Dica: procure o N catiônico, o aceptor de H e conte os átomos entre eles.
+:::
+
+::: {.callout-note .toxico title="⚠️ Estrutura → efeito adverso: pilocarpina" icon=false}
+Por ser uma amina terciária parcialmente neutra, a pilocarpina oral é bem absorvida e **distribui‑se sistemicamente**: sudorese é o efeito adverso mais frequente, seguida de náuseas, rinite e, raramente, bradicardia e broncoespasmo. No olho, a contração do músculo ciliar causa miopia acomodativa e cefaleia frontal. É o contraponto exato do betanecol quaternário.
+:::
+
+### Agonistas parciais nicotínicos: citisina e vareniclina
+
+::: {.callout-note .historia title="📜 Do laburno ao Champix" icon=false}
+A **citisina**, alcaloide de *Laburnum anagyroides* (durante a Segunda Guerra, suas folhas chegaram a ser fumadas como substituto do tabaco), é vendida na Bulgária desde 1964 como Tabex® para cessação do tabagismo. Na Pfizer, nos anos 1990, a equipe de Jotham Coe usou a citisina como protótipo e chegou à **vareniclina** (aprovada em 2006), com maior afinidade por α4β2 e melhor farmacocinética.
+:::
+
+Um **agonista parcial** ocupa o receptor e produz uma resposta submáxima: alivia a abstinência (componente agonista) e impede que a nicotina do cigarro produza o pico dopaminérgico pleno (componente antagonista). Estruturalmente, ambas mantêm o par **amina secundária protonada + aceptor de H aromático** a uma distância semelhante à da nicotina — o farmacóforo nicotínico (@fig-nic-vare).
+
+![Estruturas da citisina e da vareniclina. A similaridade com a nicotina é evidente.](../nic_vare.png){#fig-nic-vare width="80%"}
+
+::: {.callout-note .toxico title="⚠️ Estrutura → efeito adverso: vareniclina" icon=false}
+O efeito adverso mais comum é a **náusea** (até ~30 %), coerente com a ativação de receptores nicotínicos e também do receptor 5‑HT₃ (a vareniclina é agonista 5‑HT₃) na via do vômito. A vareniclina é também **agonista pleno de α7**, o que contribui para sonhos vívidos e insônia. Um alerta de eventos neuropsiquiátricos graves (*boxed warning*) existiu entre 2009 e 2016, removido após o grande ensaio EAGLES não mostrar excesso de risco.
+:::
+
+## Inibidores da acetilcolinesterase
+
+Inibir a AChE aumenta a concentração e o tempo de permanência da ACh endógena na fenda; o efeito aparece em **todos** os locais onde há tônus colinérgico (colinomiméticos de ação indireta). Usos: miastenia gravis, reversão de bloqueio neuromuscular, glaucoma, doença de Alzheimer — e, fora da clínica, inseticidas.
+
+### Arquitetura da enzima
+
+A AChE sináptica do músculo é um tetrâmero ancorado à lâmina basal pela cauda de colágeno ColQ; no cérebro, ancora‑se à membrana pela proteína PRIMA; em eritrócitos, é um dímero ancorado por GPI (@fig-aches). A **butirilcolinesterase** (BuChE) plasmática, de especificidade mais ampla, hidrolisa suxametônio, mivacúrio e vários ésteres — será importante adiante.
+
+![Formas moleculares da AChE e seus ancoramentos.](../aches.png){#fig-aches width="85%"}
+
+### O sítio ativo: uma garganta de 20 Å
+
+::: {.callout-note .atomico title="⚛️ Anatomia da garganta catalítica (numeração humana, PDB 4EY7)" icon=false}
+O sítio ativo está no fundo de uma garganta estreita de ~20 Å, revestida por cerca de 14 resíduos aromáticos.
+
+| Região | AChE humana (hAChE) | *Torpedo* (TcAChE) | Função |
+|---|---|---|---|
+| Tríade catalítica | **Ser203**, His447, Glu334 | Ser200, His440, Glu327 | nucleófilo / base geral / estabiliza a His |
+| Cavidade do oxiânion | Gly121, Gly122, Ala204 | Gly118, Gly119, Ala201 | NHs da cadeia principal estabilizam o intermediário tetraédrico |
+| Subsítio aniônico (colina) | **Trp86**, Tyr337, Phe338 | Trp84, Phe330 | cátion–π com o N⁺ |
+| Bolsão acila | Phe295, Phe297 | Phe288, Phe290 | acomoda o grupo acetila (e explica a seletividade sobre BuChE) |
+| Sítio aniônico periférico (PAS) | **Trp286**, Tyr72, Tyr124, Asp74 | Trp279, Tyr70, Tyr121 | captura inicial do substrato na entrada |
+
+**Atenção à numeração:** livros mais antigos usam a enzima do peixe‑elétrico *Torpedo* (Trp84, Trp279, Ser200, His440). As estruturas da enzima humana, usadas hoje em docking, deslocam esses números (Trp86, Trp286, Ser203, His447). São os mesmos resíduos — confira sempre a espécie do PDB antes de comparar trabalhos.
+
+Um forte gradiente eletrostático (o dipolo da enzima aponta para a garganta) "puxa" cátions para dentro — parte da explicação para a eficiência próxima ao limite de difusão.
+:::
+
+```{python}
+#| label: fig-gorge
+#| fig-cap: "A garganta da acetilcolinesterase humana em 3D, colorida por região funcional (PDB 4EY7; a donepezila, em laranja, marca o caminho). Gire a figura até olhar de cima para dentro do desfiladeiro: do sítio periférico, na boca, até a tríade catalítica, a ~20 Å de profundidade."
+#| echo: false
+sitio3d("../4EY7-donepezil.pdb", ligante="E20", cadeia="A", regioes=[
+    ("sítio periférico (captura inicial)", "#8e44ad", [72, 124, 286, 74]),
+    ("subsítio aniônico (ancora o N⁺)", "#1f5fbf", [86, 337, 338]),
+    ("tríade catalítica", "#c62828", [203, 447, 334]),
+    ("cavidade do oxiânion", "#00838f", [121, 122, 204]),
+    ("bolsão acila", "#2e7d32", [295, 297]),
+])
+```
+
+### Mecanismo catalítico
+
+A Ser203, ativada pela His447 (base geral, que por sua vez é orientada pelo Glu334), ataca a carbonila do éster; o **intermediário tetraédrico** é estabilizado pela cavidade do oxiânion; a colina sai, protonada pela His; forma‑se a **acetil‑enzima**; a água, ativada pela mesma His, hidrolisa a acetil‑enzima e regenera a Ser (veja o passo a passo abaixo). O ciclo leva ~100 µs. **Toda a química dos inibidores é uma variação sobre a etapa da enzima acilada:** quanto mais estável o "acil" deixado na serina, mais longa a inibição.
+
+```{python}
+#| echo: false
+mecanismo([
+ dict(rotulo="Ataque nucleofílico", img="../machnism1.png",
+      texto="A His447 age como <b>base geral</b> e retira o próton da hidroxila da Ser203; o alcóxido resultante, muito mais nucleofílico, ataca o carbono carbonílico do éster da acetilcolina.",
+      eletrons="O par do oxigênio da serina entra no carbono carbonílico; o par π da C=O sobe para o oxigênio, que vira alcóxido."),
+ dict(rotulo="Intermediário tetraédrico", img="../machnism2.png",
+      texto="Forma‑se o intermediário tetraédrico, com carga negativa no oxigênio. Ele só existe porque a <b>cavidade do oxiânion</b> (NH da cadeia principal de Gly121, Gly122 e Ala204) segura essa carga por três ligações de hidrogênio — é aqui que mora boa parte da catálise.",
+      eletrons="A carga negativa fica no oxigênio; a His447, agora protonada, prepara‑se para devolver o próton ao oxigênio do éster."),
+ dict(rotulo="Saída da colina", img="../machnism3.png",
+      texto="A His447 protonada doa o próton ao oxigênio do éster, transformando a colina em um bom grupo de saída. O colapso do intermediário expulsa a colina e deixa a <b>serina acetilada</b>.",
+      eletrons="O par do oxigênio volta a formar a C=O; a ligação C–O da colina quebra heteroliticamente."),
+ dict(rotulo="Ataque da água", img="../machnism5.png",
+      texto="Uma molécula de água ocupa o lugar que era da colina. A mesma His447, de novo como base, a desprotona, e a hidroxila ataca o carbono da acetil‑enzima: um segundo intermediário tetraédrico se forma.",
+      eletrons="Repete‑se o padrão da etapa 1, agora com a água no papel de nucleófilo."),
+ dict(rotulo="Regeneração", img="../machnism6.png",
+      texto="O colapso libera <b>ácido acético</b> e devolve a Ser203 livre. O ciclo inteiro leva menos de 100 µs, e a enzima está pronta para a próxima molécula.",
+      eletrons="A ligação Ser–O–C quebra; o par de elétrons fica com a serina, que recupera sua hidroxila."),
+])
+```
+
+**Por que isto importa para o resto do capítulo:** todas as classes de inibidores atacam a mesma
+etapa 3. O que muda é o que fica preso na serina — um acetil (microssegundos), um carbamoil
+(minutos) ou um fosforil (horas a dias, ou para sempre, depois do envelhecimento).
+
+```{python}
+#| label: tbl-meia-vida
+#| tbl-cap: "Tempo de vida da enzima modificada: o que define a classe do inibidor."
+#| echo: false
+display(HTML("""<table class="mv-tab"><thead><tr><th>Grupo transferido à Ser203</th><th>Exemplo</th><th>Regeneração da enzima</th><th>Classe</th></tr></thead><tbody>
+<tr><td>acetil (éster)</td><td>acetilcolina</td><td>~100 µs</td><td>substrato</td></tr>
+<tr><td>N‑metil / N,N‑dimetilcarbamoil</td><td>fisostigmina, neostigmina</td><td>minutos (~30 min)</td><td>"pseudo‑irreversível"</td></tr>
+<tr><td>fosforil (organofosforado)</td><td>inseticidas</td><td>horas a dias; irreversível após "envelhecimento"</td><td>irreversível</td></tr>
+<tr><td>— (não covalente)</td><td>donepezila, galantamina, edrofônio</td><td>equilíbrio rápido</td><td>reversível</td></tr>
+</tbody></table>"""))
+```
+
+### Carbamatos: a fisostigmina e seus herdeiros
+
+::: {.callout-note .historia title="📜 A fava‑de‑calabar: do julgamento por provação à miastenia" icon=false}
+As sementes de *Physostigma venenosum* eram usadas no antigo Calabar (atual Nigéria) em **ordálios**: o acusado ingeria a semente e, se sobrevivesse, era inocente — provavelmente porque quem a engolia rápido vomitava antes de absorver a dose letal. Em 1855, o toxicologista Robert Christison testou a semente em si mesmo e quase morreu. A fisostigmina foi isolada em 1864, entrou na oftalmologia em 1877 e teve a estrutura elucidada em 1925. Em **1935**, o químico afro‑americano **Percy Julian** completou sua síntese total, um marco da química de produtos naturais.
+
+Em 1934, a médica escocesa **Mary Walker** percebeu a semelhança entre a fraqueza da miastenia gravis e o envenenamento por curare, e testou o "antídoto do curare", a fisostigmina: a melhora em minutos ficou conhecida como o "milagre de St Alfege's" e inaugurou o tratamento da doença.
+:::
+
+A fisostigmina é um **substrato alternativo**: a enzima a processa como se fosse ACh, mas o que fica na serina é um **carbamoil**. O par de elétrons do N do carbamato doa densidade à carbonila por ressonância, tornando‑a pouco eletrofílica; a hidrólise da carbamoil‑enzima é milhões de vezes mais lenta que a da acetil‑enzima.
+
+![A fisostigmina carbamoila a serina catalítica.](../fis_mec.png){#fig-fis-mec width="90%"}
+
+::: {.callout-note .sar title="🧪 SAR dos carbamatos inibidores de AChE" icon=false}
+* **Carbamato** — o grupo "transferível"; N‑metil (fisostigmina) ou N,N‑dimetil (neostigmina, piridostigmina — mais estáveis em solução).
+* **Anel aromático** — o grupo de saída (fenol); orienta o carbamato e interage com os aromáticos da garganta.
+* **Nitrogênio catiônico** a ~4,7 Å do carbamato — mimetiza o N⁺ da ACh no subsítio aniônico (Trp86).
+* **Amina terciária vs quaternária** — decide se o fármaco entra no SNC (fisostigmina, rivastigmina) ou fica na periferia (neostigmina, piridostigmina).
+:::
+
+![A fisostigmina e os requisitos estruturais dos carbamatos.](../fisos.png){#fig-fisos width="70%"}
+
+```{python}
+#| label: fig-carbamatos
+#| fig-cap: "Os inibidores carbamatos e o edrofônio, com os três elementos do farmacóforo destacados: o carbamato que será transferido à serina (laranja), o nitrogênio catiônico que ancora no subsítio aniônico (azul) e o anel aromático que orienta a molécula na garganta (cinza). Repare que fisostigmina e rivastigmina não têm nitrogênio quaternário — são aminas terciárias, e é por isso que chegam ao SNC. O edrofônio não tem carbamato: liga‑se e sai, sem acilar nada."
+#| echo: false
+serie2d([("neostigmina", "CN(C)C(=O)Oc1cccc(c1)[N+](C)(C)C"),
+         ("piridostigmina", "CN(C)C(=O)Oc1ccc[n+](C)c1"),
+         ("fisostigmina", "CNC(=O)Oc1ccc2c(c1)[C@@]1(C)CCN(C)[C@@H]1N2C"),
+         ("rivastigmina", "CCN(C)C(=O)Oc1cccc(c1)[C@H](C)N(C)C"),
+         ("edrofônio", "CC[N+](C)(C)c1cccc(O)c1")],
+        papeis={"labil": "[NX3][CX3](=O)[OX2]", "cation": "[#7+]", "hidrofobico": "c1ccccc1"},
+        por_linha=3, largura=280, altura=240)
+```
+
+#### Quaternário ou terciário? Teste com a calculadora
+
+A fração **neutra** de uma amina é a que atravessa membranas por difusão passiva (Henderson–Hasselbalch: fração neutra = 1/(1 + 10^pKa−pH^)). Amônios quaternários estão 100 % carregados em qualquer pH. Mova o pH e compare.
+
+```{python}
+#| echo: false
+calc_ionizacao([("Neostigmina", None), ("Fisostigmina", 7.9), ("Rivastigmina", 8.9),
+                ("Donepezila", 8.9), ("Atropina", 9.8), ("Escopolamina", 7.6),
+                ("Pilocarpina", 6.9), ("Ipratrópio", None)])
+```
+
+A fisostigmina, com pK~a~ ≈ 7,9, tem cerca de 24 % de fração neutra no plasma: entra no SNC e por isso é o **antídoto da síndrome anticolinérgica central** (atropina, antidepressivos tricíclicos, plantas como *Datura*). A neostigmina, quaternária, não entra — por isso é usada na miastenia e na reversão de bloqueio neuromuscular sem efeitos centrais. O **edrofônio**, sem carbamato, liga‑se de modo não covalente (fenol + N⁺ no subsítio aniônico) e dura poucos minutos: era o teste diagnóstico (Tensilon®) da miastenia.
+
+![Piridostigmina e neostigmina: o dimetilcarbamato aumenta a estabilidade química.](../piri-neo.png){#fig-piri-neo width="80%"}
+
+::: {.callout-note .toxico title="⚠️ Estrutura → efeito adverso: inibidores de AChE periféricos" icon=false}
+Como amplificam a ACh em **todas** as sinapses, os efeitos adversos são muscarínicos (bradicardia, broncoespasmo, cólicas, salivação) e, em excesso, nicotínicos (fasciculações e fraqueza — a **crise colinérgica**, que pode ser confundida com a própria crise miastênica). Por isso a neostigmina, na reversão anestésica, é sempre coadministrada com um antimuscarínico quaternário (glicopirrônio) ou terciário (atropina): o antimuscarínico bloqueia o M₂ cardíaco e deixa a ACh agir no nAChR muscular.
+:::
+
+::: {.quiz data-resposta="1"}
+Um paciente intoxicado por chá de *Datura* (escopolamina) está agitado e delirante. Qual inibidor de AChE faz sentido para reverter o quadro **central**?
+
+- Fisostigmina
+- Neostigmina
+- Piridostigmina
+- Edrofônio
+
+::: {.quiz-exp}
+Só a **fisostigmina**, amina terciária com fração neutra significativa em pH 7,4, atravessa a barreira hematoencefálica. As outras três são amônios quaternários.
+:::
+:::
+
+### Inibidores para a doença de Alzheimer
+
+A **hipótese colinérgica** (anos 1970–80) associou o declínio cognitivo à perda de neurônios colinérgicos do núcleo basal de Meynert. Inibir a AChE central dá benefício sintomático modesto, mas real.
+
+![Tacrina, donepezila, galantamina, edrofônio e rivastigmina.](../other_ache.png){#fig-other-ache width="90%"}
+
+::: {.callout-note .historia title="📜 Tacrina → donepezila: a primeira geração e a correção" icon=false}
+A **tacrina** (aminoacridina sintetizada na Austrália nos anos 1940 como antisséptico) foi o primeiro fármaco aprovado para Alzheimer (FDA, 1993). Na Eisai, **Hachiya Sugimoto** — movido pela doença da própria mãe — partiu de um "hit" de triagem com N‑benzilpiperidina e otimizou a série até a **donepezila** (aprovada em 1996), que dominou o mercado. A **galantamina**, alcaloide de *Galanthus* isolado na União Soviética nos anos 1950, e a **rivastigmina**, carbamato derivado da fisostigmina, chegaram em 2000–2001.
+:::
+
+::: {.callout-note .toxico title="⚠️ Estrutura → efeito adverso: a hepatotoxicidade da tacrina" icon=false}
+Cerca de metade dos pacientes em uso de tacrina apresentou elevação de transaminases. A causa é estrutural: o núcleo aminoacridina plano e rico em elétrons é oxidado pelo **CYP1A2** (hidroxilação no anel, como a 7‑hidroxitacrina) a espécies que geram **intermediários eletrofílicos do tipo quinona‑metídeo**, capazes de reagir com proteínas hepáticas. A lição de química medicinal: um sistema aromático plano, com amina, facilmente oxidável é um "alerta estrutural" (*structural alert*) de bioativação. A tacrina foi retirada dos EUA em 2013, mas seu núcleo continua sendo usado em híbridos experimentais — agora com os sítios de oxidação bloqueados.
+:::
+
+#### Donepezila: um inibidor de "dois sítios" visto átomo por átomo
+
+A donepezila atravessa toda a garganta da AChE: a **indanona dimetoxilada** empilha com o **Trp286** do sítio periférico, a **piperidina protonada** fica no meio da garganta interagindo com **Tyr337/Phe338** (cátion–π), e o **benzil** empilha com o **Trp86** no fundo. A carbonila da indanona recebe uma ligação de H (mediada pela cadeia principal) da região do Phe295. O comprimento do espaçador (piperidina–CH₂–indanona) é o "compasso" que permite tocar os dois sítios ao mesmo tempo, o que explica a altíssima afinidade (IC~50~ na faixa de nM) e a seletividade sobre a BuChE, cuja garganta tem menos aromáticos.
+
+```{python}
+#| label: fig-donepezila
+#| fig-cap: "Donepezila (E20) no sítio da acetilcolinesterase humana (PDB 4EY7, cadeia A). Note o empilhamento com Trp86 (fundo) e Trp286 (entrada) e a cátion–π da piperidina protonada com Tyr337. Abra a tabela de interações."
+#| echo: false
+complexo("../4EY7-donepezil.pdb", ligante="E20", cadeia="A")
+```
+
+::: {.callout-note .sar title="🧪 SAR da donepezila (série de Sugimoto)" icon=false}
+* **N‑benzilpiperidina**: a basicidade do N (pK~a~ ≈ 8,9) é essencial; trocar a piperidina por anéis não básicos derruba a potência centenas de vezes.
+* **Espaçador de um CH₂** entre a piperidina e a indanona: encurtar ou alongar desalinha os dois sítios.
+* **5,6‑dimetoxi** na indanona: aumenta o empilhamento com Trp286 e a afinidade.
+* **Enantiômeros**: os dois se interconvertem *in vivo* (centro ácido α‑carbonila) — o fármaco é usado como racemato.
+:::
+
+**Galantamina.** Alcaloide terciário, rígido e tetracíclico: inibidor competitivo e reversível da AChE e, de modo particular, modulador alostérico positivo de nAChR (efeito ainda debatido). **Rivastigmina:** carbamato pseudo‑irreversível que inibe AChE **e** BuChE; disponível em adesivo transdérmico, o que reduz picos plasmáticos e, com eles, náusea e vômitos.
+
+::: {.callout-note .toxico title="⚠️ Estrutura → efeito adverso: inibidores centrais" icon=false}
+Os inibidores centrais também inibem a AChE periférica: náuseas, vômitos, diarreia (M₃ gastrointestinal), **bradicardia e síncope** (M₂), câimbras. A meia‑vida longa da donepezila (~70 h) permite dose única diária, mas prolonga os efeitos adversos quando aparecem. Atenção ao par "inibidor de AChE + antimuscarínico para bexiga" na mesma prescrição de um idoso: um anula o outro — a chamada **cascata de prescrição**.
+:::
+
+### Organofosforados: inibição irreversível
+
+Os organofosforados **fosforilam** a Ser203 de modo análogo à acetilação pelo substrato, mas a fosforil‑enzima é extraordinariamente resistente à hidrólise. São usados como **inseticidas** e, em uso clínico restrito, como o ecotiofato no glaucoma. A intoxicação (acidental, ocupacional ou intencional) por inseticidas é um importante problema de saúde pública no Brasil e no mundo; o quadro é de **crise colinérgica**, com efeitos muscarínicos, nicotínicos e centrais.
+
+![Organofosforados.](../orgfos.png){#fig-org-fos width="80%"}
+
+![Fosforilação da serina catalítica.](../phos_mec.png){#fig-org-mec width="80%"}
+
+::: {.callout-note .atomico title="⚛️ Envelhecimento (aging): por que o antídoto tem prazo" icon=false}
+Após a fosforilação, a enzima pode perder um dos grupos alquila ligados ao fósforo. O resultado é um fosfato **aniônico** (P–O⁻), estabilizado por uma ponte salina com a His447 protonada no sítio ativo. Esse ânion repele nucleófilos: a enzima "envelhecida" não pode mais ser reativada por oximas. O tempo de envelhecimento varia de minutos a dias conforme o composto — por isso o reativador deve ser dado o mais cedo possível.
+:::
+
+**Seletividade dos inseticidas tionofosfatos.** Malationa e parationa têm P=S, que inibe pouco a AChE. A forma ativa é o **oxon** (P=O), gerado por CYP (oxidação dessulfurativa). Em mamíferos, a malationa é rapidamente detoxificada por **carboxilesterases** (que hidrolisam seus ésteres carboxílicos) antes de ser bioativada; insetos têm pouca carboxilesterase. A parationa não tem esse "fusível" e é muito mais tóxica para mamíferos — foi proibida em muitos países. É um exemplo didático de como um **grupo funcional inerte no alvo**, mas lábil a uma enzima de mamífero, cria seletividade entre espécies (@fig-mala).
+
+![Metabolismo diferencial de malationa e parationa em insetos e mamíferos.](../mala.png){#fig-mala width="85%"}
+
+### Antídotos: atropina + oxima
+
+O tratamento combina **atropina** (bloqueia os efeitos muscarínicos — secreções brônquicas, broncoespasmo, bradicardia), suporte ventilatório e, quando indicado, um **reativador**, a **pralidoxima** (2‑PAM).
+
+::: {.callout-note .sar title="🧪 Desenho racional da pralidoxima" icon=false}
+Na década de 1950, Irwin Wilson (Universidade de Columbia) raciocinou que um nucleófilo mais forte que a água, **ancorado** no subsítio aniônico, poderia atacar o fósforo e liberar a serina. O resultado foi a pralidoxima, um dos primeiros exemplos de desenho de fármaco baseado em mecanismo:
+
+* **piridínio quaternário** → "gancho" no subsítio aniônico (Trp86), que posiciona a molécula;
+* **oxima (C=N–OH)**, cujo oxima‑ânion é um nucleófilo α‑efeito, a ~3–4 Å do fósforo → ataca o P e forma a fosforil‑oxima, que se desprende.
+
+A mesma carga permanente que a ancora a impede de cruzar a BHE: a pralidoxima reativa a enzima **periférica** (a placa motora), não a central.
+:::
+
+![Reativação da AChE fosforilada pela pralidoxima.](../prali.png){#fig-prali width="80%"}
+
+![Autoinjetores de atropina e pralidoxima.](../treat_nerve.png){#fig-nerve-inj width="60%"}
+
+::: {.quiz data-resposta="3"}
+Por que a pralidoxima administrada tardiamente pode não reativar a AChE inibida por um organofosforado?
+
+- Porque a pralidoxima é hidrolisada pela BuChE
+- Porque a atropina compete com ela pelo sítio ativo
+- Porque a enzima fosforilada "envelhece": a perda de um grupo alquila forma um fosfato aniônico que repele o nucleófilo
+- Porque a oxima só funciona no SNC
+
+::: {.quiz-exp}
+O **envelhecimento** gera P–O⁻ estabilizado por interação iônica com a His447 protonada; o ânion resiste ao ataque nucleofílico da oxima. Além disso, a pralidoxima é quaternária e **não** atua no SNC.
+:::
+:::
+
+## Antagonistas muscarínicos
+
+### Atropina e escopolamina
+
+::: {.callout-note .historia title="📜 Beladona, *bella donna* e a primeira 'droga de desenho' por semissíntese" icon=false}
+*Atropa belladonna* homenageia Átropos, a Moira grega que cortava o fio da vida — e *bella donna* lembra o colírio de beladona que as damas italianas usavam para dilatar as pupilas. A atropina foi isolada em 1831 (Mein) e sintetizada por Ladenburg (1879), que também preparou a **homatropina**, um dos primeiros fármacos semissintéticos desenhados para encurtar a ação. A escopolamina (hioscina), de *Datura*, *Hyoscyamus* e *Scopolia*, difere apenas por um **epóxido** na ponte do tropano.
+:::
+
+![Atropina e escopolamina: o éster e o nitrogênio (realçados) conferem semelhança com a ACh.](../atro_hisc.png){#fig-atr-hio width="80%"}
+
+::: {.callout-note .sar title="🧪 SAR dos antagonistas muscarínicos" icon=false}
+* Mantêm o **N catiônico** e o **éster** da ACh, à distância semelhante — ocupam o sítio ortostérico (Asp3.32, Asn6.52).
+* Acrescentam **dois grupos volumosos em "V"** (pelo menos um aromático; frequentemente fenil + cicloalquil, ou dois aromáticos) no carbono α do ácido — eles preenchem uma subcavidade hidrofóbica acima do sítio e travam o receptor no estado inativo. Volume converte agonista em antagonista.
+* **OH no carbono α** (ácido trópico, benzílico, glicólico) aumenta muito a afinidade por ligação de H com a Asn6.52.
+* O éster é útil, mas não obrigatório (há éteres e amidas ativos).
+* Cadeia de 2 a 4 carbonos entre o C dos anéis e o N; dois carbonos é o ótimo mais comum.
+* **Terciário vs quaternário**: terciários entram no SNC e são bem absorvidos por via oral; quaternários ficam na periferia e são mais potentes no receptor.
+:::
+
+![Requisitos estruturais dos antagonistas muscarínicos.](../rea_anti_mus.png){#fig-rea-anti-mus width="80%"}
+
+E o "V" não é licença de desenhista: no cristal do **M₃ com tiotrópio** os dois anéis de tiofeno
+abrem‑se em V sobre uma parede de resíduos apolares, enquanto a cabeça catiônica e a hidroxila
+ficam ancoradas exatamente onde a acetilcolina se ancoraria.
+
+```{python}
+#| label: fig-grupo-v
+#| fig-cap: "Mapa de interações do tiotrópio no receptor M₃ (PDB 4U15), gerado a partir do cristal. O amônio quaternário faz interação iônica com o Asp147 (3.32) e cátion–π com a Tyr529; a hidroxila do ácido doa ligação de H à Asn507 (6.52) — os mesmos três pontos de ancoragem da acetilcolina. O que a ACh não tem são os dois tiofenos, que se abrem em V sobre a cavidade hidrofóbica de Trp199, Phe239, Leu225, Ala235 e Ala238: a 'região acessória' dos esquemas clássicos, agora com nome e distância."
+#| echo: false
+mapa2d("pdbs/4U15.pdb", "0HK", smiles="C[N+]1(C)C2CC(OC(=O)C(O)(c3cccs3)c3cccs3)CC1C1OC21")
+```
+
+```{python}
+#| label: tbl-antimuscarinicos
+#| tbl-cap: "Propriedades calculadas (RDKit) de antagonistas muscarínicos terciários e quaternários. Compare a fração neutra em pH 7,4 com o perfil de efeitos centrais de cada fármaco."
+#| echo: false
+propriedades([("Atropina", "CN1C2CCC1CC(C2)OC(=O)C(CO)c1ccccc1"),
+              ("Escopolamina", "CN1C2CC(OC(=O)C(CO)c3ccccc3)CC1C1OC21"),
+              ("Oxibutinina", "CCN(CC)CC#CCOC(=O)C(O)(C1CCCCC1)c1ccccc1"),
+              ("Ipratrópio", "CC(C)[N+]1(C)C2CCC1CC(C2)OC(=O)C(CO)c1ccccc1"),
+              ("Tiotrópio", "C[N+]1(C)C2CC(OC(=O)C(O)(c3cccs3)c3cccs3)CC1C1OC21"),
+              ("Tróspio", "OC(c1ccccc1)(c1ccccc1)C(=O)OC1CC2CCC(C1)[N+]23CCCC3")],
+             pka={"Atropina": 9.8, "Escopolamina": 7.6})
+```
+
+::: {.callout-note .toxico title="⚠️ Estrutura → efeito adverso: um epóxido muda o cérebro" icon=false}
+Atropina e escopolamina têm afinidades parecidas pelo receptor, mas efeitos centrais muito diferentes. O **epóxido** da escopolamina, por efeito indutivo e por impedir a solvatação do N, baixa o pK~a~ da amina de ≈ 9,8 para ≈ 7,6: em pH 7,4, a fração neutra passa de ~0,4 % para ~40 % (confira na calculadora acima). Resultado: a escopolamina atravessa a BHE com muito mais facilidade — **sedação, amnésia e delirium** em dose terapêutica, e por isso é o fármaco da cinetose (via vestibular central, em adesivo transdérmico). Um único átomo de oxigênio, um perfil clínico inteiro.
+:::
+
+### Classificação estrutural e clínica
+
+* **Não seletivos (terciários):** atropina, escopolamina, homatropina, ciclopentolato e tropicamida (@fig-ter-mus). No Brasil, tropicamida e ciclopentolato são os midriáticos de escolha nos exames de fundo de olho, pela ação mais curta que a atropina.
+* **Quaternários (periféricos):** ipratrópio e tiotrópio inalatórios (DPOC, asma); butilescopolamina (Buscopan®) como antiespasmódico; glicopirrônio.
+* **"Seletivos":** pirenzepina (M₁, úlcera — histórico); darifenacina e solifenacina (M₃, bexiga hiperativa).
+
+![Homatropina, ciclopentolato e tropicamida.](../tercia_mus.png){#fig-ter-mus width="80%"}
+
+![Ipratrópio e N‑butilbrometo de escopolamina.](../ipra_sco.png){#fig-ipra-sco width="80%"}
+
+![Antagonistas muscarínicos seletivos.](../ant_mus_selec.png){#fig-ant-select width="80%"}
+
+::: {.callout-note .atomico title="⚛️ Seletividade cinética: o tiotrópio" icon=false}
+O tiotrópio tem afinidade semelhante por M₁, M₂ e M₃, mas **dissocia‑se muito mais lentamente do M₃** (meia‑vida de dissociação de dezenas de horas) do que do M₂. A seletividade é de **tempo de residência**, não de afinidade: o bloqueio brônquico (M₃) persiste, enquanto o M₂ cardíaco e pré‑sináptico se libera. Os dois tiofenos e o OH α (ligação de H com a Asn6.52) contribuem para "trancar" o ligante sob a tampa extracelular formada pela alça ECL2 e pelos resíduos de tirosina — que precisam se rearranjar para o ligante sair.
+:::
+
+::: {.callout-note .toxico title="⚠️ Estrutura → efeito adverso: bexiga hiperativa no idoso" icon=false}
+A **oxibutinina**, amina terciária lipofílica, entra no SNC e bloqueia o M₁ cortical: confusão, déficit de memória e maior **carga anticolinérgica** — associada, em estudos observacionais, a maior risco de demência em uso prolongado. O **tróspio** é um amônio quaternário: praticamente não cruza a BHE e é a alternativa racional para idosos. A **darifenacina** é seletiva para M₃ (poupa M₁ e M₂) e é substrato da glicoproteína‑P, que a bombeia para fora do cérebro. Três estratégias estruturais diferentes — carga, seletividade de subtipo e efluxo — para o mesmo problema clínico.
+:::
+
+### Fronteira atual: anular o efeito periférico com química
+
+::: {.callout-note .sar title="🧪 Xanomelina + tróspio: um par desenhado por estrutura" icon=false}
+A **xanomelina**, agonista preferencial de M₁/M₄, mostrou efeito antipsicótico nos anos 1990, mas foi abandonada pelos efeitos colinérgicos periféricos (náusea, vômito, sudorese). Em 2024, a FDA aprovou a combinação **xanomelina–tróspio** para esquizofrenia: o tróspio, quaternário, **não entra no cérebro** e bloqueia os receptores muscarínicos periféricos, deixando a xanomelina agir nos M₁/M₄ centrais. É o primeiro antipsicótico com mecanismo não dopaminérgico direto — e um exemplo didático de como a farmacocinética determinada pela estrutura (carga permanente) pode ser usada como "filtro" de efeitos adversos.
+:::
+
+::: {.quiz data-resposta="2"}
+Na combinação xanomelina–tróspio, qual propriedade estrutural do tróspio é essencial para a estratégia?
+
+- Ser um agonista parcial M₄
+- Ser um amônio quaternário, que não atravessa a barreira hematoencefálica
+- Ter um epóxido que aumenta a lipofilia
+- Inibir a AChE periférica
+
+::: {.quiz-exp}
+O tróspio precisa bloquear os receptores **periféricos** (fonte dos efeitos adversos da xanomelina) **sem** antagonizar a xanomelina no SNC. A carga permanente do amônio quaternário garante essa separação.
+:::
+:::
+
+## Antagonistas nicotínicos: bloqueadores neuromusculares
+
+::: {.callout-note .historia title="📜 Curare: da zarabatana à anestesia" icon=false}
+O curare era o veneno de flechas de povos indígenas da Amazônia. Nos anos 1850, **Claude Bernard** mostrou que ele paralisa sem impedir a condução nervosa nem a contração muscular direta: o bloqueio estava na **junção** — uma das primeiras localizações de um sítio de ação de fármaco. Harold King isolou a **d‑tubocurarina** em 1935. No Brasil, **Oswaldo Vital Brazil** estudou extratos de *Chondrodendron platyphyllum*; em 1942, Griffith e Johnson, em Montreal, usaram o curare purificado (Intocostrin®) na anestesia geral, e em 1945 Hugo Pinheiro Guimarães e Antônio Patury e Souza fizeram a primeira anestesia com curare no Brasil (Rev Bras Anestesiol 2000;50:330‑336). O relaxamento muscular controlado mudou a cirurgia moderna.
+:::
+
+![d‑Tubocurarina.](../tubo.png){#fig-tubo width="60%"}
+
+A d‑tubocurarina tem um N quaternário e um terciário (protonado) numa estrutura rígida, separados por ~1,1 nm — aproximadamente a distância entre os dois sítios de ACh no nAChR muscular. Volume e rigidez impedem a abertura do canal: é um **antagonista competitivo** (não despolarizante).
+
+### Decametônio: agonista que paralisa
+
+::: {.callout-note .sar title="🧪 O farmacóforo bis‑quaternário" icon=false}
+Dois N⁺ separados por ~10 átomos de carbono (≈1,4 nm na conformação estendida) — o farmacóforo mínimo. Mas o decametônio, flexível e pequeno, **ativa** o canal: despolariza a placa, causa fasciculações e, mantido ligado (não é substrato de esterases), leva à **dessensibilização** e paralisia flácida. O comprimento ótimo é de 10 carbonos (C10); o C6 (hexametônio) é bloqueador **ganglionar** — a distância entre cátions decide o subtipo de nAChR.
+:::
+
+![Decametônio.](../rea_anti_nic.png){#fig-rea-anti-nic width="65%"}
+
+### Suxametônio: instabilidade controlada
+
+::: {.callout-note .historia title="📜 Bovet e duas acetilcolinas costas com costas" icon=false}
+Em 1949, Daniel Bovet (Instituto Superiore di Sanità, Roma) mostrou que o suxametônio (succinilcolina) — na prática, **duas moléculas de ACh unidas pelos grupos acetila** — mantinha o efeito bloqueador despolarizante, mas durava minutos. Bovet recebeu o Nobel de 1957, também pelos curarizantes sintéticos e anti‑histamínicos.
+:::
+
+Os dois ésteres são "pontos fracos" desenhados: a **BuChE plasmática** hidrolisa um deles, a molécula perde o caráter bis‑catiônico e o efeito termina em 5–10 min — ideal para intubação de sequência rápida.
+
+```{python}
+#| label: fig-suxa-3d
+#| fig-cap: "Suxametônio em uma conformação de baixa energia (ETKDG + MMFF94), com a distância N⁺···N⁺. Compare com os ~1,1 nm da d‑tubocurarina e do pancurônio."
+#| echo: false
+ligante3d("C[N+](C)(C)CCOC(=O)CCC(=O)OCC[N+](C)(C)C",
+          medir=[("[N+]", "[N+]")])
+```
+
+::: {.callout-note .toxico title="⚠️ Estrutura → efeito adverso: o suxametônio é 'acetilcolina demais'" icon=false}
+Quase todos os efeitos adversos derivam de ser **duas ACh**:
+
+* **Agonista despolarizante** → fasciculações e mialgia; efluxo de K⁺ pelos canais abertos → **hiperpotassemia** (≈0,5 mEq/L em pessoas saudáveis, mas potencialmente fatal em queimados, politraumatizados, imobilizados e desnervados, que expressam nAChR extrajuncionais do tipo fetal e α7);
+* **Agonista muscarínico** (é um éster de colina!) → bradicardia, sobretudo em crianças e em doses repetidas;
+* gatilho de **hipertermia maligna** em portadores de variantes de RYR1;
+* **Farmacogenética**: indivíduos homozigotos para variantes atípicas da BuChE (≈1 em 3 000) não hidrolisam o fármaco — apneia prolongada por horas.
+:::
+
+### Aminoesteroides: rigidez como régua
+
+O núcleo esteroide funciona como **régua rígida** que fixa a distância N⁺···N⁺ (~1,1 nm no pancurônio). Nos anéis A e D, fragmentos acetilcolina‑símiles (N⁺–C–C–O–C=O) aumentam a afinidade. São antagonistas puros — sem fasciculação.
+
+![Bloqueadores neuromusculares esteroidais e o sugamadex.](../esteroidal_all.png){#fig-esteroidal width="90%"}
+
+::: {.callout-note .toxico title="⚠️ Estrutura → efeito adverso: da taquicardia do pancurônio à 'limpeza' do vecurônio" icon=false}
+* **Pancurônio**: o fragmento do anel A (N‑metilpiperidínio vizinho de um 3‑acetoxi) é tão parecido com a ACh que **bloqueia o M₂ cardíaco** → taquicardia e hipertensão (efeito vagolítico).
+* **Vecurônio**: o mesmo esqueleto **sem a metila do N do anel A** (monoquaternário). A amina terciária, parcialmente neutra, deixa de mimetizar a ACh no M₂ — o efeito vagolítico praticamente desaparece. Uma metila, um efeito adverso.
+* **Rocurônio**: 3‑OH no lugar do acetato, morfolina no anel A e N‑alil no D. É ~6× **menos potente**, e justamente por isso tem **início mais rápido** — com dose maior, mais moléculas chegam ao mesmo tempo à junção (princípio de Bowman). É a alternativa não despolarizante ao suxametônio na intubação rápida.
+* **Sugamadex** (γ‑ciclodextrina modificada): encapsula rocurônio e vecurônio num complexo 1:1 muito estável, revertendo o bloqueio sem inibir a AChE — logo, sem efeitos muscarínicos. Não funciona para benzilisoquinolinas, que não cabem na cavidade.
+:::
+
+### Atracúrio e cisatracúrio: autodestruição química
+
+Os benzilisoquinolínicos usam duas tetra‑hidroisoquinolinas quaternárias ligadas por um espaçador com dois ésteres.
+
+![Atracúrio.](../atra.png){#fig-atra width="85%"}
+
+::: {.callout-note .atomico title="⚛️ Eliminação de Hofmann em pH 7,4" icon=false}
+No atracúrio, há uma **carbonila de éster na posição β ao N⁺**. O N⁺ (retirador por efeito indutivo) e a carbonila (que estabiliza a carga negativa em desenvolvimento) acidificam o próton do carbono entre eles. Em pH 7,4 e 37 °C, uma base remove esse próton e a ligação C–N⁺ se rompe (eliminação E1cB/E2), gerando um **acrilato** e uma amina terciária — a **laudanosina**. A reação é **não enzimática** e depende só de pH e temperatura: a duração é previsível mesmo na insuficiência hepática ou renal (e prolonga‑se em hipotermia e acidose). Em paralelo, esterases plasmáticas hidrolisam os ésteres.
+:::
+
+![Degradação não enzimática do atracúrio.](../atra_breal.png){#fig-atra-bre width="85%"}
+
+::: {.callout-note .toxico title="⚠️ Estrutura → efeito adverso: laudanosina, histamina e estereoquímica" icon=false}
+O atracúrio é uma mistura de **10 estereoisômeros** e libera histamina (hipotensão, rubor, broncoespasmo). Seu metabólito, a **laudanosina**, é uma amina terciária lipofílica que atravessa a BHE e, em concentrações altas, causa convulsões em animais. O **cisatracúrio** é um único isômero (1R‑cis,1′R‑cis): cerca de 4–5× mais potente, usa‑se dose menor e, portanto, forma **menos laudanosina**, e quase não libera histamina. Separar um estereoisômero resolveu dois efeitos adversos de uma vez.
+:::
+
+![Cisatracúrio, mivacúrio e doxacúrio.](../cisa.png){#fig-cisa width="85%"}
+
+* **Mivacúrio:** espaçador desenhado para ser substrato da **BuChE** — curta duração, mas com a mesma vulnerabilidade farmacogenética do suxametônio.
+* **Doxacúrio:** sem os requisitos da eliminação de Hofmann e mais estável — longa duração.
+
+::: {.quiz data-resposta="4"}
+Um paciente com insuficiência hepática e renal grave precisa de bloqueio neuromuscular prolongado na UTI. Qual agente tem a eliminação mais independente desses órgãos?
+
+- Pancurônio
+- Vecurônio
+- Mivacúrio
+- Cisatracúrio
+
+::: {.quiz-exp}
+O **cisatracúrio** degrada‑se por eliminação de Hofmann, dependente apenas de pH e temperatura. Pancurônio e vecurônio dependem de rim e fígado; o mivacúrio depende da BuChE (produzida pelo fígado).
+:::
+:::
+
+::: {.quiz data-resposta="1"}
+Qual modificação estrutural explica por que o vecurônio quase não causa taquicardia, ao contrário do pancurônio?
+
+- Remoção da metila do N do anel A, que deixa de ser quaternário e de mimetizar a ACh no receptor M₂
+- Introdução de um epóxido no anel D
+- Troca dos ésteres por amidas
+- Introdução de um segundo centro quaternário
+
+::: {.quiz-exp}
+O fragmento N⁺–C–C–O–C=O do anel A do pancurônio mimetiza a ACh e bloqueia o M₂ cardíaco. No vecurônio, esse N é terciário; o efeito vagolítico praticamente desaparece.
+:::
+:::
+
+## Toxina botulínica: bloqueio da liberação
+
+::: {.callout-note .historia title="📜 Da salsicha estragada ao consultório" icon=false}
+O médico alemão Justinus Kerner descreveu, entre 1817 e 1822, a "intoxicação por salsicha" (do latim *botulus*). Émile van Ermengem isolou o *Clostridium botulinum* em 1895. Nos anos 1970, o oftalmologista Alan Scott usou a toxina tipo A para tratar o estrabismo — aprovação em 1989 —, e a observação casual de que as rugas da glabela sumiam levou ao uso estético (2002). Hoje trata distonias, espasticidade pós‑AVC, enxaqueca crônica, hiperidrose e bexiga hiperativa neurogênica.
+:::
+
+A BoNT/A é uma proteína de ~150 kDa com três domínios: a **cadeia leve** (protease), o **domínio de translocação** e o **domínio de ligação** (reconhece gangliosídeos e a proteína vesicular SV2 do terminal colinérgico). Após endocitose, o domínio de translocação leva a cadeia leve ao citosol, onde ela cliva o **SNAP‑25**; sem complexo SNARE funcional, a vesícula não se funde e a ACh não é liberada (@fig-botu).
+
+![Mecanismo de ação da toxina botulínica (Toxins 2024, 16, 96).](../toxins.png){#fig-botu width="90%"}
+
+::: {.callout-note .atomico title="⚛️ Uma metaloprotease de zinco ultrasseletiva" icon=false}
+O sítio ativo da cadeia leve tem o motivo **HExxH** clássico das metaloproteases: **His222** e **His226** coordenam o Zn²⁺, junto com **Glu261**; o **Glu223** ativa a molécula de água que ataca a ligação peptídica **Gln197–Arg198 do SNAP‑25**. A especificidade vem de uma superfície extensa de reconhecimento ("exosítios") que abraça o SNAP‑25 — é por isso que a toxina é tão seletiva e tão potente (dose letal estimada da ordem de ng/kg). O efeito dura 3–6 meses, o tempo de o terminal regenerar SNAP‑25 e brotar novas terminações.
+:::
+
+```{python}
+#| label: fig-botu-3d
+#| fig-cap: "Toxina botulínica tipo A (PDB 3BTA; Lacy et al., Nat Struct Biol 1998, doi:10.1038/2338) colorida por domínio; a esfera cinza é o Zn²⁺ do sítio catalítico."
+#| echo: false
+proteina("../3BTA_tb.pdb", cadeia="A",
+         dominios=[("cadeia leve (protease Zn²⁺)", "1-437", "#e07b39"),
+                   ("domínio de translocação", "448-872", "#3b8bc2"),
+                   ("domínio de ligação ao receptor", "873-1295", "#5aa469")],
+         destacar_hetero=["ZN"])
+```
+
+::: {.callout-note .toxico title="⚠️ Estrutura → efeito adverso: difusão local" icon=false}
+Os efeitos adversos da toxina são farmacologia no lugar errado: a toxina difunde para músculos vizinhos (ptose palpebral após aplicação na glabela; disfagia após aplicação cervical). Doses repetidas podem induzir **anticorpos neutralizantes**, contra epítopos dos domínios de ligação e translocação — motivo do desenvolvimento de formulações sem proteínas complexantes.
+:::
+
+## Síntese do capítulo
+
+| Classe | Protótipo → otimizado | Ideia estrutural central | Efeito adverso explicado pela estrutura |
+|---|---|---|---|
+| Agonistas muscarínicos | ACh → betanecol | β‑metil (seletividade M) + carbamato (estabilidade) | broncoespasmo e bradicardia (M₃/M₂ fora da bexiga) |
+| Agonistas nicotínicos parciais | citisina → vareniclina | amina protonada + aceptor de H aromático | náusea (nAChR na área postrema) |
+| Inibidores de AChE (carbamatos) | fisostigmina → neostigmina, rivastigmina | carbamoila a Ser203; terciário vs quaternário | crise colinérgica; efeitos centrais só nos terciários |
+| Inibidores de AChE (Alzheimer) | tacrina → donepezila | ligação em dois sítios (Trp86/Trp286) | hepatotoxicidade da aminoacridina (CYP1A2) |
+| Antimuscarínicos | atropina → ipratrópio, tiotrópio, tróspio | grupos em "V" + quaternização | delirium com escopolamina (pK~a~ menor) e oxibutinina |
+| Bloqueadores despolarizantes | decametônio → suxametônio | bis‑ACh com ésteres lábeis | hiperpotassemia, bradicardia, apneia por BuChE atípica |
+| Bloqueadores não despolarizantes | d‑tubocurarina → vecurônio, cisatracúrio | régua rígida N⁺···N⁺; eliminação de Hofmann | taquicardia (pancurônio), histamina/laudanosina (atracúrio) |
+| Toxina botulínica | BoNT/A | metaloprotease Zn²⁺ HExxH; cliva SNAP‑25 | difusão local, anticorpos neutralizantes |
+
+::: {.quiz data-resposta="3"}
+Pergunta de integração: qual das afirmações **não** é um exemplo de "uma pequena mudança estrutural muda o efeito adverso"?
+
+- Epóxido da escopolamina → pK~a~ menor → mais efeitos centrais que a atropina
+- Desmetilação do N do anel A (pancurônio → vecurônio) → menos taquicardia
+- Troca de éster por carbamato (ACh → carbacol) → maior seletividade muscarínica
+- Isolar um estereoisômero (atracúrio → cisatracúrio) → menos liberação de histamina
+
+::: {.quiz-exp}
+O carbamato do carbacol aumenta a **estabilidade**, mas **não** a seletividade — o carbacol é ativo em receptores muscarínicos e nicotínicos. A seletividade muscarínica vem do **β‑metil** (metacolina, betanecol).
+:::
+:::
+
+## Dez casos para fechar o capítulo
+
+Todos podem ser resolvidos com o que está neste capítulo — mas nenhum é de resposta imediata.
+Pense antes de abrir a resolução.
+
+::: {.caso}
+**Pronto-socorro rural, 2 h da manhã.** Trabalhador de 34 anos chega sonolento, com pupilas
+puntiformes, salivação intensa, sibilos difusos, vômitos, fasciculações nas coxas e bradicardia de
+42 bpm. A roupa cheira a solvente. A família conta que ele passou a tarde pulverizando uma lavoura.
+O plantonista administra atropina 1 mg e repete até secar as secreções, mas a fraqueza muscular não
+melhora e o paciente evolui para insuficiência respiratória.
+
+**Por que a atropina não resolveu a fraqueza, e o que faltou? Se a pralidoxima chegar da capital
+seis horas depois, ela ainda terá efeito?**
+
+<details><summary>Resolver</summary>
+
+A atropina é um antagonista **muscarínico**: resolve miose, secreções, broncoespasmo e bradicardia,
+mas não toca nos receptores **nicotínicos** da placa motora, onde o excesso de ACh causa
+despolarização persistente, fasciculações e, depois, bloqueio por dessensibilização — a fraqueza e a
+parada respiratória. Para isso é preciso reativar a enzima com uma **oxima** (pralidoxima), além de
+suporte ventilatório.
+
+Sobre as seis horas: depende do composto. Após a fosforilação, a enzima pode sofrer
+**envelhecimento** — perda de um grupo alquila, gerando um fosfato aniônico estabilizado por
+interação iônica com a His447 protonada, que repele o ataque nucleofílico da oxima. A meia-vida de
+envelhecimento varia de minutos (soman) a muitas horas ou dias (vários inseticidas
+dietilfosforados, como o clorpirifós-oxon). Para dimetilfosforados é da ordem de poucas horas. Ou
+seja: pode ainda haver benefício, maior quanto mais cedo, e a decisão não deve adiar atropina e
+ventilação.
+</details>
+:::
+
+::: {.caso}
+**Anestesia de urgência.** Paciente de 28 anos, vítima de queimadura extensa há 12 dias, precisa de
+intubação de sequência rápida. O residente propõe suxametônio, "porque é o mais rápido". O
+anestesista veta e pede rocurônio em dose alta.
+
+**Qual o risco do suxametônio nesse paciente, e por que o rocurônio em dose maior consegue um início
+de ação comparável?**
+
+<details><summary>Resolver</summary>
+
+Após queimadura extensa (ou desnervação, imobilização prolongada, trauma raquimedular), o músculo
+passa a expressar **receptores nicotínicos extrajuncionais** do tipo fetal (com subunidade γ) e α7,
+espalhados por toda a fibra e com canal que permanece aberto por mais tempo. Um agonista
+despolarizante como o suxametônio abre todos eles de uma vez: o efluxo maciço de K⁺ pode causar
+**hiperpotassemia grave e parada cardíaca**. A janela de risco começa por volta de 24–72 h após a
+lesão e dura meses.
+
+O rocurônio é um antagonista competitivo cerca de seis vezes **menos potente** que o vecurônio — e é
+justamente por isso que age rápido: pelo **princípio de Bowman**, um agente menos potente é
+administrado em número muito maior de moléculas, o gradiente de concentração até a placa motora é
+maior e a ocupação dos receptores acontece antes. Como bônus, o bloqueio pode ser revertido em
+minutos com sugamadex, que encapsula o rocurônio.
+</details>
+:::
+
+::: {.caso}
+**Ambulatório de geriatria.** Mulher de 79 anos com doença de Alzheimer em uso de donepezila 10 mg
+chega com queixa de urgência urinária. O urologista prescreve oxibutinina. Dois meses depois, a
+família relata piora importante da memória, confusão à noite e duas quedas.
+
+**Explique o problema em termos de estrutura química e proponha duas alternativas, justificando
+cada uma.**
+
+<details><summary>Resolver</summary>
+
+São dois erros sobrepostos. O primeiro é farmacodinâmico: a donepezila aumenta a ACh no córtex e a
+oxibutinina bloqueia os receptores M₁ corticais — **um fármaco anula o outro**, uma cascata de
+prescrição clássica. O segundo é estrutural: a oxibutinina é uma **amina terciária lipofílica**
+(logP alto, fração neutra apreciável em pH 7,4) que atravessa a barreira hematoencefálica com
+facilidade; ela está entre os fármacos com maior carga anticolinérgica central, associada a
+confusão, quedas e, em estudos observacionais de uso prolongado, a maior risco de demência.
+
+Alternativas: (1) **tróspio**, amônio quaternário, com carga permanente que praticamente impede a
+entrada no SNC; (2) **darifenacina**, seletiva para M₃ (poupa M₁ e M₂) e substrato da
+glicoproteína-P, que a bombeia de volta para fora do cérebro. Uma terceira opção, fora da classe, é
+o mirabegrona (agonista β₃), que não é anticolinérgico.
+</details>
+:::
+
+::: {.caso}
+**Sala de recuperação.** Após colecistectomia, a anestesista reverte o bloqueio com neostigmina.
+Um colega pergunta por que ela administrou também glicopirrônio, "já que o paciente precisa é de
+mais acetilcolina".
+
+**Responda ao colega. E por que glicopirrônio, e não atropina, em um paciente idoso?**
+
+<details><summary>Resolver</summary>
+
+A neostigmina não é seletiva de compartimento: ela aumenta a ACh na placa motora (onde se quer o
+efeito, no receptor nicotínico) **e** em todas as sinapses muscarínicas. O resultado indesejado é
+bradicardia, broncoespasmo, hipersecreção e cólicas. O antimuscarínico administrado junto bloqueia
+só o lado muscarínico e deixa a ACh fazer seu trabalho no nAChR — é separação farmacológica por
+tipo de receptor.
+
+Entre os dois antimuscarínicos, o **glicopirrônio é um amônio quaternário** e não atravessa a
+barreira hematoencefálica; a atropina é amina terciária e pode causar confusão e delirium pós-
+operatório no idoso. Além disso, o início de ação do glicopirrônio casa melhor com o da
+neostigmina, o que evita a taquicardia inicial seguida de bradicardia.
+</details>
+:::
+
+::: {.caso}
+**Pós-parto.** Puérpera de 31 anos, 10 horas após cesariana, com retenção urinária e bexiga
+palpável. O obstetra cogita betanecol oral. Na anamnese, a paciente relata asma persistente
+moderada, em uso de budesonida e formoterol.
+
+**Qual o conflito farmacológico? Que propriedade estrutural do betanecol o torna seguro quanto a
+efeitos centrais, e por que isso não ajuda aqui?**
+
+<details><summary>Resolver</summary>
+
+O betanecol é agonista **muscarínico seletivo** — seletivo entre M e N, não entre órgãos. O mesmo
+M₃ que contrai o detrusor contrai o músculo liso brônquico e aumenta a secreção: em asma, pode
+desencadear broncoespasmo. É contraindicação clássica, ao lado de bradicardia, úlcera péptica e
+obstrução mecânica.
+
+O betanecol é um **amônio quaternário**: carga permanente, não atravessa a barreira
+hematoencefálica, logo sem efeitos centrais. Mas o problema aqui não é central e sim periférico —
+nenhuma propriedade estrutural dele separa bexiga de brônquio, porque o receptor é o mesmo. A
+conduta razoável é cateterismo e tratamento da causa, não um colinomimético.
+</details>
+:::
+
+::: {.caso}
+**Oftalmologia.** Dois pacientes precisam de midríase para exame de fundo de olho: um homem de 25
+anos saudável e uma criança de 6 anos para refração sob cicloplegia. O residente tem à mão
+tropicamida, ciclopentolato e atropina colírio.
+
+**Qual escolher para cada um, e por que a atropina caiu em desuso para essa finalidade? Que relação
+estrutural explica a diferença de duração?**
+
+<details><summary>Resolver</summary>
+
+Para o adulto, **tropicamida**: midríase em 20–30 min e duração de 4–6 h. Para a criança em
+refração, **ciclopentolato**, que produz cicloplegia confiável com duração de cerca de 24 h (a
+criança tem grande capacidade de acomodação e exige bloqueio ciliar completo).
+
+A **atropina** é o éster do ácido trópico com o tropanol, muito estável às esterases oculares e com
+altíssima afinidade: a midríase dura de 7 a 14 dias — inaceitável para um exame, além da absorção
+sistêmica pela mucosa nasolacrimal (risco de febre, taquicardia e delirium em crianças). A duração
+curta da tropicamida vem de ser uma amida mais lábil e de menor afinidade; a homatropina, mais
+antiga, ilustra bem o princípio: trocar o ácido trópico pelo mandélico reduziu a duração de dias
+para horas. É a mesma lógica de "ponto fraco metabólico" do suxametônio, aplicada a um antagonista.
+</details>
+:::
+
+::: {.caso}
+**Neurologia.** Homem de 41 anos com ptose e diplopia que pioram ao fim do dia e fraqueza
+proximal. A suspeita é miastenia gravis. Antes dos anticorpos anti-AChR, o neurologista administra
+edrofônio e observa melhora imediata da ptose, que desaparece em poucos minutos.
+
+**Por que o edrofônio é adequado para o diagnóstico e não para o tratamento? Qual análogo é usado
+na manutenção e por quê?**
+
+<details><summary>Resolver</summary>
+
+O edrofônio **não é um carbamato**: não transfere grupo nenhum à serina. É um fenol quaternário que
+se liga de forma **reversível e não covalente**, com a hidroxila fenólica fazendo ligação de
+hidrogênio na região catalítica e o amônio quaternário ancorando no subsítio aniônico. Por isso
+age em segundos e sai em 5–10 minutos — perfeito para uma prova diagnóstica à beira do leito,
+inútil para manter a força ao longo do dia.
+
+Na manutenção usa-se **piridostigmina**: o dimetilcarbamato carbamoíla a serina, e a hidrólise da
+carbamoil-enzima leva dezenas de minutos (efeito de 3–6 h). O nitrogênio quaternário mantém o
+fármaco fora do SNC. Hoje o teste do edrofônio é pouco usado, substituído por sorologia,
+eletroneuromiografia e pelo teste do gelo.
+</details>
+:::
+
+::: {.caso}
+**UTI.** Paciente de 66 anos com sepse, insuficiência renal dialítica e hepatopatia alcoólica
+precisa de bloqueio neuromuscular contínuo para ventilação protetora. A enfermaria tem pancurônio,
+vecurônio, mivacúrio e cisatracúrio.
+
+**Escolha e justifique. Que efeito adverso específico você vigiaria no agente escolhido?**
+
+<details><summary>Resolver</summary>
+
+**Cisatracúrio.** Sua inativação principal é a **eliminação de Hofmann**: uma reação química
+espontânea, dependente apenas de pH e temperatura, em que o próton do carbono β ao nitrogênio
+quaternário — acidificado pelo efeito indutivo do N⁺ e pela carbonila do éster — é removido em pH
+7,4, rompendo a molécula. Não depende de fígado nem de rim, o que torna a duração previsível neste
+paciente.
+
+Os outros falham: pancurônio e vecurônio dependem de excreção renal e biliar (acúmulo e bloqueio
+prolongado), e o mivacúrio depende da butirilcolinesterase plasmática, produzida pelo fígado e já
+reduzida na sepse.
+
+A vigiar: acúmulo de **laudanosina**, metabólito terciário e lipofílico que atravessa a barreira
+hematoencefálica e, em concentrações altas, baixa o limiar convulsivo em modelos animais. Como o
+cisatracúrio é 4–5 vezes mais potente que a mistura de atracúrio, usa-se menos massa de fármaco e
+forma-se menos laudanosina — e ele quase não libera histamina. Atenção também à acidose e à
+hipotermia, que **retardam** a eliminação de Hofmann.
+</details>
+:::
+
+::: {.caso}
+**Reumatologia.** Mulher de 58 anos com síndrome de Sjögren queixa-se de boca seca intensa, que a
+impede de dormir. Começa pilocarpina 5 mg três vezes ao dia e melhora da xerostomia, mas abandona o
+tratamento por sudorese profusa e "calorões".
+
+**Explique o efeito adverso a partir da estrutura da pilocarpina e diga por que a cevimelina é
+oferecida como alternativa.**
+
+<details><summary>Resolver</summary>
+
+A pilocarpina é uma **amina terciária** (imidazol com pKa em torno de 7), não um amônio quaternário:
+em pH fisiológico há fração neutra suficiente para boa absorção oral e ampla distribuição. Como é
+agonista muscarínico não seletivo, ativa M₃ nas glândulas salivares (efeito desejado) e também nas
+glândulas sudoríparas — que são glândulas écrinas inervadas por fibras simpáticas **colinérgicas**.
+Daí a sudorese, o efeito adverso mais comum e a principal causa de abandono.
+
+A **cevimelina** é um agonista com preferência relativa por M₁/M₃ e com meia-vida mais longa, o que
+na prática produz menos sudorese em parte dos pacientes; ela também poupa relativamente o M₂
+cardíaco. Não é uma separação perfeita: continua sendo um agonista muscarínico, e sudorese e náusea
+seguem possíveis. Medidas simples (tomar à noite, fracionar a dose, saliva artificial) fazem parte
+da solução.
+</details>
+:::
+
+::: {.caso}
+**Psiquiatria, 2026.** Homem de 24 anos com primeiro episódio psicótico. O psiquiatra discute uma
+opção que não bloqueia receptores D₂: a combinação **xanomelina–tróspio**. O paciente pergunta por
+que precisa tomar "dois remédios" se só um trata a doença.
+
+**Responda com química. Por que não bastaria desenhar uma xanomelina que não saísse do cérebro?**
+
+<details><summary>Resolver</summary>
+
+A xanomelina é um agonista preferencial de M₁/M₄ e atua no estriado e no córtex — no M₄, freando a
+liberação de dopamina sem bloquear o receptor D₂. O problema que a enterrou nos anos 1990 foram os
+efeitos **periféricos**: náusea, vômito, sudorese e cólicas, por ativação de M₃ em glândulas e
+músculo liso.
+
+O tróspio é um **amônio quaternário**: carga permanente, não atravessa a barreira hematoencefálica.
+Ele bloqueia os receptores muscarínicos periféricos e deixa a xanomelina trabalhar sozinha no SNC.
+A separação é farmacocinética, não farmacodinâmica, e é por isso que precisa de duas moléculas: uma
+que entra no cérebro e outra que, por construção, nunca entra.
+
+Por que não uma xanomelina "cerebral"? Porque todo fármaco que chega ao SNC passa antes pela
+circulação sistêmica e banha os receptores periféricos no caminho. Só seria possível evitá-los com
+seletividade de **subtipo** suficiente para não tocar no M₃ — e o sítio ortostérico dos cinco
+subtipos é praticamente idêntico, como vimos no início do capítulo. É exatamente por isso que a
+pesquisa atual persegue **moduladores alostéricos** no vestíbulo extracelular, que é a região menos
+conservada do receptor.
+</details>
+:::
