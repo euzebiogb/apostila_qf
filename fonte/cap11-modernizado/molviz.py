@@ -1103,8 +1103,48 @@ def explorador_subtipos(itens):
     _widget("subtipos", {"itens": itens})
 
 
+def _embutir_img(caminho, largura_max=1000, qualidade=82):
+    """Devolve a imagem como data URI, para que ela viaje dentro do HTML.
+
+    O widget de mecanismo monta as <img> por JavaScript, depois do render: o
+    `embed-resources` do Quarto não as alcança, e a página publicada sem a
+    pasta `img/` ao lado mostrava imagem quebrada. Aqui elas entram no próprio
+    arquivo, o que também mantém a página funcionando offline.
+    """
+    import base64
+    import os
+    if not caminho or caminho.startswith(("data:", "http://", "https://")):
+        return caminho
+    if not os.path.exists(caminho):
+        return caminho
+    ext = os.path.splitext(caminho)[1].lower()
+    if ext == ".svg":
+        dados = open(caminho, "rb").read()
+        return "data:image/svg+xml;base64," + base64.b64encode(dados).decode()
+    try:
+        from PIL import Image
+        import io
+        im = Image.open(caminho)
+        if im.mode not in ("RGB", "L"):
+            im = im.convert("RGB")
+        if max(im.size) > largura_max:
+            escala = largura_max / max(im.size)
+            im = im.resize((round(im.width * escala), round(im.height * escala)),
+                           Image.LANCZOS)
+        buf = io.BytesIO()
+        im.save(buf, "JPEG", quality=qualidade, optimize=True)
+        dados = buf.getvalue()
+        mime = "image/jpeg"
+    except Exception:
+        dados = open(caminho, "rb").read()
+        mime = {".png": "image/png", ".gif": "image/gif",
+                ".webp": "image/webp"}.get(ext, "image/jpeg")
+    return f"data:{mime};base64," + base64.b64encode(dados).decode()
+
+
 def mecanismo(passos):
     """Mecanismo em passo a passo navegável. passos: lista de dicts rotulo, img, texto, eletrons."""
+    passos = [dict(p, img=_embutir_img(p.get("img", ""))) for p in passos]
     _widget("mecanismo", {"passos": passos})
 
 
