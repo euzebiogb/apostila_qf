@@ -1,0 +1,49 @@
+FAIXA 02 — DO ÓPIO À MORFINA: SEIS MIL ANOS EM UMA LINHA DO TEMPO
+Seção da página: "Do ópio à morfina" e "Os três alcaloides que importam"
+Duração estimada: 6 a 7 minutos
+
+[TEXTO PARA O SINTETIZADOR — começa aqui]
+
+A papoula, Papaver somniferum, acompanha a medicina desde antes da escrita. Mas o que nos interessa aqui não é a antiguidade do ópio. É uma data específica: mil oitocentos e quatro. Porque é nessa data que nasce, de fato, a química farmacêutica.
+
+Vamos por partes.
+
+Os sumérios cultivavam a papoula há mais de cinco mil anos e a chamavam de hul gil, que costuma ser traduzido como planta da alegria. O que eles colhiam era o látex seco da cápsula imatura, isto é, o ópio. E aqui já vale um aviso técnico: ópio não é uma substância. Ópio é uma mistura de mais de vinte alcaloides diferentes, em proporções que variam com a cultivar, com o clima, com o solo e com o momento da colheita.
+
+Mil e quinhentos anos antes de Cristo, o Papiro de Ebers, no Egito, já registra a papoula por escrito, com indicação e posologia. Isso é notável: é medicina baseada em observação, e não em magia. Entre os usos registrados está o de acalmar crianças que choram. Guarde essa indicação. Ela vai reaparecer, de forma trágica, três mil anos depois, quando falarmos de codeína e de farmacogenética.
+
+Em mil quinhentos e vinte e sete, Paracelso dissolve ópio em álcool e cria o láudano. A inovação aqui é farmacotécnica: o etanol extrai os alcaloides e produz uma preparação líquida, dosável, estável. É um avanço real. Mas repare no limite: o teor de morfina continua variando de lote para lote. O médico dosa o líquido, não a substância.
+
+No século dezenove, o ópio vira commodity internacional. As Guerras do Ópio, entre mil oitocentos e trinta e nove e mil oitocentos e cinquenta e oito, são travadas para forçar a China a importar ópio cultivado na Índia britânica. Ao mesmo tempo, na Inglaterra vitoriana, o láudano era vendido em mercearia, sem receita, inclusive em xaropes para bebês.
+
+E então, mil oitocentos e quatro.
+
+Friedrich Sertürner era aprendiz de boticário na cidade alemã de Paderborn. Ele extraiu do ópio um sólido cristalino, de caráter básico, e percebeu que aquilo ali era o princípio ativo. Foi o primeiro alcaloide isolado de uma planta na história. Ele testou em si mesmo e em três amigos, quase os matou com a dose, e batizou a substância de morfina, em homenagem a Morfeu, o deus grego dos sonhos.
+
+Pare um instante nesse ponto, porque ele é maior do que parece.
+
+Antes de Sertürner, prescrever ópio era prescrever uma incógnita. Depois de Sertürner, pela primeira vez na história da medicina, um médico pôde escrever um número e esperar o mesmo efeito. Toda a farmacologia quantitativa que você estuda depende desse passo: a curva dose-resposta, a potência relativa, o índice terapêutico, a dose equianalgésica. Nada disso faz sentido enquanto o que se administra é uma mistura de teor desconhecido. A passagem da preparação para a molécula é o ato fundador da nossa disciplina.
+
+Mil oitocentos e cinquenta e três traz a seringa hipodérmica. A injeção leva a morfina direto à circulação e contorna o metabolismo de primeira passagem. Na Guerra Civil Americana a morfina foi usada com generosidade, e a epidemia de dependência que se seguiu ganhou um nome: doença do soldado. Existe um detalhe que vale mencionar, porque é quase um resumo do capítulo: os frascos comerciais de morfina da época traziam, lado a lado, duas inscrições. Veneno. E, pode causar hábito.
+
+Entre mil oitocentos e setenta e quatro e mil oitocentos e noventa e oito, acontece o primeiro grande erro de projeto da classe. O químico inglês C. R. Alder Wright acetila as duas hidroxilas da morfina. Em mil oitocentos e noventa e oito a Bayer lança o produto como antitussígeno, com a alegação de que não causaria dependência. O nome comercial era heroína. Nós vamos estudar essa molécula em detalhe mais adiante, e você vai ver que acetilar não mudou o alvo. Mudou a velocidade de chegada. E é a velocidade que vicia.
+
+Para fechar a linha do tempo: em mil novecentos e vinte e cinco, Robinson e Gulland propõem a estrutura pentacíclica correta da morfina. E em mil novecentos e cinquenta e dois, Gates e Tschudi completam a síntese total, publicada no Jornal da Sociedade Americana de Química. Entre essas duas datas, a química medicinal deixa de apenas extrair e passa a poder desenhar análogos. Tudo o que vem nos próximos capítulos desta página depende desse salto.
+
+Agora, os três alcaloides que importam.
+
+O ópio tem mais de vinte alcaloides, mas três sustentam este capítulo inteiro.
+
+O primeiro é a morfina, o protótipo. Ela é a referência de potência da classe: quando se diz que um opioide é dez vezes mais potente, está implícito que a comparação é com a morfina.
+
+O segundo é a codeína, que é simplesmente a morfina com o fenol metilado. Repare que a diferença é um único grupo metila. Esse metila, como veremos, derruba a afinidade pelo receptor em cerca de duzentas vezes e transforma a molécula num pró-fármaco. A codeína praticamente não é analgésica por si mesma.
+
+O terceiro é a tebaína, e esse caso é curioso. A tebaína não tem nenhum uso clínico próprio: ela é tóxica e convulsivante. E, mesmo assim, é a matéria-prima semissintética de quase tudo o que veio depois. Da oxicodona à buprenorfina, boa parte da farmácia hospitalar moderna sai da tebaína. É um lembrete útil de que uma molécula inútil como fármaco pode ser indispensável como ponto de partida.
+
+Na figura da página, as três estão desenhadas lado a lado, na mesma orientação, com as diferenças em relação à morfina pintadas de verde. Olhe para elas antes de seguir: o resto do capítulo é, em boa medida, a história do que aconteceu quando os químicos começaram a mexer nesses pontos verdes.
+
+[TEXTO PARA O SINTETIZADOR — termina aqui]
+
+REFERÊNCIAS CITADAS NESTA FAIXA
+Gates M, Tschudi G. The synthesis of morphine. J Am Chem Soc 1952. https://doi.org/10.1021/ja01124a538
+(DOI resolvido e conferido; artigo não lido na íntegra — citado apenas como marco histórico de data e autoria.)

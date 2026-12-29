@@ -1,0 +1,46 @@
+FAIXA 12 — ANTAGONISTAS E O NASCIMENTO DA IDEIA DE RECEPTOR
+Seção da página: "Antagonistas e o nascimento da ideia de receptor"
+Duração estimada: 5 a 6 minutos
+
+[TEXTO PARA O SINTETIZADOR — começa aqui]
+
+Esta faixa tem duas partes. Primeiro, os antagonistas como fármacos. Depois, uma história de epistemologia que eu considero a mais bonita deste capítulo: como uma anomalia de relação estrutura-atividade levou à descoberta de que existiam vários receptores opioides, antes que qualquer um deles tivesse sido visto.
+
+Começando pelos fármacos.
+
+A naloxona você já conhece: nitrogênio alila, hidroxila quatorze, cetona na posição seis. Antagonista competitivo puro nos três receptores. É administrada por via venosa, intramuscular ou intranasal, e essa última apresentação transformou o resgate de overdose em algo que leigos treinados podem fazer.
+
+O problema farmacocinético, que vale repetir porque mata gente, é a duração: trinta a noventa minutos. Se o agonista que causou a overdose for de ação longa, como a metadona, ou estiver acumulado em gordura, como a fentanila depois de uso prolongado, a naloxona acaba antes do agonista. O paciente volta a deprimir a respiração. Isso se chama renarcotização.
+
+A naltrexona troca o alila pelo ciclopropilmetila. Ganha biodisponibilidade oral e meia-vida longa. É usada na manutenção da abstinência, tanto de opioides quanto de álcool. Precipita abstinência se administrada antes da desintoxicação completa, e tem hepatotoxicidade em doses altas.
+
+O naltrindol é um caso diferente e muito elegante: ele tem um indol fundido aos carbonos seis e sete, e isso o torna um antagonista seletivo do receptor delta. Esse indol não contribui com afinidade genérica: ele funciona como um endereço, uma peça que só encaixa no bolso do receptor delta. Voltaremos a essa ideia na faixa sobre seletividade.
+
+A nalbufina tem nitrogênio ciclobutilmetila e a hidroxila da posição seis restaurada. Ela é agonista no receptor capa e antagonista no mi. O resultado clínico é analgesia com teto de depressão respiratória, ao preço de disforia e sedação. E, importante, ela antagoniza agonistas totais: não se combina com morfina esperando soma de efeitos.
+
+Agora, a segunda parte. A história.
+
+Nos anos mil novecentos e cinquenta, a nalorfina colocou os farmacologistas diante de uma contradição que, na teoria da época, não tinha solução.
+
+De um lado, a nalorfina revertia a depressão respiratória da morfina. Portanto, era antagonista.
+
+De outro lado, a nalorfina era, ela própria, analgésica. E causava disforia e alucinações, efeitos próprios, ativos, que a morfina não causava. Portanto, era agonista de alguma coisa.
+
+Como uma molécula pode ser antagonista e agonista ao mesmo tempo? Na teoria clássica de receptor único, com um sítio único, não pode. Ou ela ativa, ou ela bloqueia.
+
+Em mil novecentos e sessenta e sete, William Martin publicou, na Pharmacological Reviews, a proposta que resolvia o impasse: a contradição só desaparece se existir mais de um tipo de receptor opioide. A nalorfina seria antagonista em um deles e agonista em outro. Martin e colaboradores vieram depois a nomear os tipos a partir dos fármacos protótipos, e dessa tradição vêm as letras gregas que usamos até hoje.
+
+Pare e aprecie o que aconteceu aqui. A existência de subtipos de receptores opioides foi deduzida de uma anomalia de relação estrutura-atividade. Não de uma purificação de proteína, não de uma estrutura cristalográfica, não de uma clonagem. De uma incoerência farmacológica que alguém levou a sério em vez de descartar.
+
+A confirmação bioquímica veio em mil novecentos e setenta e três, quando Candace Pert e Solomon Snyder, publicando na Science, usaram naloxona radiomarcada e mostraram, em tecido nervoso, sítios de ligação que eram saturáveis e estereosseletivos. Saturáveis, isto é, em número finito, como se espera de um receptor e não de uma dissolução inespecífica em membrana. E estereosseletivos, isto é, discriminando enantiômeros, exatamente como a farmacologia previa desde a morfina natural e a sua imagem especular inativa.
+
+Note a sequência completa, porque ela é um modelo de como a ciência funciona. A estereosseletividade dos analgésicos sugeria um sítio de ligação definido, já nos anos cinquenta. A anomalia da nalorfina exigiu mais de um sítio, em mil novecentos e sessenta e sete. A ligação radiomarcada provou que os sítios existiam, em mil novecentos e setenta e três. A clonagem identificou os genes, no início dos anos noventa. E a cristalografia e a criomicroscopia mostraram os sítios em detalhe atômico, a partir de dois mil e doze.
+
+Cinquenta anos entre a dedução e a fotografia. E, quando a fotografia chegou, ela confirmou o essencial do que tinha sido deduzido. Isso deveria dar alguma confiança a quem hoje trabalha com inferência indireta: modelos bem feitos, construídos a partir de relações estrutura-atividade cuidadosas, resistem ao teste do tempo.
+
+[TEXTO PARA O SINTETIZADOR — termina aqui]
+
+REFERÊNCIAS CITADAS NESTA FAIXA
+Martin WR. Opioid antagonists. Pharmacol Rev 1967. https://doi.org/10.1016/s0031-6997%2825%2907161-3
+Pert CB, Snyder SH. Opiate receptor: demonstration in nervous tissue. Science 1973. https://doi.org/10.1126/science.179.4077.1011
+(Os dois DOIs foram resolvidos e conferidos; nenhum consta como retratado. Os artigos não foram lidos na íntegra: são citados como os marcos históricos da proposta de subtipos e da demonstração bioquímica dos sítios de ligação.)

@@ -1,0 +1,67 @@
+FAIXA 07 — REA 3: O NITROGÊNIO É O INTERRUPTOR
+Seção da página: "REA 3 — o nitrogênio é o interruptor"
+Duração estimada: 7 a 8 minutos
+
+[TEXTO PARA O SINTETIZADOR — começa aqui]
+
+Esta é a descoberta mais elegante da classe, e eu diria que é uma das mais elegantes de toda a química medicinal. O substituinte do nitrogênio decide se a molécula liga ou desliga o receptor.
+
+Preste atenção na formulação, porque ela é precisa. A afinidade continua alta: a ponte salina com o aspartato cento e quarenta e nove não depende de quem está pendurado no nitrogênio. O que muda é a eficácia intrínseca, isto é, a capacidade de estabilizar a conformação ativa do receptor.
+
+Aqui está, em estado puro, a diferença entre afinidade e eficácia que eu pedi para você guardar na abertura.
+
+A regra foi estabelecida empiricamente nos anos mil novecentos e cinquenta, por tentativa e erro, e só foi explicada estruturalmente depois de dois mil e doze. Ela diz o seguinte.
+
+Nitrogênio com metila, como na morfina: agonista total.
+
+Nitrogênio com fenetila, isto é, dois carbonos e um anel aromático, como na N-fenetilnormorfina, na fenazocina e na fentanila: agonista ainda mais potente.
+
+Nitrogênio com alila, três carbonos com uma dupla terminal, como na nalorfina: agonista parcial ou antagonista misto.
+
+Nitrogênio com ciclopropilmetila, como na naltrexona e na buprenorfina: antagonista, ou agonista parcial de altíssima afinidade.
+
+Olhe para esses quatro substituintes. Eles são todos pequenos e todos lipofílicos. Nenhum deles muda a carga, nenhum muda o esqueleto, nenhum toca no fenol. E eles cobrem todo o espectro farmacológico, do agonista total ao antagonista puro. Se você quiser convencer alguém de que química medicinal é uma ciência de precisão, esse é o exemplo.
+
+A página traz um quadro que eu recomendo explorar com calma: o quadrado clássico da relação estrutura-atividade opioide. Ele tem dois interruptores independentes. Um deles acrescenta a hidroxila quatorze e a cetona na posição seis. O outro troca a metila do nitrogênio por alila. Você pode ligar e desligar cada um e ver a molécula mudar de papel.
+
+Com os dois desligados, você tem a morfina: agonista total.
+
+Ligando só o primeiro, você tem a oximorfona: afinidade maior, agonismo total mantido, cerca de dez vezes a potência da morfina.
+
+Ligando só o segundo, você tem a nalorfina: a mesma molécula vira antagonista no receptor mi, com agonismo no capa. Ela reverte a depressão respiratória da morfina. Mas causa disforia e alucinações, pelo componente capa.
+
+E ligando os dois, você tem a naloxona: afinidade altíssima, eficácia praticamente nula. O antídoto da overdose, que reverte a depressão respiratória em um a dois minutos por via venosa.
+
+Quatro moléculas, dois interruptores, uma lógica inteira.
+
+Agora a pergunta que todo aluno curioso faz: por que o alila desliga e o fenetila liga? As estruturas respondem.
+
+No receptor mi existe um triptofano na posição seis ponto quarenta e oito, que na estrutura humana é o triptofano duzentos e noventa e cinco. Esse resíduo é o que a literatura chama de interruptor rotamérico. Para que o receptor ative, ele precisa girar, permitindo que a hélice seis se afaste e abra, do lado de dentro da célula, o sítio onde a proteína G se encaixa.
+
+Um substituinte curto e rígido, como o alila ou o ciclopropilmetila, se aloja justamente no caminho desse giro. Ele trava o receptor na conformação inativa. A molécula liga com afinidade enorme e não ativa nada.
+
+Um substituinte longo e flexível, como o fenetila, passa ao largo do interruptor e mergulha num bolso lipofílico lateral, entre as hélices dois e três, formado pela glutamina cento e vinte e seis, a asparagina cento e vinte e nove e o triptofano cento e trinta e cinco. Ao ocupar esse bolso, ele puxa as hélices para a conformação ativa.
+
+Você pode conferir isso você mesmo na figura das quatro regiões do sítio, na página: o bolso verde está vazio quando o ligante é a morfina, e ocupado quando é a fentanila. E nós vamos medir essa diferença, em angstroms, daqui a duas seções.
+
+Vale percorrer a série do nitrogênio inteira, porque cada degrau ensina alguma coisa.
+
+A normorfina não tem substituinte nenhum, só o hidrogênio. Afinidade e potência bem menores que a morfina. Conclusão: o nitrogênio precisa de um substituinte lipofílico. O bolso existe e quer ser preenchido.
+
+A morfina, com metila, preenche o começo desse bolso. Agonista total.
+
+A N-fenetilnormorfina, com fenetila, tem afinidade cerca de sete vezes maior que a morfina e potência vinte a trinta vezes maior in vivo. Ela nunca foi desenvolvida comercialmente, por uma razão que diz muito sobre o campo: potência alta demais num ambiente regulatório restritivo.
+
+A nalorfina, com alila, foi o primeiro reversor de overdose, em mil novecentos e cinquenta e quatro. Ela saiu de uso por causa da disforia e das alucinações mediadas pelo receptor capa, mas ela tem um lugar na história que nenhuma outra molécula tem, e isso é assunto de uma faixa inteira mais adiante.
+
+A naloxona, com alila mais hidroxila quatorze mais cetona em seis, é o antagonista competitivo puro nos três receptores. Uma observação clínica importantíssima: a meia-vida dela é de trinta a noventa minutos, mais curta que a de muitos agonistas. O paciente pode ser revertido e voltar a deprimir a respiração quando a naloxona acabar. Isso se chama renarcotização, e é por isso que a naloxona não é alta hospitalar: é começo de observação.
+
+E a naltrexona troca o alila pelo ciclopropilmetila. O ganho é farmacocinético: biodisponibilidade oral e meia-vida longa, com o metabólito seis-beta-naltrexol durando cerca de treze horas. Por isso ela serve para manutenção da abstinência, de opioides e também de álcool, enquanto a naloxona serve para o resgate agudo. Mesma família, mesma eficácia nula, usos clínicos completamente diferentes, decididos pela farmacocinética.
+
+Um último alerta clínico, que é tema de um dos quizzes da página. Se um paciente em uso crônico de altas doses de agonista total recebe buprenorfina, que é agonista parcial de afinidade altíssima, o que acontece não é soma de efeitos. É abstinência precipitada. A buprenorfina expulsa o agonista total do receptor, porque tem afinidade muito maior, e entrega menos eficácia por receptor ocupado. A ativação total despenca. É por isso que a buprenorfina só é iniciada quando o paciente já está em abstinência leve a moderada. Afinidade e eficácia, de novo, decidindo juntas o desfecho clínico.
+
+[TEXTO PARA O SINTETIZADOR — termina aqui]
+
+REFERÊNCIAS CITADAS NESTA FAIXA
+Huang W et al. Structural insights into µ-opioid receptor activation. Nature 2015. https://doi.org/10.1038/nature14886
+(DOI resolvido e conferido; não consta como retratado. Artigo não lido na íntegra: citado como a estrutura do receptor mi ativado com o agonista morfinano N-fenetil BU72, base estrutural do papel do triptofano 6.48.)

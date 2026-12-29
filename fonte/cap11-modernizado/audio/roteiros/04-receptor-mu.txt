@@ -1,0 +1,63 @@
+FAIXA 04 — O ALVO, EM NÍVEL ATÔMICO: O RECEPTOR MI
+Seção da página: "O alvo, em nível atômico" e "A morfina no sítio"
+Duração estimada: 7 a 8 minutos
+
+[TEXTO PARA O SINTETIZADOR — começa aqui]
+
+Antes do átomo, o circuito. Vale a pena saber onde, no corpo, a analgesia acontece, porque isso explica quase todos os efeitos adversos da classe.
+
+A ação analgésica do opioide acontece, em boa medida, na primeira sinapse da dor, no corno dorsal da medula espinhal. Ali o receptor mi está em dois lugares ao mesmo tempo, e faz duas coisas diferentes.
+
+No terminal pré-sináptico, o receptor mi fecha canais de cálcio dependentes de voltagem. Sem entrada de cálcio, não há fusão de vesículas, e a liberação de glutamato e de substância P despenca. O sinal de dor sai mais fraco.
+
+No neurônio pós-sináptico, o mesmo receptor abre canais de potássio. O potássio sai da célula, o interior fica mais negativo, o neurônio hiperpolariza. O sinal que chega encontra uma célula menos excitável.
+
+Repare na elegância: o sinal chega mais fraco e encontra um alvo menos receptivo. É por isso que o opioide é tão eficaz na dor nociceptiva. E repare também que esse mesmo mecanismo, aplicado em outro tecido, produz outra coisa: nos plexos nervosos do intestino, menos neurotransmissor significa menos motilidade, ou seja, constipação. No tronco encefálico, significa menos resposta ao dióxido de carbono, ou seja, depressão respiratória. Não existe efeito adverso misterioso aqui: existe o mesmo mecanismo em tecidos diferentes.
+
+Agora vamos ao átomo.
+
+Durante quase dois séculos o farmacóforo opioide foi uma inferência indireta. Isso mudou em dois mil e doze, quando a revista Nature publicou, no mesmo número, as primeiras estruturas cristalográficas dos receptores opioides. O receptor mi, ligado a um antagonista morfinânico, foi resolvido por Manglik e colaboradores. O receptor delta, com naltrindol, por Granier e colaboradores. O receptor capa, com JDTic, por Wu e colaboradores. Foi uma das semanas mais produtivas da história da farmacologia molecular.
+
+Essas primeiras estruturas, porém, mostravam o receptor no estado inativo. Para ver o receptor ligado e funcionando, foi preciso esperar a criomicroscopia eletrônica. Em dois mil e dezoito, Koehl e colaboradores publicaram o complexo do receptor mi ativo com a proteína G i. E em dois mil e vinte e dois, Zhuang e colaboradores, na revista Cell, publicaram algo especialmente útil para nós: o mesmo receptor mi humano, no mesmo estado ativo, acoplado à proteína G i, resolvido duas vezes, com dois ligantes diferentes. Numa delas, a morfina. Na outra, a fentanila.
+
+Essas duas estruturas são a espinha dorsal deste capítulo, e elas estão depositadas no Banco de Dados de Proteínas sob os códigos oito E F seis, com morfina, e oito E F cinco, com fentanila. Pense no que isso oferece: duas fotografias do mesmo receptor, no mesmo estado, mudando apenas a molécula que está dentro dele. É o experimento controlado que todo professor sonha ter.
+
+Vamos à morfina no sítio.
+
+O nitrogênio protonado da morfina está a três vírgula seis sete angstroms de um oxigênio do carboxilato do aspartato cento e quarenta e nove. Essa é a ponte salina que define a classe inteira. Em volta, o esqueleto pentacíclico fica cercado por uma parede hidrofóbica: tirosina cento e cinquenta, metionina cento e cinquenta e três, valina duzentos e trinta e oito, isoleucina duzentos e noventa e oito, valina trezentos e dois, isoleucina trezentos e vinte e quatro.
+
+E aqui vem uma surpresa que vale uma discussão inteira em sala.
+
+Lembra que o farmacóforo exigia uma hidroxila fenólica na posição três, responsável pela afinidade? Pois nesta estrutura essa hidroxila não faz nenhuma ligação de hidrogênio direta com a proteína. O parceiro polar mais próximo dela, a hidroxila da tirosina cento e cinquenta, está a quatro vírgula sete cinco angstroms. A histidina duzentos e noventa e nove está a seis vírgula oito angstroms. Nenhuma dessas distâncias é ligação de hidrogênio direta.
+
+Então o fenol não importa? Importa, e muito. O que essas distâncias indicam é outra coisa: elas são exatamente a separação que se espera de uma ponte mediada por uma molécula de água, uma água estrutural que não está modelada nessa densidade experimental. O fenol fala com a histidina por intermédio da água.
+
+Guarde esse detalhe, porque ele vai explicar, daqui a pouco, a diferença mais importante entre a morfina e a fentanila.
+
+Ainda sobre o mapa de interação da página: você vai ver ali uma ligação de hidrogênio de dois vírgula oito angstroms com a tirosina cento e cinquenta. Preste atenção em quem a faz. Não é o fenol. É o oxigênio da ponte éter quatro, cinco, aquele anel E que vamos remover mais adiante na escada da simplificação.
+
+Uma observação prática sobre numeração, que poupa confusão na hora de ler artigos.
+
+A literatura mais antiga, baseada no receptor de rato, fala em aspartato cento e quarenta e sete, triptofano duzentos e noventa e três, histidina duzentos e noventa e sete e tirosina trezentos e vinte e seis. As estruturas de criomicroscopia recentes, com a construção humana, numeram os mesmos resíduos como cento e quarenta e nove, duzentos e noventa e cinco, duzentos e noventa e nove e trezentos e vinte e oito. São os mesmos aminoácidos, em espécies diferentes.
+
+Para resolver isso, a literatura de receptores acoplados à proteína G usa a numeração de Ballesteros e Weinstein, que é independente de espécie. Nela, o primeiro número é a hélice transmembranar e o segundo é a posição relativa ao resíduo mais conservado daquela hélice, que recebe o número cinquenta. Assim, o nosso aspartato é três ponto trinta e dois: hélice três, dezoito posições antes do resíduo mais conservado. O triptofano do interruptor é seis ponto quarenta e oito. A histidina do fenol é seis ponto cinquenta e dois. Os três sistemas convivem no mesmo artigo com uma frequência incômoda, e saber traduzir entre eles é parte do ofício.
+
+Por fim, a página mostra o sítio dividido em quatro regiões funcionais, com cores. Vale olhar com calma, porque cada uma vai ser protagonista de uma seção adiante.
+
+Em vermelho, a âncora iônica: o aspartato três ponto trinta e dois.
+
+Em roxo, o interruptor conformacional: o triptofano seis ponto quarenta e oito.
+
+Em azul, o subsítio polar do fenol: tirosina cento e cinquenta e histidina duzentos e noventa e nove.
+
+E em verde, um bolso menor, entre as hélices dois e três, formado por glutamina cento e vinte e seis, asparagina cento e vinte e nove e triptofano cento e trinta e cinco. Esse bolso verde está completamente vazio quando o ligante é a morfina. Quando o ligante é a fentanila, ele está ocupado. Essa diferença vale cem vezes em potência, e nós vamos medi-la.
+
+[TEXTO PARA O SINTETIZADOR — termina aqui]
+
+REFERÊNCIAS CITADAS NESTA FAIXA
+Manglik A et al. Crystal structure of the µ-opioid receptor bound to a morphinan antagonist. Nature 2012. https://doi.org/10.1038/nature10954
+Granier S et al. Structure of the δ-opioid receptor bound to naltrindole. Nature 2012. https://doi.org/10.1038/nature11111
+Wu H et al. Structure of the human κ-opioid receptor in complex with JDTic. Nature 2012. https://doi.org/10.1038/nature10939
+Koehl A et al. Structure of the µ-opioid receptor–Gi protein complex. Nature 2018. https://doi.org/10.1038/s41586-018-0219-7
+Zhuang Y et al. Molecular recognition of morphine and fentanyl by the human μ-opioid receptor. Cell 2022. https://doi.org/10.1016/j.cell.2022.09.041
+(Os cinco DOIs foram resolvidos e conferidos; nenhum artigo consta como retratado. Os artigos não foram lidos na íntegra: as distâncias e os contatos citados nesta faixa foram medidos por nós diretamente nos arquivos PDB 8EF6 e 8EF5, e não extraídos do texto dos artigos.)

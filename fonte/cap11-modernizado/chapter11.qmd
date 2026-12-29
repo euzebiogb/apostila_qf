@@ -1,6 +1,6 @@
 # Opioides {#sec-opioides}
 
-<div class="faixa" data-faixa="01" data-min="4"></div>
+<div class="faixa" data-faixa="01" data-min="4" data-dir="audio/cap11/"></div>
 
 ```{=html}
 <link rel="stylesheet" href="assets/interativos.css">
@@ -43,7 +43,7 @@ estrutura.
 
 ## Do ópio à morfina: seis mil anos em uma linha do tempo
 
-<div class="faixa" data-faixa="02" data-min="7"></div>
+<div class="faixa" data-faixa="02" data-min="5" data-dir="audio/cap11/"></div>
 
 A papoula (*Papaver somniferum*) acompanha a medicina desde antes da escrita. O que muda, em 1804, é
 que pela primeira vez um princípio ativo é **isolado, pesado e dosado**. É dessa mudança — da
@@ -122,7 +122,7 @@ quantitativa — curva dose-resposta, potência relativa, índice terapêutico �
 
 ## O farmacóforo opioide
 
-<div class="faixa" data-faixa="03" data-min="6"></div>
+<div class="faixa" data-faixa="03" data-min="5" data-dir="audio/cap11/"></div>
 
 A morfina é **pentacíclica e rígida**. Essa rigidez foi um presente para a química medicinal: como a
 molécula quase não muda de conformação, a distância entre seus grupos funcionais é praticamente fixa,
@@ -175,7 +175,7 @@ potência (vários análogos rígidos são inativos) nem protege do metabolismo.
 
 ## O alvo, em nível atômico: o receptor μ
 
-<div class="faixa" data-faixa="04" data-min="8"></div>
+<div class="faixa" data-faixa="04" data-min="7" data-dir="audio/cap11/"></div>
 
 Antes do átomo, o circuito. A ação analgésica do opioide acontece, em boa medida, na primeira
 sinapse da dor, no corno dorsal da medula: o receptor μ **pré-sináptico** fecha canais de cálcio e
@@ -298,7 +298,7 @@ protonada liga.
 
 ## REA 1 — as posições 3 e 6 da morfina {#sec-rea36}
 
-<div class="faixa" data-faixa="05" data-min="8"></div>
+<div class="faixa" data-faixa="05" data-min="6" data-dir="audio/cap11/"></div>
 
 O primeiro conjunto de análogos da morfina nasceu da pergunta mais simples possível: *e se
 mexermos nas duas hidroxilas?* A resposta é uma aula inteira de farmacocinética, porque nenhuma
@@ -409,7 +409,7 @@ de recomendar uma rotação de opioide que a farmácia não consegue comprar.
 
 ## REA 2 — a família da tebaína: 14-OH e a 6-cetona
 
-<div class="faixa" data-faixa="06" data-min="6"></div>
+<div class="faixa" data-faixa="06" data-min="4" data-dir="audio/cap11/"></div>
 
 A tebaína é inútil como fármaco e indispensável como matéria-prima. Dela saem, por oxidação e
 hidrogenação catalítica, os opioides semissintéticos que dominam a prescrição hospitalar.
@@ -494,7 +494,7 @@ que a FDA e a EMA contraindicaram codeína em menores de 12 anos e após amigdal
 
 ## REA 3 — o nitrogênio é o interruptor {#sec-nitrogenio}
 
-<div class="faixa" data-faixa="07" data-min="8"></div>
+<div class="faixa" data-faixa="07" data-min="6" data-dir="audio/cap11/"></div>
 
 Aqui está a descoberta mais elegante da classe: **o substituinte do nitrogênio decide se a molécula
 liga ou desliga o receptor**. A afinidade continua alta — a ponte salina com o Asp149 não depende do
@@ -603,7 +603,7 @@ já está em abstinência leve a moderada.
 
 ## REA 4 — a escada da simplificação molecular {#sec-escada}
 
-<div class="faixa" data-faixa="08" data-min="8"></div>
+<div class="faixa" data-faixa="08" data-min="5" data-dir="audio/cap11/"></div>
 
 Essa é a espinha dorsal do capítulo. A pergunta que organizou cinquenta anos de química medicinal
 foi: **de quantos dos cinco anéis da morfina realmente precisamos?** A resposta, degrau por degrau,
@@ -695,7 +695,7 @@ rea([
 
 ### Degrau 4 — 4-anilidopiperidinas: a fentanila
 
-<div class="faixa" data-faixa="09" data-min="9"></div>
+<div class="faixa" data-faixa="09" data-min="7" data-dir="audio/cap11/"></div>
 
 Paul Janssen partiu da meperidina com uma hipótese simples: se a potência vem da capacidade de
 chegar ao receptor, aumentar a lipofilia deve aumentar a potência. Trocou o éster por uma
@@ -925,7 +925,7 @@ escala_log([
 
 ## Fentanila: por que cem vezes {#sec-fentanila}
 
-<div class="faixa" data-faixa="10" data-min="7"></div>
+<div class="faixa" data-faixa="10" data-min="6" data-dir="audio/cap11/"></div>
 
 Esta seção existe porque o capítulo tem duas estruturas do **mesmo receptor, no mesmo estado
 ativo**, diferindo apenas no ligante: 8EF6 com morfina e 8EF5 com fentanila. É a comparação mais
@@ -988,7 +988,7 @@ naloxona de resgate passou a exigir doses repetidas.
 
 ## Orvinóis: a ponte 6,14 e a buprenorfina
 
-<div class="faixa" data-faixa="11" data-min="6"></div>
+<div class="faixa" data-faixa="11" data-min="5" data-dir="audio/cap11/"></div>
 
 ![A reação de Diels-Alder que criou a classe: a tebaína (aqui como oripavina) recebe a ponte 6,14, e o substituinte em C-7 projeta um braço para uma região do receptor que nenhum morfinano alcançava.](img/orvinois-diels-alder.jpg){#fig-orvinois-da width="88%"}
 
@@ -1028,7 +1028,7 @@ eficácia parcial, é o tempo de residência no receptor.
 
 ## Antagonistas e o nascimento da ideia de receptor
 
-<div class="faixa" data-faixa="12" data-min="6"></div>
+<div class="faixa" data-faixa="12" data-min="5" data-dir="audio/cap11/"></div>
 
 ```{python}
 #| label: fig-rea-antagonistas
@@ -1071,7 +1071,7 @@ portanto, **deduzida de uma anomalia de REA** antes de ser provada bioquimicamen
 
 ## PAMORAs: usar a barreira hematoencefálica como filtro de projeto {#sec-pamoras}
 
-<div class="faixa" data-faixa="13" data-min="7"></div>
+<div class="faixa" data-faixa="13" data-min="5" data-dir="audio/cap11/"></div>
 
 A constipação induzida por opioides é mediada pelos mesmos receptores μ, só que nos plexos do tubo
 digestivo. Se o antagonista não puder entrar no cérebro, ele desfaz a constipação sem desfazer a
@@ -1187,7 +1187,7 @@ esterases é da **remifentanila** e explica o fim do efeito, não o início.
 
 ## Seletividade μ, δ e κ
 
-<div class="faixa" data-faixa="14" data-min="8"></div>
+<div class="faixa" data-faixa="14" data-min="7" data-dir="audio/cap11/"></div>
 
 Os três receptores compartilham 49–58 % de identidade de sequência e um sítio ortostérico quase
 idêntico: o Asp3.32, o Trp6.48 e a parede hidrofóbica estão em todos. A seletividade, quando
@@ -1357,7 +1357,7 @@ serie2d(s("oliceridina", "nalfurafina", "NFEPP"), por_linha=2,
 
 ## As sete alavancas deste capítulo
 
-<div class="faixa" data-faixa="15" data-min="6"></div>
+<div class="faixa" data-faixa="15" data-min="5" data-dir="audio/cap11/"></div>
 
 Sete decisões de desenho percorreram o capítulo inteiro. Cada uma está aqui com a molécula que
 melhor a representa e com o caminho de volta para a seção onde ela apareceu — clique no ↩ para

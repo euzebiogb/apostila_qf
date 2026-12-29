@@ -1,0 +1,48 @@
+FAIXA 13 — PAMORAS: A BARREIRA HEMATOENCEFÁLICA COMO FILTRO DE PROJETO
+Seção da página: "PAMORAs"
+Duração estimada: 6 a 7 minutos
+
+[TEXTO PARA O SINTETIZADOR — começa aqui]
+
+Esta seção é a minha favorita para mostrar o que significa, de verdade, projetar uma molécula. Porque aqui não se otimiza afinidade. Aqui se otimiza distribuição. E o alvo do projeto não é o receptor: é a barreira hematoencefálica.
+
+O problema clínico é o seguinte. A constipação induzida por opioides atinge a maioria dos pacientes em uso crônico, não desenvolve tolerância, e é uma das principais razões pelas quais pacientes abandonam o tratamento da dor. Ela é mediada pelos mesmos receptores mi da analgesia, só que nos plexos nervosos do tubo digestivo.
+
+Agora o raciocínio de projeto. Se os receptores são os mesmos, mas estão em compartimentos diferentes, então a seletividade não precisa ser molecular: ela pode ser farmacocinética. Se o antagonista não puder entrar no cérebro, ele desfaz a constipação no intestino sem desfazer a analgesia no sistema nervoso central.
+
+Essa classe se chama PAMORA, sigla em inglês para antagonista do receptor mi de ação periférica. E existem pelo menos três estratégias físico-químicas diferentes para chegar lá. Vamos ver as três, porque cada uma ensina um conceito.
+
+Estratégia número um: carga permanente.
+
+Partimos da naltrexona, que é um bom antagonista, mas que atravessa a barreira livremente e portanto bloqueia a analgesia. Metilamos o nitrogênio. A amina terciária vira um amônio quaternário.
+
+Lembra do compromisso ácido-base que discutimos na faixa do farmacóforo? Era preciso uma fração neutra para atravessar e uma fração protonada para ligar. Com um amônio quaternário, a fração neutra simplesmente não existe, em nenhum pê agá. O equilíbrio foi abolido.
+
+O resultado é a metilnaltrexona: carga positiva permanente, não atravessa a barreira, ação restrita ao intestino, e não interfere na analgesia central. Repare na elegância conceitual: nós pegamos uma propriedade que o farmacóforo exigia, o equilíbrio ácido-base, e a quebramos de propósito, para ganhar seletividade de compartimento.
+
+Estratégia número dois: zwitteriônica.
+
+O alvimopan abandona o esqueleto morfinânico e é construído com uma amina e um ácido carboxílico na mesma molécula. Em pê agá fisiológico, a amina está protonada e o carboxilato desprotonado: a molécula é um zwitteríon, com duas cargas opostas e carga líquida zero.
+
+Um zwitteríon tem carga líquida zero, mas não tem absolutamente nada de lipofílico: ele é extremamente polar, com uma área polar enorme. Absorção praticamente nula. A biodisponibilidade oral do alvimopan é de cerca de zero vírgula zero três por cento. Três centésimos de um por cento. Isso não é um fármaco mal absorvido por acidente: é um fármaco desenhado para não ser absorvido.
+
+E a afinidade continua excelente: a constante de inibição no receptor mi fica em torno de zero vírgula setenta e sete nanomolar. Ou seja, ele é um ótimo antagonista que quase não sai da luz intestinal. É usado no íleo pós-operatório, com uso hospitalar limitado a poucos dias por um sinal de risco cardiovascular em uso prolongado.
+
+Estratégia número três: transporte de efluxo.
+
+A loperamida é o caso mais interessante, porque ela chega ao mesmo resultado por um caminho completamente diferente. Ela é uma quatro-fenilpiperidina volumosa e lipofílica, e, do ponto de vista de propriedades, deveria entrar no cérebro sem dificuldade. E, de fato, ela entra.
+
+Só que ela é substrato da glicoproteína P, a bomba de efluxo das células endoteliais da barreira hematoencefálica. Ela entra e é bombeada de volta. O saldo líquido é concentração central desprezível. Por isso a loperamida funciona como antidiarreico sem causar efeitos centrais.
+
+E aqui vem o alerta toxicológico, que é atual e importante. Transportador é proteína, e proteína satura. Em doses muito altas, a glicoproteína P satura e a loperamida entra no sistema nervoso central. Existe abuso documentado de loperamida em doses altíssimas, tanto para efeito eufórico quanto para automedicação de abstinência. E há um segundo problema, independente: em doses altas a loperamida bloqueia canais cardíacos, incluindo o hERG e canais de sódio, causando prolongamento do intervalo QT, síncope e morte súbita.
+
+A lição geral: uma estratégia de distribuição baseada em transportador é mais frágil que uma estratégia baseada em propriedade intrínseca. A carga permanente da metilnaltrexona não satura. A bomba de efluxo satura.
+
+Para consolidar, olhe na página a calculadora de fração não ionizada em função do pê agá. Ela mostra, para cada fármaco, qual proporção está na forma neutra em cada pê agá. Compare a morfina, com pê Ká oito, a fentanila, com pê Ká oito vírgula quatro, a alfentanila, com pê Ká seis vírgula cinco, e a metadona, com pê Ká oito vírgula nove. E então repare na metilnaltrexona: ela é uma linha reta no zero. Não há pê agá no organismo, nem no estômago nem no plasma, que produza fração neutra de um amônio quaternário.
+
+Essa figura resume, numa curva só, boa parte da farmacocinética deste capítulo. A alfentanila entra rápido porque está majoritariamente neutra. A fentanila, apesar de muito mais lipofílica, tem menos de dez por cento na forma neutra. E a metilnaltrexona não entra nunca, por projeto.
+
+[TEXTO PARA O SINTETIZADOR — termina aqui]
+
+REFERÊNCIAS CITADAS NESTA FAIXA
+Nenhuma referência primária nova. Os valores de Ki e de biodisponibilidade do alvimopan constam na página e vêm de fontes de referência farmacológica.

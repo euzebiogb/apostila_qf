@@ -1,0 +1,36 @@
+FAIXA 01 — ABERTURA DO CAPÍTULO
+Seção da página: topo do capítulo
+Duração estimada: 3 a 4 minutos
+
+[TEXTO PARA O SINTETIZADOR — começa aqui]
+
+Bem-vindo ao capítulo dos opioides.
+
+Este é, provavelmente, o melhor capítulo que existe para aprender química farmacêutica. E eu vou explicar por quê.
+
+Quase toda classe de fármacos tem uma história interessante. Poucas têm uma história tão longa: a papoula acompanha a medicina há mais de cinco mil anos. Quase toda classe tem um alvo molecular. Poucas têm o alvo resolvido em detalhe atômico, com o fármaco clássico dentro dele, e também com o fármaco moderno dentro dele, para comparação direta. E quase nenhuma classe tem uma relação entre estrutura e atividade tão limpa, tão bem documentada e tão cheia de consequências clínicas quanto esta.
+
+Então, em vez de decorar uma lista de opioides, nós vamos fazer outra coisa. Vamos aprender sete alavancas estruturais. Sete pontos da molécula que, quando você mexe neles, mudam alguma coisa previsível no comportamento do fármaco. Quando você souber essas sete alavancas, qualquer opioide que aparecer na sua frente, inclusive um que ainda nem foi sintetizado, você vai conseguir prever o que ele faz.
+
+Antes de começar, três ideias que vão se repetir o capítulo inteiro. Guarde as três.
+
+Primeira ideia: afinidade não é a mesma coisa que eficácia. Afinidade é a força com que a molécula gruda no receptor. Eficácia intrínseca é o quanto ela consegue ligar o receptor depois de grudar. São propriedades independentes. Existem moléculas de afinidade altíssima e eficácia zero. Elas se chamam antagonistas, e uma delas, a naloxona, salva vidas todo dia. Nos opioides, a afinidade é governada principalmente por uma parte da molécula, e a eficácia por outra. Essa separação é tão nítida que ela quase parece um projeto de engenharia.
+
+Segunda ideia: nem tudo que importa acontece no receptor. Vamos ver, com detalhes, duas moléculas que ligam no mesmo receptor, com a mesma eficácia, e que têm destinos sociais completamente diferentes. Uma é remédio hospitalar. A outra destruiu gerações. A diferença entre as duas não está na afinidade nem na eficácia: está na velocidade com que elas chegam ao cérebro. Em opioides, o perfil de concentração ao longo do tempo é parte do fármaco. Essa é talvez a lição mais importante do capítulo, e ela vale para muito além dos opioides.
+
+Terceira ideia: todo efeito adverso desta classe tem endereço estrutural. A constipação, a depressão respiratória, a dependência, a disforia, a arritmia, a convulsão. Nenhum desses efeitos é um acidente misterioso. Cada um pode ser rastreado até um receptor, um tecido, um metabólito ou uma propriedade físico-química. E, uma vez rastreado, pode ser atacado por projeto molecular. Você vai ver isso acontecendo, por exemplo, quando falarmos de uma molécula que foi deliberadamente desenhada para não conseguir entrar no cérebro, e que por isso trata a constipação do paciente sem tirar a analgesia dele.
+
+Uma palavra sobre como usar a página.
+
+Ela não é para ser lida de cima a baixo numa sentada. Os desenhos das moléculas são interativos: clique neles, gire as estruturas tridimensionais, passe o mouse pelos resíduos do receptor. Os painéis de relação estrutura-atividade pintam de verde exatamente o átomo que mudou em relação à molécula de referência, e dizem, lado a lado, o que aquela mudança fez com a farmacologia e o que ela custou ao paciente. Os quizzes estão espalhados de propósito no meio do texto, e não no fim: eles servem para você descobrir, na hora, se entendeu o parágrafo que acabou de ler. E no fim do capítulo existem dez casos clínicos reais. Nenhum deles é de resposta imediata, e todos podem ser resolvidos com o que está no capítulo. Resolva antes de abrir a solução.
+
+Uma última observação, antes de começarmos pela história.
+
+Você vai ver, ao longo do capítulo, números medidos diretamente em estruturas experimentais do receptor: distâncias em angstroms, contagens de resíduos em contato, comparações entre dois ligantes no mesmo sítio. Esses números não foram copiados de esquemas de livro. Eles foram calculados a partir dos arquivos depositados no Banco de Dados de Proteínas. Quando você vir um mapa de interação bidimensional nesta página, cada resíduo está desenhado na direção em que ele realmente se encontra, e com a distância que ele realmente tem. Isso é importante porque a química medicinal moderna é uma ciência quantitativa, e porque a diferença entre entender e decorar costuma estar exatamente nesses números.
+
+Vamos começar.
+
+[TEXTO PARA O SINTETIZADOR — termina aqui]
+
+REFERÊNCIAS CITADAS NESTA FAIXA
+Nenhuma.

@@ -1,0 +1,44 @@
+FAIXA 06 — REA 2: A FAMÍLIA DA TEBAÍNA, O 14-OH E A 6-CETONA
+Seção da página: "REA 2 — a família da tebaína"
+Duração estimada: 5 a 6 minutos
+
+[TEXTO PARA O SINTETIZADOR — começa aqui]
+
+A tebaína é inútil como fármaco e indispensável como matéria-prima. Essa frase parece uma provocação, mas é literalmente verdadeira. A tebaína é tóxica e convulsivante, nunca teve uso clínico, e mesmo assim dela saem, por oxidação e hidrogenação catalítica, os opioides semissintéticos que dominam a prescrição hospitalar hoje.
+
+Vamos seguir três moléculas dessa família, porque elas formam uma sequência lógica perfeita.
+
+A primeira é a hidrocodona. Em relação à morfina, ela tem o fenol metilado, como a codeína, a hidroxila da posição seis oxidada a cetona, e a dupla sete-oito saturada. O resultado é um pró-fármaco da CYP dois D seis, como a codeína, mas mais potente. É usada como antitussígeno e como analgésico. E, atenção, ela carrega exatamente a mesma armadilha farmacogenética da codeína: o efeito depende do genótipo do paciente.
+
+A segunda é a oxicodona, e aqui acontece a mudança decisiva. A oxicodona é a hidrocodona mais uma hidroxila na posição quatorze. Uma hidroxila. E essa hidroxila faz duas coisas.
+
+Primeiro, ela aumenta a afinidade pelo receptor. Segundo, e mais importante, ela dá à molécula atividade própria. A oxicodona não depende da CYP dois D seis para funcionar. Ela é analgésica por si mesma. Compare com a codeína e com a hidrocodona, cuja analgesia é inteiramente emprestada do metabólito. Essa é uma diferença conceitual grande: sair da condição de pró-fármaco para a de fármaco ativo, por uma única hidroxila bem posicionada.
+
+Some a isso uma biodisponibilidade oral alta, entre sessenta e oitenta e sete por cento, e uma entrada relativamente rápida no sistema nervoso central, e você tem o perfil farmacocinético que fez da oxicodona um dos analgésicos mais usados do mundo. E também, infelizmente, o perfil que está no centro da crise dos opioides americana.
+
+Vale contar essa história, porque ela é a melhor ilustração possível da terceira lição do capítulo.
+
+A oxicodona existe desde mil novecentos e dezesseis. Não é uma molécula nova. O que mudou a epidemiologia não foi a molécula: foi a formulação. Em mil novecentos e noventa e seis foi lançado um comprimido de liberação prolongada, vendido com a alegação de que a liberação lenta tornaria o abuso improvável. O raciocínio comercial tinha até alguma lógica farmacológica, porque, como vimos, é a velocidade de subida da concentração que produz o reforço.
+
+O problema é que a matriz de liberação podia ser desfeita simplesmente triturando o comprimido. E aí a dose inteira, que era alta justamente porque devia durar doze horas, virava um pico. Uma formulação de liberação lenta contém, por definição, muito mais fármaco que uma dose imediata. Triturá-la não produz uma dose comum: produz uma dose enorme, entregue de uma vez.
+
+O caso é o exemplo mais caro da história de que, em opioides, o perfil de concentração no tempo é parte do fármaco.
+
+A terceira molécula da sequência é a oximorfona. Ela é a oxicodona com o fenol livre no lugar do metoxila. Isto é: devolvemos a posição três ao estado da morfina, mantendo a cetona na posição seis e a hidroxila na quatorze.
+
+O resultado é a afinidade máxima da série: cerca de dez vezes a potência da morfina. E tem um detalhe bonito: a oximorfona é também o metabólito ativo da oxicodona, formado pela CYP dois D seis. Ou seja, a oxicodona tem atividade própria e ainda gera, como metabólito, uma molécula ainda mais potente. Por via parenteral a oximorfona é muito potente; por via oral, o metabolismo de primeira passagem derruba boa parte da dose.
+
+Agora, a síntese desta seção, que eu chamo de regra das três posições. Até aqui, o capítulo estabeleceu três alavancas no esqueleto morfinânico, e você deveria saber recitá-las.
+
+Posição três, o fenol, governa a afinidade. Livre, afinidade máxima. Metilado, perde cerca de duzentas vezes e vira pró-fármaco. Acetilado, pró-fármaco de entrada rápida.
+
+Posição seis governa a farmacocinética. Hidroxila dá glicuronidação e metabólitos ativos. Cetona dá mais potência e metabolismo mais previsível.
+
+Posição quatorze, quando recebe uma hidroxila, governa a eficácia intrínseca. Ela aumenta a afinidade e, combinada com o substituinte certo no nitrogênio, é o que permite converter um agonista em antagonista puro.
+
+Essa última frase é uma promessa, e ela é cumprida na próxima seção, que é, na minha opinião, a mais elegante do capítulo inteiro.
+
+[TEXTO PARA O SINTETIZADOR — termina aqui]
+
+REFERÊNCIAS CITADAS NESTA FAIXA
+Nenhuma referência primária nova; os dados de potência e biodisponibilidade são de fontes de referência farmacológica e constam na página.

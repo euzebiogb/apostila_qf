@@ -1,0 +1,61 @@
+FAIXA 09 — REA 4: A ESCADA DA SIMPLIFICAÇÃO, DEGRAUS 4 E 5
+Seção da página: "Degrau 4 — 4-anilidopiperidinas", "Degrau 5 — difenilpropilaminas" e "A escada inteira, numa régua"
+Duração estimada: 8 a 9 minutos
+
+[TEXTO PARA O SINTETIZADOR — começa aqui]
+
+Degrau quatro: as quatro-anilidopiperidinas. A série do fentanil.
+
+Paul Janssen partiu da meperidina com uma hipótese simples, quase ingênua: se a potência depende da capacidade de chegar ao receptor, então aumentar a lipofilia deve aumentar a potência.
+
+Ele trocou o éster por uma anilida, deslocou o nitrogênio e acrescentou a cadeia N-fenetila, que já se sabia benéfica desde os morfinanos. O resultado tem cem vezes a potência da morfina, e se chama fentanila.
+
+Vale olhar a fentanila com atenção, porque ela é um fármaco notável por motivos que vão além da potência. O logP é cerca de quatro. O início de ação é de um a dois minutos. E, diferentemente da morfina, ela não libera histamina, o que significa estabilidade hemodinâmica. Para a anestesia, essa combinação foi transformadora.
+
+Mas a lipofilia extrema cobra o seu preço, e ele é farmacocinético. O volume de distribuição é de cerca de cinco litros por quilo, e a molécula se acumula em tecido adiposo. A consequência é a meia-vida contexto-dependente: quanto mais longa a infusão, mais tempo leva para a concentração cair depois que você desliga. Não é uma meia-vida única; é uma função da duração da infusão. Esse conceito, que nasceu praticamente com essa série de fármacos, é hoje central em anestesiologia. E há ainda a rigidez torácica em bolus rápido, que pode dificultar a ventilação justamente no pior momento.
+
+Agora acompanhe como cada modificação subsequente resolve um problema diferente. Essa série é um verdadeiro catálogo de estratégias de química medicinal.
+
+A sufentanila troca o fenila por um tienila e acrescenta um metoximetila na posição quatro. A potência sobe de cinco a dez vezes em relação à fentanila, portanto cerca de mil vezes a morfina, com maior margem terapêutica. O problema que isso cria é prático: uma potência dessas exige diluição cuidadosa.
+
+A alfentanila faz o oposto do esperado: coloca um grupo polar, uma tetrazolona, na cauda. O logP cai para cerca de dois vírgula cinco, e o pê Ká cai para cerca de seis vírgula cinco. Pare aqui um instante, porque esse é o ponto mais bonito da série.
+
+Com pê Ká de seis vírgula cinco, no pê agá sanguíneo de sete vírgula quatro, a maior parte das moléculas de alfentanila está na forma neutra. Com pê Ká de oito vírgula quatro, a fentanila está majoritariamente protonada, com menos de dez por cento na forma neutra. E é a forma neutra que atravessa a barreira hematoencefálica.
+
+Resultado: a alfentanila, apesar de ser menos lipofílica e menos potente, tem início de ação mais rápido que a fentanila. Porque a cada instante há muito mais moléculas aptas a atravessar. Esse é o tipo de raciocínio que separa quem entende físico-química de quem decorou uma tabela.
+
+A remifentanila ataca outro problema: o acúmulo. Ela carrega um éster metílico deliberadamente lábil na cadeia lateral, hidrolisado por esterases plasmáticas inespecíficas. Isso se chama estratégia do soft drug: projetar a molécula para ser destruída por uma reação universal, que não satura, e que não depende de fígado nem de rim.
+
+A meia-vida fica em torno de três minutos e, o que é decisivo, independe da duração da infusão. Você pode infundir por seis horas e a recuperação é a mesma de uma infusão de vinte minutos. O preço, claro, é que o efeito acaba junto com a infusão: é obrigatório planejar a analgesia de resgate antes de desligar. E há relatos de hiperalgesia pós-infusão.
+
+E a carfentanila, com um éster metílico na posição quatro, chega a cerca de dez mil vezes a potência da morfina. É de uso exclusivamente veterinário, para imobilização de grandes animais. Infelizmente ela aparece hoje como contaminante de drogas ilícitas, com letalidade na casa dos microgramas.
+
+Degrau cinco: as difenilpropilaminas. Nem anel fechado sobra.
+
+A metadona é acíclica. Não há nenhum anel fechado além dos dois fenilas pendentes. Isso parece contrariar tudo o que dissemos sobre rigidez conformacional, mas não contraria: em solução, a cadeia flexível adota uma conformação pseudo-cíclica, estabilizada por interações internas, que reproduz o arranjo do farmacóforo. A rigidez, aqui, é fornecida pela própria preferência conformacional, e não por ligações covalentes.
+
+A metadona é agonista mi total, com biodisponibilidade oral de cerca de oitenta por cento e meia-vida de quinze a sessenta horas. Além disso, é antagonista NMDA e inibidora de recaptação de monoaminas.
+
+Essa meia-vida longa e muito variável é a razão clínica mais importante a saber sobre ela: as mortes por metadona tipicamente não acontecem na primeira dose, e sim entre o terceiro e o quinto dia de titulação, quando o acúmulo alcança o estado de equilíbrio. Além disso, a metadona bloqueia o canal hERG e prolonga o intervalo QT, com risco de torsades de pointes.
+
+Foi com metadona que Vincent Dole e Marie Nyswander, em mil novecentos e sessenta e quatro, publicando no JAMA, mostraram que uma dose oral diária estável bloqueia a fissura sem produzir euforia. É a aplicação clínica direta do princípio da derivada: concentração estável não produz pico, e sem pico não há reforço. Esse trabalho mudou o tratamento da dependência de opioides no mundo inteiro.
+
+Ainda no mesmo degrau, três moléculas que valem menção rápida.
+
+O dextropropoxifeno troca a cetona da metadona por um éster. É agonista fraco, com potência inferior à da codeína, e foi retirado do mercado entre dois mil e nove e dois mil e onze, porque o metabólito norpropoxifeno bloqueia canais de sódio cardíacos e causa arritmia e convulsão em superdose.
+
+O tramadol é um caso à parte e merece atenção. Estruturalmente ele é um ciclo-hexanol com um arila e um dimetilaminometila, e é parente próximo da venlafaxina, o antidepressivo. Essa semelhança não é coincidência: o mecanismo é duplo. O metabólito O-desmetiltramadol, gerado pela CYP dois D seis, é o agonista mi. E o enantiômero levógiro do próprio tramadol inibe a recaptação de noradrenalina, ativando as vias inibitórias descendentes da dor. Os problemas: ele abaixa o limiar convulsivo, tem risco de síndrome serotoninérgica com inibidores da recaptação de serotonina, e a analgesia depende do genótipo CYP dois D seis, exatamente como a codeína.
+
+O tapentadol resolve a parte farmacogenética do problema. Ele tem fenol livre e amina terciária numa cadeia ainda mais simples, e exerce as duas ações, agonismo mi e inibição de recaptação de noradrenalina, por si mesmo, sem precisar de bioativação. Sem metabólito ativo e sem dependência da CYP dois D seis. A interação serotoninérgica, no entanto, permanece.
+
+Para fechar, a escada inteira numa régua.
+
+A página traz uma escala logarítmica de potência analgésica relativa, com a morfina valendo um. De um lado, codeína, meperidina e tramadol, em torno de um décimo. No meio, morfina, metadona e oxicodona. Subindo: hidromorfona em cinco, levorfanol em oito, oximorfona em dez, buprenorfina em torno de quarenta, fentanila em cem, sufentanila em mil, etorfina em dois mil, carfentanila em dez mil.
+
+São cinco ordens de grandeza entre a codeína e a carfentanila. E a lição que eu quero que fique é esta: todas essas moléculas obedecem ao mesmo farmacóforo. Nenhuma delas inventou um mecanismo novo. Cinco ordens de grandeza de potência foram obtidas ajustando lipofilia, geometria e o preenchimento de um bolso lateral. Isso é projeto molecular.
+
+[TEXTO PARA O SINTETIZADOR — termina aqui]
+
+REFERÊNCIAS CITADAS NESTA FAIXA
+Dole VP, Nyswander M. A medical treatment for diacetylmorphine (heroin) addiction. JAMA 1965. https://doi.org/10.1001/jama.1965.03090080008002
+(DOI resolvido e conferido; não consta como retratado. Artigo não lido na íntegra: citado como o trabalho que estabeleceu o tratamento de manutenção com metadona.)

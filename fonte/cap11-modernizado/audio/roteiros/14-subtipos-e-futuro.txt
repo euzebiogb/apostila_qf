@@ -1,0 +1,61 @@
+FAIXA 14 — SELETIVIDADE MI, DELTA E CAPA, E O FUTURO DA CLASSE
+Seção da página: "Seletividade μ, δ e κ" e "O futuro: separar a analgesia do que vem junto"
+Duração estimada: 7 a 8 minutos
+
+[TEXTO PARA O SINTETIZADOR — começa aqui]
+
+Os três receptores opioides clássicos compartilham entre quarenta e nove e cinquenta e oito por cento de identidade de sequência. E, o que é mais relevante para nós, eles têm um sítio ortostérico quase idêntico: o aspartato três ponto trinta e dois está nos três, o triptofano seis ponto quarenta e oito está nos três, a parede hidrofóbica está nos três.
+
+Isso coloca um problema de projeto interessante. Se o sítio é praticamente o mesmo, como fazer uma molécula seletiva?
+
+A resposta é a estratégia que a literatura chama de mensagem-endereço, e ela é uma das ideias mais úteis da química medicinal.
+
+A mensagem é o farmacóforo opioide: o fenol, o nitrogênio básico, a separação rígida. Ela é comum aos três receptores e é o que diz ao sistema que a molécula é um opioide. O endereço é um apêndice adicional, geralmente volumoso, que só cabe nas bordas do bolso ou nas alças extracelulares de um dos subtipos. Ele não entrega mensagem nenhuma: ele define o destinatário.
+
+O naltrindol é o exemplo didático perfeito. Pegue a naltrexona, que é um antagonista sem seletividade marcante, e funda um indol nos carbonos seis e sete. O indol é o endereço. Ele encaixa num bolso que o receptor delta tem e o mi não tem. O resultado é um antagonista seletivo delta, que se tornou ferramenta padrão de pesquisa. E, de forma muito satisfatória, quando a estrutura do receptor delta com naltrindol foi resolvida por Granier e colaboradores em dois mil e doze, foi possível ver o indol exatamente onde a hipótese mensagem-endereço previa.
+
+Vamos agora aos três receptores, um a um, porque cada um tem uma personalidade farmacológica distinta.
+
+O receptor mi é o da analgesia clínica. Ele está no corno dorsal da medula, na substância cinzenta periaquedutal, no tálamo, no tronco encefálico e nos plexos entéricos. Acoplado à proteína G i ou G o, ele reduz o AMP cíclico, abre canais de potássio, fecha canais de cálcio, e hiperpolariza o neurônio. Dele vêm a analgesia supraespinhal e espinhal, a euforia e a miose. E dele vêm também, pelos mesmos mecanismos em outros tecidos, a depressão respiratória, que é o efeito que mata, a dependência, a constipação, a retenção urinária e o prurido. Agem nele morfina, fentanila, oxicodona, metadona e, parcialmente, a buprenorfina.
+
+O receptor delta está no córtex, no bulbo olfatório, no estriado e na medula. Ele dá analgesia modesta, com menor potencial de dependência, e em modelos animais mostra efeitos ansiolíticos e antidepressivos. Parecia promissor como alvo. O que travou a classe foi um efeito adverso específico: vários agonistas delta causam convulsões em doses terapêuticas. Hoje ele é mais alvo de ferramentas de pesquisa, como o SNC oitenta e o DPDPE, e do antagonista naltrindol.
+
+O receptor capa é o mais curioso. Está na medula, no hipotálamo, no núcleo accumbens e na pele. Ele dá analgesia espinhal, efeito antiprurido e diurese. E tem uma propriedade que, à primeira vista, parece a solução de todos os problemas desta classe: ele não causa depressão respiratória significativa.
+
+Então por que não usamos agonistas capa como analgésicos de rotina? Porque o receptor capa reduz a liberação de dopamina mesolímbica, e o resultado disso é disforia, ansiedade e alucinações. Esse é o preço que inviabilizou o capa como alvo analgésico primário. Agem nele a pentazocina, a nalbufina e o butorfanol. Uma exceção interessante é a nalfurafina, agonista capa aprovada no Japão para prurido urêmico, onde a dose necessária para o efeito antiprurido é baixa o bastante para evitar a disforia.
+
+Agora o futuro, e aqui eu peço atenção especial, porque esta é uma história em andamento e é um excelente exercício de leitura crítica.
+
+O receptor mi sinaliza por dois caminhos. Pela proteína G i vem a analgesia. Pelo recrutamento de beta-arrestina dois vêm, em boa medida, a internalização do receptor, a tolerância e, segundo a hipótese original, parte da depressão respiratória.
+
+Daí nasceu uma ideia sedutora: e se projetássemos um agonista que ativasse a proteína G sem recrutar beta-arrestina? Teríamos analgesia sem depressão respiratória. É a hipótese do agonismo enviesado, ou agonismo tendencioso.
+
+A hipótese ganhou força nos anos dois mil, com estudos em camundongos sem o gene da beta-arrestina dois, e levou ao desenvolvimento do oliceridina, aprovado nos Estados Unidos em dois mil e vinte como o primeiro agonista enviesado da classe.
+
+E então a história ficou mais complicada, que é o que costuma acontecer com boas hipóteses.
+
+Primeiro, na prática clínica, a margem de segurança respiratória do oliceridina mostrou-se menor do que a prometida. Segundo, e mais importante do ponto de vista conceitual, trabalhos posteriores questionaram a premissa. Em dois mil e vinte, Kliewer e colaboradores, no British Journal of Pharmacology, mostraram que a depressão respiratória induzida por morfina ocorre independentemente da sinalização por beta-arrestina dois. E, no mesmo ano, Gillis e colaboradores, na Science Signaling, propuseram uma explicação alternativa e mais simples para todo o fenômeno: os chamados agonistas enviesados têm, na verdade, baixa eficácia intrínseca para ativação da proteína G, e é isso, e não o viés de sinalização, que explica o perfil de efeitos adversos mais favorável.
+
+Pare e aprecie essa reviravolta, porque ela é um presente didático.
+
+Se Gillis e colaboradores estiverem certos, o mecanismo do oliceridina é, em essência, o mesmo mecanismo da buprenorfina, que já conhecíamos desde os anos mil novecentos e setenta: eficácia intrínseca baixa produz efeito teto. Uma hipótese nova e sofisticada foi, pelo menos em parte, substituída por um princípio antigo e simples, que já estava no capítulo.
+
+Isso não quer dizer que o campo tenha fracassado. Quer dizer que a explicação mudou, e que a explicação importa, porque é a partir dela que se projeta a próxima molécula. Se o que você quer é baixa eficácia intrínseca, você otimiza uma coisa. Se o que você quer é viés de sinalização, você otimiza outra, e usa ensaios diferentes.
+
+Outras frentes continuam abertas, e duas merecem menção.
+
+A primeira são os ligantes bifuncionais mi e NOP, o receptor da nociceptina. O composto AT cento e vinte e um, descrito por Ding e colaboradores na Science Translational Medicine em dois mil e dezoito, é agonista parcial nos dois receptores, e em primatas não humanos produziu analgesia sem os efeitos adversos típicos de opioide, incluindo ausência de reforço e de depressão respiratória nas doses testadas.
+
+A segunda é uma ideia que eu acho particularmente engenhosa do ponto de vista de química medicinal. O tecido inflamado é mais ácido que o tecido normal. Então, e se projetarmos um agonista que só se ligue ao receptor em pê agá ácido? Ele agiria no tecido inflamado periférico, onde a dor está, e seria inativo no tronco encefálico, onde o pê agá é normal e onde mora a depressão respiratória. Essa molécula existe, chama-se NFEPP, foi descrita por Spahn e colaboradores na Science em dois mil e dezessete, e foi desenhada por modelagem das conformações do receptor em condições patológicas. É um exemplo de seletividade por estado do tecido, e não por subtipo de receptor.
+
+Repare que estamos, aqui, na mesma lógica dos PAMORAs: quando a seletividade molecular é difícil, procure seletividade de compartimento, de transportador ou de condição local. Essa é uma das grandes lições de projeto que esta classe deixou.
+
+[TEXTO PARA O SINTETIZADOR — termina aqui]
+
+REFERÊNCIAS CITADAS NESTA FAIXA
+Granier S et al. Structure of the δ-opioid receptor bound to naltrindole. Nature 2012. https://doi.org/10.1038/nature11111
+Kliewer A et al. Morphine-induced respiratory depression is independent of β-arrestin2 signalling. Br J Pharmacol 2020. https://doi.org/10.1111/bph.15004
+Gillis A et al. Low intrinsic efficacy for G protein activation can explain the improved side effect profiles of new opioid agonists. Sci Signal 2020. https://doi.org/10.1126/scisignal.aaz3140
+Ding H et al. A bifunctional nociceptin and mu opioid receptor agonist is analgesic without opioid side effects in nonhuman primates. Sci Transl Med 2018. https://doi.org/10.1126/scitranslmed.aar3483
+Spahn V et al. A nontoxic pain killer designed by modeling of pathological receptor conformations. Science 2017. https://doi.org/10.1126/science.aai8636
+(Os cinco DOIs foram resolvidos e conferidos; nenhum consta como retratado. Os artigos não foram lidos na íntegra: as afirmações desta faixa reproduzem as conclusões anunciadas por esses trabalhos, sem reexame dos dados primários. Esta é a seção mais controversa do capítulo — se ela for usada em aula de pós-graduação, vale ler Kliewer 2020 e Gillis 2020 na íntegra antes.)
