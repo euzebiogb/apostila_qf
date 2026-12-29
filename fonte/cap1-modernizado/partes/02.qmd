@@ -1,0 +1,155 @@
+@@BLOCO:122-156@@
+
+```{python}
+#| label: fig-ligantes-subtipos
+#| fig-cap: "Os fármacos citados no explorador, desenhados. Pirenzepina (M₁) e darifenacina (M₃) são antagonistas com alguma preferência de subtipo; a xanomelina é o agonista M₁/M₄ que voltou à clínica em 2024. Em azul, o nitrogênio que vira cátion no sítio: o único elemento que as três compartilham com a acetilcolina."
+#| echo: false
+serie2d(s("pirenzepina", "darifenacina", "xanomelina"), papeis=CAT, largura=300, altura=230)
+```
+
+### O sítio ortostérico em nível atômico
+
+::: {.atomico}
+**Como um GPCR reconhece um amônio quaternário.** O sítio da ACh é uma cavidade profunda formada
+pelas hélices 3, 5, 6 e 7, **conservada nos cinco subtipos** — e essa é a razão central pela qual é
+tão difícil obter seletividade entre M₁–M₅ (Kruse *et al.*, *Nature* 2012). Usando a numeração
+genérica de Ballesteros–Weinstein (o primeiro número indica a hélice), os elementos‑chave são:
+
+* **Asp3.32** (Asp147 no M₃ de rato; Asp103 no M₂): carboxilato que forma a interação iônica com o
+  N⁺ do ligante;
+* uma **"gaiola aromática"** — Tyr3.33, Trp6.48, Tyr6.51, Tyr7.39 e Tyr7.43 — que envolve os grupos
+  metila do amônio por interações **cátion–π** e de van der Waals. É por isso que o N⁺(CH₃)₃ é tão
+  bem reconhecido, e trocar metilas por etilas derruba a atividade;
+* **Asn6.52** (Asn507 no M₃): doadora de ligação de H para o oxigênio carbonílico/éster dos
+  ligantes;
+* acima do sítio ortostérico há um **vestíbulo extracelular** menos conservado — o *sítio
+  alostérico*, onde moduladores seletivos de subtipo se ligam.
+
+A estrutura abaixo (PDB 5ZHP; Liu *et al.*, *PNAS* 2018) mostra o receptor M₃ com um antagonista
+seletivo desenhado por estrutura. Note como o cátion do ligante fica entre Asp147 e a gaiola
+aromática, enquanto Asn507 ancora o aceptor de H — exatamente o "mapa" que as regras empíricas de
+REA haviam previsto décadas antes.
+:::
+
+```{python}
+#| label: fig-m3-complexo
+#| fig-cap: "Sítio ortostérico do receptor muscarínico M₃ de rato com antagonista seletivo (PDB 5ZHP, cadeia A). A lisozima T4 fundida ao receptor para cristalização foi ocultada. Abra a tabela para ver as interações detectadas."
+#| echo: false
+complexo("pdbs/5ZHP.pdb", ligante="9EC", cadeia="A", ocultar_resi_acima=999)
+```
+
+Em vez de um esquema desenhado à mão, veja o sítio **achatado a partir da própria estrutura
+cristalográfica**: o diagrama abaixo é gerado por código, projetando a pose do cristal no plano do
+papel. O ligante é o **iperoxo**, um agonista superpotente que ocupa o sítio da ACh no receptor M₂
+ativo (Kruse *et al.*, *Nature* 2013).
+
+```{python}
+#| label: fig-iperoxo
+#| fig-cap: "O iperoxo ao lado da acetilcolina. O N⁺(CH₃)₃ é o mesmo; o éster virou um éter de isoxazolina, mais rígido e estável, e a ponte de dois carbonos ganhou uma tripla ligação que fixa a distância N⁺···O. Ele é um agonista de laboratório, cem vezes mais potente que a ACh — o que o torna ideal para congelar o receptor ativo num cristal."
+#| echo: false
+rea([
+ {"nome": "acetilcolina", "smiles": ACH,
+  "muda": "referência: N⁺(CH₃)₃ – CH₂CH₂ – O – C(=O)CH₃",
+  "efeito": "agonista pleno nos cinco subtipos M e nos nicotínicos",
+  "adverso": "destruída em milissegundos pela AChE"},
+ {"nome": "iperoxo", "smiles": C["iperoxo"],
+  "muda": "**alcino** na ponte e **isoxazolina** no lugar do acetato",
+  "efeito": "agonista M₂ de potência picomolar; não é substrato de esterases",
+  "adverso": "ferramenta de cristalografia, não fármaco: ativaria todos os subtipos ao mesmo tempo"},
+], papeis={"cation": "[N+]", "aceptor": ["[OX1]=[CX3]", "[OX2]", "[NX2]"]}, largura=320, altura=230)
+```
+
+```{python}
+#| label: fig-inter-mus
+#| fig-cap: "Mapa de interações do agonista iperoxo no receptor muscarínico M₂ humano ativo (PDB 4MQS). O amônio quaternário faz interação iônica com o Asp103 (3.32) e é envolvido pelas tirosinas 104, 403 e 426 (a gaiola aromática); a Asn404 (6.52) doa a ligação de H ao oxigênio do ligante — exatamente os três elementos que a REA da acetilcolina havia previsto."
+#| echo: false
+mapa2d("pdbs/4MQS.pdb", "IXO", smiles=C["iperoxo"])
+```
+
+## Receptores nicotínicos: canais iônicos pentaméricos {#sec-nicotinicos}
+
+<div class="faixa" data-faixa="04" data-min="3" data-dir="audio/cap1/"></div>
+
+Os nAChRs são **canais iônicos ativados por ligante** (família *Cys‑loop*, com GABA~A~, glicina e
+5‑HT₃). Cinco subunidades circundam um poro permeável a Na⁺, K⁺ e Ca²⁺; cada subunidade tem quatro
+hélices transmembrana (M1–M4), e as M2 revestem o poro.
+
+* **Muscular (N~M~):** (α1)₂β1δε no adulto (γ no lugar de ε no feto e em músculo desnervado).
+* **Neuronal (N~N~):** combinações de α2–α10 e β2–β4, como (α4)₂(β2)₃ — o receptor da dependência de
+  nicotina — e o homomérico α7.
+
+![Composição de subunidades de um nAChR muscular (α₂βδε) e de um neuronal típico (α₂β₃). As duas ACh se ligam nas interfaces que contêm α — por isso a estequiometria importa: ela define quantos sítios existem e onde.](img/nico-tipos.jpg){#fig-n-tips width="70%"}
+
+São necessárias **duas** moléculas de ACh, nas interfaces α/δ e α/ε (muscular) ou α/β (neuronal). A
+ligação provoca a rotação dos domínios extracelulares que abre o portão hidrofóbico do poro em
+milissegundos; o influxo de Na⁺ despolariza a membrana.
+
+::: {.atomico}
+**A "caixa aromática" nicotínica e por que fumar não paralisa.** O sítio fica na alça C da
+subunidade α (que contém o dissulfeto vicinal Cys192–Cys193, assinatura das subunidades α) e é
+revestido por cinco aromáticos: TyrA, TrpB, TyrC1, TyrC2 (face principal) e TrpD (face
+complementar). Experimentos de **mutagênese com aminoácidos não naturais** (Dougherty e
+colaboradores) fluoraram progressivamente o anel do TrpB: a cada flúor, que retira densidade
+eletrônica π, a potência da ACh caiu de forma linear — a prova experimental de uma **interação
+cátion–π** com o N⁺ da ACh.
+
+A nicotina (protonada no N pirrolidínico) faz uma cátion–π forte com o TrpB **no receptor neuronal
+α4β2**, mas fraca no **receptor muscular**, embora os resíduos imediatos do sítio sejam idênticos:
+uma única diferença de resíduo próxima à alça B altera a forma do sítio (Xiu *et al.*, *Nature*
+2009). Uma diferença de interação em nível atômico explica um fato clínico: a nicotina é viciante
+em doses que não causam paralisia muscular.
+:::
+
+::: {.quiz data-resposta="2"}
+Por que é tão difícil desenhar agonistas ou antagonistas ortostéricos seletivos para um único
+subtipo muscarínico (M₁–M₅)?
+
+- Porque os subtipos usam a mesma proteína G
+- Porque os resíduos do sítio ortostérico (Asp3.32, gaiola aromática, Asn6.52) são praticamente idênticos nos cinco subtipos
+- Porque a ACh se liga covalentemente ao receptor
+- Porque os mAChR são canais iônicos sem sítio definido
+
+::: {.quiz-exp}
+O sítio ortostérico é altamente conservado. Por isso a estratégia moderna busca o **vestíbulo
+alostérico** extracelular, menos conservado, ou explora diferenças cinéticas (tempo de residência),
+como no tiotrópio. M₂ e M₄ usam G~i~; M₁, M₃ e M₅ usam G~q~ — a proteína G não é o que dificulta a
+seletividade do ligante.
+:::
+:::
+
+## A neurotransmissão colinérgica e seus pontos de intervenção {#sec-sinapse}
+
+<div class="faixa" data-faixa="05" data-min="4" data-dir="audio/cap1/"></div>
+
+Clique em cada elemento da sinapse para ver o que acontece ali e quais fármacos agem naquele
+ponto.
+
+@@BLOCO:224-262@@
+
+![Biossíntese da acetilcolina pela ChAT: acetil‑CoA mitocondrial + colina recaptada.](img/bio-sin-ach.png){#fig-biosin width="75%"}
+
+```{python}
+#| label: fig-ferramentas-sinapse
+#| fig-cap: "As duas ferramentas que esvaziam o terminal, ao lado da colina que elas imitam ou deslocam. O hemicolínio‑3 é, literalmente, duas colinas ciclizadas em hemicetal e presas a um bifenil: os dois amônios quaternários (azul) enganam o transportador CHT1. O vesamicol não tem carga permanente e age do lado de dentro, no transportador vesicular."
+#| echo: false
+rea([
+ {"nome": "colina", "smiles": C["colina"],
+  "muda": "o substrato natural do CHT1",
+  "efeito": "recaptada com sódio; é a etapa limitante da síntese de ACh"},
+ {"nome": "hemicolínio-3", "smiles": C["hemicolínio-3"],
+  "muda": "**duas colinas ciclizadas** (morfolínio hemicetal) ligadas por um bifenil",
+  "efeito": "inibidor competitivo de alta afinidade do CHT1: o terminal para de repor a ACh",
+  "adverso": "ferramenta de pesquisa: em animais, paralisia respiratória por esgotamento de ACh"},
+ {"nome": "vesamicol", "smiles": C["vesamicol"],
+  "muda": "amina terciária com fenilpiperidina e ciclo-hexanol",
+  "efeito": "bloqueia o VAChT: a ACh é sintetizada mas não entra na vesícula",
+  "adverso": "sem uso clínico; base de radiotraçadores para imagem de terminais colinérgicos"},
+], papeis=CAT, largura=300, altura=240)
+```
+
+![A figura original do hemicolínio‑3: note os dois amônios quaternários "disfarçados" de colina.](img/hemicol.png){#fig-hemicol width="40%"}
+
+Cada vesícula armazena alguns milhares de moléculas de ACh (um *quantum*), junto com ATP. A AChE é
+uma das enzimas mais rápidas conhecidas: k~cat~ ≈ 10⁴ s⁻¹ e eficiência k~cat~/K~M~ ≈ 10⁸ M⁻¹ s⁻¹,
+próxima ao **limite de difusão** — a velocidade de reação é limitada praticamente pelo tempo que o
+substrato leva para encontrar a enzima. A colina liberada é recaptada pelo CHT1.

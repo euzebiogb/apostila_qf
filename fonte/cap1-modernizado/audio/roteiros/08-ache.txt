@@ -1,0 +1,28 @@
+FAIXA 08 — A ACETILCOLINESTERASE: ARQUITETURA E MECANISMO
+Seção da página: A acetilcolinesterase: arquitetura e mecanismo
+Duração estimada: cerca de 4 minutos (630 palavras, a 150 palavras por minuto)
+Arquivo de saída: audio/cap1/faixa-08.mp3 (mono, 48 kbps)
+
+[TEXTO PARA O SINTETIZADOR — começa aqui]
+
+Esta faixa é sobre a enzima que encerra o sinal colinérgico. Entender a acetilcolinesterase é a chave para entender três classes de fármacos e venenos: os carbamatos, os inibidores para Alzheimer e os organofosforados.
+
+Inibir a acetilcolinesterase faz a acetilcolina endógena durar mais e chegar a concentrações maiores na fenda. O efeito aparece em todos os lugares onde existe tônus colinérgico. Por isso esses fármacos são chamados de colinomiméticos de ação indireta. Usos: miastenia gravis, reversão de bloqueio neuromuscular, glaucoma, doença de Alzheimer. E, fora da clínica, inseticidas.
+
+A enzima existe em formas diferentes conforme o tecido. Na placa motora, é um tetrâmero ancorado à lâmina basal por uma cauda de colágeno. No cérebro, ancora-se à membrana por uma proteína chamada PRIMA. Nas hemácias, é um dímero ancorado por glicosilfosfatidilinositol. A forma muda o endereço, mas não o sítio ativo. E existe uma enzima prima, a butirilcolinesterase do plasma, de especificidade mais ampla, que vai importar para o suxametônio e para o mivacúrio.
+
+Agora, a anatomia. Em mil novecentos e noventa e um, Sussman e colaboradores publicaram na Science a primeira estrutura cristalográfica da acetilcolinesterase, da raia elétrica Torpedo californica. E ela trouxe uma surpresa. O sítio ativo fica no fundo de uma garganta estreita e profunda, de cerca de vinte angstroms, que entra até a metade da proteína. E essa garganta é revestida por catorze resíduos aromáticos. A ideia antiga de um sítio aniônico com carga negativa para o nitrogênio da acetilcolina estava errada: quem segura o cátion são os anéis aromáticos, por interação cátion-pi.
+
+Usando a numeração da enzima humana, que é a das estruturas usadas hoje em docking, as regiões são estas. No fundo, a tríade catalítica: serina duzentos e três, histidina quatrocentos e quarenta e sete e glutamato trezentos e trinta e quatro. Ao lado, a cavidade do oxiânion, formada pelos grupos NH da cadeia principal de duas glicinas e uma alanina. O subsítio da colina, com o triptofano oitenta e seis. O bolsão da acila, com duas fenilalaninas. E na boca da garganta, o sítio aniônico periférico, com o triptofano duzentos e oitenta e seis.
+
+Um alerta prático sobre numeração. Livros mais antigos usam a enzima de Torpedo, e os números mudam: triptofano oitenta e quatro, serina duzentos, histidina quatrocentos e quarenta. São os mesmos resíduos. Confira sempre a espécie da estrutura antes de comparar trabalhos.
+
+Agora, o mecanismo, que o widget da página mostra passo a passo com os esquemas originais. Primeiro passo: a histidina age como base geral e retira o próton da hidroxila da serina. A serina, agora muito mais nucleofílica, ataca o carbono da carbonila do éster. Segundo passo: forma-se um intermediário tetraédrico, com carga negativa no oxigênio. Ele só existe porque a cavidade do oxiânion segura essa carga com três ligações de hidrogênio. É ali que mora boa parte da catálise. Terceiro passo: a histidina, agora protonada, devolve o próton ao oxigênio da colina, que sai. Fica a serina acetilada, a acetil-enzima. Quarto passo: uma molécula de água ocupa o lugar da colina, é ativada pela mesma histidina e ataca a acetil-enzima, formando um segundo intermediário tetraédrico. Quinto passo: o intermediário colapsa, sai ácido acético, e a serina livre está pronta para a próxima molécula. O ciclo inteiro leva menos de cem microssegundos.
+
+E agora a frase mais importante desta faixa. Todas as classes de inibidores atacam a mesma etapa, a da enzima acilada. O que muda é o que fica preso na serina. Um acetila, que sai em microssegundos. Um carbamoíla, que sai em minutos. Ou um fosforila, que leva horas ou dias, ou nunca sai, depois de um processo chamado envelhecimento. Quanto mais estável o grupo deixado na serina, mais longa a inibição. A tabela da página resume isso, e as próximas faixas são variações sobre esse tema.
+
+[TEXTO PARA O SINTETIZADOR — termina aqui]
+
+REFERÊNCIAS CITADAS NESTA FAIXA
+Sussman JL et al. Atomic structure of acetylcholinesterase from Torpedo californica. Science 1991;253:872-879. https://doi.org/10.1126/science.1678899
+(Os DOIs foram resolvidos e conferidos (autores, revista, ano, volume e páginas). Os artigos NÃO foram lidos na íntegra: as afirmações da faixa se apoiam no resumo e no texto do capítulo.)

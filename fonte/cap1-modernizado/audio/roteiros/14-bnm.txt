@@ -1,0 +1,30 @@
+FAIXA 14 — REA 4: BLOQUEADORES NEUROMUSCULARES
+Seção da página: REA 4 — bloqueadores neuromusculares
+Duração estimada: cerca de 5 minutos (794 palavras, a 150 palavras por minuto)
+Arquivo de saída: audio/cap1/faixa-14.mp3 (mono, 48 kbps)
+
+[TEXTO PARA O SINTETIZADOR — começa aqui]
+
+Esta faixa trata dos bloqueadores neuromusculares, os fármacos que paralisam o músculo esquelético durante a anestesia. E é a faixa em que a distância entre dois átomos de nitrogênio decide quase tudo.
+
+A história começa com o curare, o veneno de flechas de povos indígenas da Amazônia. Nos anos mil oitocentos e cinquenta, Claude Bernard mostrou que o curare paralisa sem impedir a condução no nervo e sem impedir a contração direta do músculo. O bloqueio estava na junção entre os dois. Foi uma das primeiras vezes em que se localizou o sítio de ação de um fármaco. Harold King isolou a d-tubocurarina em mil novecentos e trinta e cinco. E em mil novecentos e quarenta e dois, em Montreal, Griffith e Johnson usaram o curare purificado na anestesia geral. O relaxamento muscular controlado mudou a cirurgia moderna.
+
+A d-tubocurarina tem dois nitrogênios, um quaternário e um terciário protonado, presos numa estrutura rígida, a cerca de um vírgula um nanômetro um do outro. É mais ou menos a distância entre os dois sítios de acetilcolina no receptor nicotínico do músculo. A molécula é volumosa e rígida demais para abrir o canal. É um antagonista competitivo, um bloqueador não despolarizante.
+
+Daí nasceu o farmacóforo bisquaternário. Dois nitrogênios positivos separados por uma cadeia de carbonos. Com dez carbonos, o decametônio. Com seis, o hexametônio. E a distância decide o subtipo de receptor. O decametônio age na placa motora. O hexametônio é um bloqueador ganglionar. O decametônio, pequeno e flexível, ainda tem uma surpresa: ele ativa o canal. Despolariza a placa, causa fasciculações e, como fica ligado, leva à dessensibilização e à paralisia flácida.
+
+Em mil novecentos e quarenta e nove, Daniel Bovet, em Roma, mostrou que o suxametônio, que é na prática duas acetilcolinas unidas costas com costas, tinha o mesmo efeito despolarizante, mas durava poucos minutos. Bovet recebeu o Nobel de mil novecentos e cinquenta e sete. Os dois ésteres do suxametônio são pontos fracos desenhados. A butirilcolinesterase do plasma hidrolisa um deles, a molécula perde o caráter biscatiônico e o efeito acaba em cinco a dez minutos. É ideal para intubação de sequência rápida. E é também a origem da apneia prolongada em pessoas com variantes genéticas dessa enzima.
+
+A segunda família são os aminoesteroides. Aqui o núcleo esteroide funciona como uma régua rígida, que fixa a distância entre os dois nitrogênios. Nos anéis A e D, fragmentos que imitam a acetilcolina aumentam a afinidade. E uma pequena mudança muda o efeito adverso. No pancurônio, o fragmento do anel A é tão parecido com a acetilcolina que bloqueia o receptor M dois do coração, e causa taquicardia. No vecurônio, falta só a metila desse nitrogênio. A amina terciária deixa de imitar a acetilcolina no M dois, e a taquicardia praticamente desaparece. O rocurônio é cerca de seis vezes menos potente, e justamente por isso tem início mais rápido. Com dose maior, mais moléculas chegam ao mesmo tempo à junção. É o princípio que Bowman discutiu no British Journal of Pharmacology em dois mil e seis. E o sugamadex, uma gama-ciclodextrina modificada, encapsula o rocurônio e o vecurônio e reverte o bloqueio sem tocar na acetilcolinesterase.
+
+A terceira família são as benzilisoquinolinas, e aqui a química orgânica faz o trabalho do fígado. No atracúrio, há uma carbonila de éster em posição beta ao nitrogênio quaternário. Os dois grupos juntos tornam ácido o hidrogênio do carbono entre eles. Em pê agá sete vírgula quatro e trinta e sete graus, uma base remove esse próton e a ligação carbono-nitrogênio se rompe. É a eliminação de Hofmann, não enzimática. A duração depende só de pê agá e temperatura, e fica previsível mesmo na insuficiência hepática ou renal. O produto é um acrilato e uma amina terciária, a laudanosina, que está desenhada na página.
+
+A laudanosina é lipofílica, atravessa a barreira hematoencefálica e, em concentração alta, causa convulsões em animais. O atracúrio é uma mistura de dez estereoisômeros e libera histamina. O cisatracúrio é um único isômero, cerca de quatro a cinco vezes mais potente. Usa-se dose menor, forma-se menos laudanosina, e quase não há liberação de histamina. Separar um estereoisômero resolveu dois efeitos adversos de uma vez. E o mivacúrio tem um espaçador desenhado para ser substrato da butirilcolinesterase: curta duração, com a mesma vulnerabilidade genética do suxametônio.
+
+No Brasil, o rocurônio é dispensado como Esmeron e em genéricos, e o sugamadex como Bridion. O cisatracúrio é o bloqueador de escolha da UTI para pacientes com falência hepática e renal. Duas regras de farmácia hospitalar saem da química. Os bloqueadores com éster degradam em temperatura ambiente e ficam na geladeira, com prazo reduzido depois de retirados. E todo bloqueador neuromuscular é medicamento de alta vigilância: rotulado, separado, nunca guardado ao lado de ampolas parecidas. Ele paralisa sem sedar.
+
+[TEXTO PARA O SINTETIZADOR — termina aqui]
+
+REFERÊNCIAS CITADAS NESTA FAIXA
+Bowman WC. Neuromuscular block. Br J Pharmacol 2006;147 Suppl 1:S277-S286. https://doi.org/10.1038/sj.bjp.0706404
+(Os DOIs foram resolvidos e conferidos (autores, revista, ano, volume e páginas). Os artigos NÃO foram lidos na íntegra: as afirmações da faixa se apoiam no resumo e no texto do capítulo.)

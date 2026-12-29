@@ -1,0 +1,309 @@
+## REA 4 — bloqueadores neuromusculares {#sec-bnm}
+
+<div class="faixa" data-faixa="14" data-min="5" data-dir="audio/cap1/"></div>
+
+::: {.historia}
+**Curare: da zarabatana à anestesia.** O curare era o veneno de flechas de povos indígenas da
+Amazônia. Nos anos 1850, **Claude Bernard** mostrou que ele paralisa sem impedir a condução nervosa
+nem a contração muscular direta: o bloqueio estava na **junção** — uma das primeiras localizações de
+um sítio de ação de fármaco. Harold King isolou a **d‑tubocurarina** em 1935. No Brasil, **Oswaldo
+Vital Brazil** estudou extratos de *Chondrodendron platyphyllum*; em 1942, Griffith e Johnson, em
+Montreal, usaram o curare purificado (Intocostrin®) na anestesia geral, e em 1945 Hugo Pinheiro
+Guimarães e Antônio Patury e Souza fizeram a primeira anestesia com curare no Brasil (Rev Bras
+Anestesiol 2000;50:330‑336). O relaxamento muscular controlado mudou a cirurgia moderna.
+:::
+
+![d‑Tubocurarina. Ela fica como figura original de propósito: é o único fármaco do capítulo cuja estrutura não foi redesenhada por código, porque a estereoquímica completa não pôde ser validada com segurança. Repare nos dois nitrogênios — um quaternário, um terciário protonado — a ~1,1 nm um do outro.](img/tubo.png){#fig-tubo width="55%"}
+
+A d‑tubocurarina tem um N quaternário e um terciário (protonado) numa estrutura rígida, separados
+por ~1,1 nm — aproximadamente a distância entre os dois sítios de ACh no nAChR muscular. Volume e
+rigidez impedem a abertura do canal: é um **antagonista competitivo** (não despolarizante).
+
+### Decametônio e suxametônio: agonistas que paralisam
+
+::: {.sar}
+**O farmacóforo bis‑quaternário.** Dois N⁺ separados por ~10 átomos de carbono (≈1,4 nm na
+conformação estendida) — o farmacóforo mínimo. Mas o decametônio, flexível e pequeno, **ativa** o
+canal: despolariza a placa, causa fasciculações e, mantido ligado (não é substrato de esterases),
+leva à **dessensibilização** e paralisia flácida. O comprimento ótimo é de 10 carbonos (C10); o C6
+(hexametônio) é bloqueador **ganglionar** — a distância entre cátions decide o subtipo de nAChR.
+:::
+
+::: {.historia}
+**Bovet e duas acetilcolinas costas com costas.** Em 1949, Daniel Bovet (Istituto Superiore di
+Sanità, Roma) mostrou que o suxametônio (succinilcolina) — na prática, **duas moléculas de ACh
+unidas pelos grupos acetila** — mantinha o efeito bloqueador despolarizante, mas durava minutos.
+Bovet recebeu o Nobel de 1957, também pelos curarizantes sintéticos e anti‑histamínicos.
+:::
+
+```{python}
+#| label: fig-rea-bisquaternarios
+#| fig-cap: "REA dos bis‑quaternários flexíveis. Em azul, os dois cátions; em laranja, os ésteres lábeis. A distância entre os N⁺ decide o receptor (gânglio ou placa); a presença de ésteres decide a duração."
+#| echo: false
+rea([
+ {"nome": "hexametônio (C6)", "smiles": C["hexametônio"],
+  "muda": "**seis** metilenos entre os N⁺",
+  "efeito": "bloqueia o nAChR **ganglionar** (N~N~), não a placa",
+  "adverso": "histórico: hipotensão ortostática grave — bloqueia o simpático e o parassimpático juntos"},
+ {"nome": "decametônio (C10)", "smiles": C["decametônio"],
+  "muda": "**dez** metilenos: ~1,4 nm entre os N⁺",
+  "efeito": "agonista despolarizante da placa: fasciculação, depois paralisia por dessensibilização",
+  "adverso": "sem éster, não é hidrolisado: duração longa e imprevisível"},
+ {"nome": "suxametônio", "smiles": C["suxametônio"],
+  "muda": "**duas ACh** unidas pela acila: dois ésteres na cadeia",
+  "efeito": "despolarizante; a BuChE plasmática corta um éster e o efeito acaba em 5–10 min",
+  "adverso": "hiperpotassemia, bradicardia, hipertermia maligna, apneia na BuChE atípica"},
+], papeis={"cation": "[N+]", "labil": "[CX3](=O)[OX2]"}, largura=330, altura=220)
+```
+
+![Decametônio, no desenho original.](img/rea_anti_nic.png){#fig-rea-anti-nic width="55%"}
+
+Os dois ésteres do suxametônio são "pontos fracos" desenhados: a **BuChE plasmática** hidrolisa um
+deles, a molécula perde o caráter bis‑catiônico e o efeito termina em 5–10 min — ideal para
+intubação de sequência rápida.
+
+@@BLOCO:735-750@@
+
+### Aminoesteroides: rigidez como régua
+
+O núcleo esteroide funciona como **régua rígida** que fixa a distância N⁺···N⁺ (~1,1 nm no
+pancurônio). Nos anéis A e D, fragmentos acetilcolina‑símiles (N⁺–C–C–O–C=O) aumentam a afinidade.
+São antagonistas puros — sem fasciculação.
+
+```{python}
+#| label: fig-rea-esteroides
+#| fig-cap: "REA dos aminoesteroides, a partir do pancurônio. Em verde, o que mudou. Uma metila e um acetato: é tudo o que separa o fármaco que causa taquicardia do que não causa, e o fármaco lento do fármaco rápido."
+#| echo: false
+rea([
+ {"nome": "pancurônio", "smiles": C["pancurônio"],
+  "muda": "protótipo: **dois** N-metilpiperidínios, cada um vizinho de um acetato",
+  "efeito": "antagonista competitivo potente e longo",
+  "adverso": "o fragmento do anel A imita a ACh no M₂ cardíaco: taquicardia e hipertensão"},
+ {"nome": "vecurônio", "smiles": C["vecurônio"],
+  "muda": "**sem a metila** do N do anel A: monoquaternário",
+  "efeito": "mesma potência na placa; duração intermediária",
+  "adverso": "o efeito vagolítico praticamente desaparece. Uma metila, um efeito adverso"},
+ {"nome": "rocurônio", "smiles": C["rocurônio"],
+  "muda": "**3-OH**, **morfolina** no anel A e **N-alil** no D",
+  "efeito": "~6× menos potente — e por isso de início mais rápido (princípio de Bowman)",
+  "adverso": "alternativa ao suxametônio na intubação rápida; revertido pelo sugamadex"},
+], referencia=C["pancurônio"], largura=360, altura=260)
+```
+
+![Os aminoesteroides e o sugamadex, no desenho original. O sugamadex fica como figura: uma γ‑ciclodextrina com oito braços tioéter não cabe num desenho 2D legível ao lado dos esteroides.](img/esteroidal_all.png){#fig-esteroidal width="85%"}
+
+::: {.toxico}
+**Da taquicardia do pancurônio à 'limpeza' do vecurônio.**
+
+* **Pancurônio**: o fragmento do anel A (N‑metilpiperidínio vizinho de um 3‑acetoxi) é tão parecido
+  com a ACh que **bloqueia o M₂ cardíaco** → taquicardia e hipertensão (efeito vagolítico).
+* **Vecurônio**: o mesmo esqueleto **sem a metila do N do anel A** (monoquaternário). A amina
+  terciária, parcialmente neutra, deixa de mimetizar a ACh no M₂ — o efeito vagolítico praticamente
+  desaparece.
+* **Rocurônio**: é ~6× **menos potente**, e justamente por isso tem **início mais rápido** — com dose
+  maior, mais moléculas chegam ao mesmo tempo à junção (princípio de Bowman; Bowman, *Br J
+  Pharmacol* 2006).
+* **Sugamadex** (γ‑ciclodextrina modificada): encapsula rocurônio e vecurônio num complexo 1:1 muito
+  estável, revertendo o bloqueio sem inibir a AChE — logo, sem efeitos muscarínicos. Não funciona
+  para benzilisoquinolinas, que não cabem na cavidade.
+:::
+
+### Atracúrio e cisatracúrio: autodestruição química
+
+Os benzilisoquinolínicos usam duas tetra‑hidroisoquinolinas quaternárias ligadas por um espaçador
+com dois ésteres.
+
+![Atracúrio, no desenho original.](img/atra.png){#fig-atra width="75%"}
+
+::: {.atomico}
+**Eliminação de Hofmann em pH 7,4.** No atracúrio, há uma **carbonila de éster na posição β ao
+N⁺**. O N⁺ (retirador por efeito indutivo) e a carbonila (que estabiliza a carga negativa em
+desenvolvimento) acidificam o próton do carbono entre eles. Em pH 7,4 e 37 °C, uma base remove esse
+próton e a ligação C–N⁺ se rompe (eliminação E1cB/E2), gerando um **acrilato** e uma amina terciária —
+a **laudanosina**. A reação é **não enzimática** e depende só de pH e temperatura: a duração é
+previsível mesmo na insuficiência hepática ou renal (e prolonga‑se em hipotermia e acidose). Em
+paralelo, esterases plasmáticas hidrolisam os ésteres.
+:::
+
+![Degradação não enzimática do atracúrio.](img/atra_breal.png){#fig-atra-bre width="75%"}
+
+```{python}
+#| label: fig-rea-benzilisoquinolinas
+#| fig-cap: "As duas benzilisoquinolinas em figura própria — moléculas desse tamanho não cabem lado a lado. Em azul, os N⁺; em laranja, os ésteres. No atracúrio, o éster está a dois carbonos do N⁺: é a geometria da eliminação de Hofmann. No mivacúrio, o espaçador é mais longo e o éster fica a três carbonos do N⁺: sem Hofmann, a molécula depende da BuChE."
+#| echo: false
+rea([
+ {"nome": "atracúrio", "smiles": C["atracúrio"],
+  "muda": "dois isoquinolínios; **éster β ao N⁺** em cada braço, unidos por um pentanodiol",
+  "efeito": "eliminação de Hofmann espontânea em pH 7,4 + hidrólise por esterases plasmáticas",
+  "adverso": "mistura de 10 estereoisômeros; libera histamina (hipotensão, rubor, broncoespasmo)"},
+ {"nome": "mivacúrio", "smiles": C["mivacúrio"],
+  "muda": "espaçador **octenodioato** longo; N⁺ a três carbonos do éster; trimetoxibenzil",
+  "efeito": "substrato da **BuChE**: o mais curto dos não despolarizantes",
+  "adverso": "mesma vulnerabilidade farmacogenética do suxametônio (BuChE atípica)"},
+], papeis={"cation": "[N+]", "labil": "[CX3](=O)[OX2]"}, por_linha=1, largura=860, altura=330)
+```
+
+```{python}
+#| label: fig-laudanosina
+#| fig-cap: "Laudanosina, a metade que sobra da eliminação de Hofmann. O nitrogênio (azul) já não é quaternário: é uma amina terciária lipofílica, sem atividade na placa, que cruza a BHE e, em concentração alta, baixa o limiar convulsivo em animais — o metabólito a vigiar em infusões prolongadas."
+#| echo: false
+estrutura2d(C["laudanosina"], "laudanosina", papeis={"cation": "[NX3;!$(NC=O)]"})
+```
+
+::: {.toxico}
+**Laudanosina, histamina e estereoquímica.** O atracúrio é uma mistura de **10 estereoisômeros** e
+libera histamina (hipotensão, rubor, broncoespasmo). Seu metabólito, a **laudanosina**, é uma amina
+terciária lipofílica que atravessa a BHE e, em concentrações altas, causa convulsões em animais. O
+**cisatracúrio** é um único isômero (1R‑cis,1′R‑cis): cerca de 4–5× mais potente, usa‑se dose menor
+e, portanto, forma **menos laudanosina**, e quase não libera histamina. Separar um estereoisômero
+resolveu dois efeitos adversos de uma vez.
+:::
+
+![Cisatracúrio, mivacúrio e doxacúrio, no desenho original. O cisatracúrio tem o mesmo grafo do atracúrio — a diferença está só na configuração dos dois N⁺ e dos dois C1 —, por isso não ganhou um desenho separado no painel acima.](img/cisa.png){#fig-cisa width="75%"}
+
+* **Mivacúrio:** espaçador desenhado para ser substrato da **BuChE** — curta duração, mas com a mesma
+  vulnerabilidade farmacogenética do suxametônio.
+* **Doxacúrio:** sem os requisitos da eliminação de Hofmann e mais estável — longa duração.
+
+::: {.brasil}
+**O carrinho de anestesia brasileiro.** O **rocurônio** é dispensado como **Esmeron** e em
+genéricos (brometo de rocurônio), e o **sugamadex** como **Bridion**, que nos últimos anos deixou de
+ser exceção e entrou na rotina de muitos centros cirúrgicos brasileiros. O **suxametônio** continua
+no carrinho de via aérea difícil, e o **cisatracúrio** é o bloqueador de escolha da UTI para
+pacientes com falência hepática e renal. Duas regras de farmácia hospitalar saem da química: os
+bloqueadores com éster (suxametônio, atracúrio, cisatracúrio) **degradam em temperatura ambiente** e
+ficam na geladeira, com prazo reduzido depois de retirados; e todo bloqueador neuromuscular é
+**medicamento de alta vigilância** — rotulado, segregado, nunca guardado ao lado de ampolas de
+aparência semelhante, porque paralisa sem sedar.
+:::
+
+::: {.quiz data-resposta="4"}
+Um paciente com insuficiência hepática e renal grave precisa de bloqueio neuromuscular prolongado na
+UTI. Qual agente tem a eliminação mais independente desses órgãos?
+
+- Pancurônio
+- Vecurônio
+- Mivacúrio
+- Cisatracúrio
+
+::: {.quiz-exp}
+O **cisatracúrio** degrada‑se por eliminação de Hofmann, dependente apenas de pH e temperatura.
+Pancurônio e vecurônio dependem de rim e fígado; o mivacúrio depende da BuChE (produzida pelo
+fígado).
+:::
+:::
+
+::: {.quiz data-resposta="1"}
+Qual modificação estrutural explica por que o vecurônio quase não causa taquicardia, ao contrário do
+pancurônio?
+
+- Remoção da metila do N do anel A, que deixa de ser quaternário e de mimetizar a ACh no receptor M₂
+- Introdução de um epóxido no anel D
+- Troca dos ésteres por amidas
+- Introdução de um segundo centro quaternário
+
+::: {.quiz-exp}
+O fragmento N⁺–C–C–O–C=O do anel A do pancurônio mimetiza a ACh e bloqueia o M₂ cardíaco. No
+vecurônio, esse N é terciário; o efeito vagolítico praticamente desaparece.
+:::
+:::
+
+## Toxina botulínica: bloqueio da liberação {#sec-botulinica}
+
+<div class="faixa" data-faixa="15" data-min="4" data-dir="audio/cap1/"></div>
+
+@@BLOCO:814-839@@
+
+::: {.brasil}
+**Toxina botulínica no Brasil: várias marcas, unidades que não se trocam.** Circulam no país várias
+toxinas do tipo A com registro na Anvisa — entre elas **Botox**, **Dysport**, **Xeomin**,
+**Prosigne** e **Botulift**. A orientação mais importante para o farmacêutico é que **as unidades
+não são intercambiáveis** entre marcas: cada fabricante define a unidade pelo seu próprio ensaio
+biológico, e trocar "100 U de uma por 100 U de outra" é erro de dose. Em 2025, a Anvisa e o
+Ministério da Saúde emitiram alertas sobre **lotes falsificados** de toxina e sobre casos de
+**botulismo iatrogênico** associados a aplicações estéticas com produto irregular. É farmacologia no
+lugar errado em escala: uma toxina cuja dose letal é da ordem de nanogramas por quilo não admite
+procedência duvidosa. Pelo SUS, a toxina botulínica é usada em protocolos de espasticidade e
+distonias.
+:::
+
+## As alavancas deste capítulo {#sec-alavancas}
+
+<div class="faixa" data-faixa="16" data-min="3" data-dir="audio/cap1/"></div>
+
+Oito decisões de desenho percorreram o capítulo inteiro. Cada uma está aqui com a molécula que
+melhor a representa e com o caminho de volta para a seção onde ela apareceu — clique no ↩ para
+rever o argumento completo.
+
+```{python}
+#| label: fig-alavancas
+#| fig-cap: "As oito alavancas, cada uma na molécula que a exemplifica. Em azul, o nitrogênio catiônico — o único elemento que nenhuma delas abandona. Em cada painel, o link ↩ devolve você à seção onde a alavanca foi desenvolvida."
+#| echo: false
+rea([
+ {"nome": "1 · betanecol", "smiles": C["betanecol"],
+  "muda": "**β-metil + carbamato** sobre a ACh  [rever a REA dos agonistas](#sec-rea-agonistas)",
+  "efeito": "o metil compra seletividade M; o carbamato compra estabilidade",
+  "adverso": "seletivo entre receptores, não entre órgãos: broncoespasmo na asma"},
+ {"nome": "2 · pilocarpina", "smiles": C["pilocarpina"],
+  "muda": "**amina protonável** no lugar do quaternário  [rever os não clássicos](#sec-nao-classicos)",
+  "efeito": "fração neutra: absorção oral e distribuição sistêmica",
+  "adverso": "sudorese: o agonista chega aonde o quaternário não chegava"},
+ {"nome": "3 · neostigmina", "smiles": C["neostigmina"],
+  "muda": "**carbamato transferível** à serina  [rever os carbamatos](#sec-carbamatos)",
+  "efeito": "a carbamoil-enzima dura minutos: inibição pseudo-irreversível",
+  "adverso": "crise colinérgica; exige antimuscarínico na reversão anestésica"},
+ {"nome": "4 · donepezila", "smiles": C["donepezila"],
+  "muda": "**dois sítios** ligados por um espaçador de comprimento exato  [rever o Alzheimer](#sec-alzheimer)",
+  "efeito": "Trp86 e Trp286 ao mesmo tempo: afinidade nanomolar e seletividade sobre BuChE",
+  "adverso": "inibe também a enzima periférica: bradicardia, síncope, náusea"},
+ {"nome": "5 · paraoxon", "smiles": C["paraoxon"],
+  "muda": "**fósforo** no lugar do carbono acila  [rever os organofosforados](#sec-organofosforados)",
+  "efeito": "fosforil-enzima estável; envelhece e deixa de ser reativável",
+  "adverso": "intoxicação grave; a oxima tem prazo"},
+ {"nome": "6 · escopolamina", "smiles": C["escopolamina"],
+  "muda": "**um epóxido** abaixa o pK~a~ de 9,8 para 7,6  [rever os antimuscarínicos](#sec-antimuscarinicos)",
+  "efeito": "fração neutra 100× maior: entra no SNC",
+  "adverso": "sedação, amnésia e delirium em dose terapêutica"},
+ {"nome": "7 · tróspio", "smiles": C["tróspio"],
+  "muda": "**carga permanente** como filtro  [rever a carga como filtro](#sec-carga)",
+  "efeito": "bloqueia a periferia e deixa o cérebro intacto",
+  "adverso": "permite somar a xanomelina sem os efeitos periféricos dela"},
+ {"nome": "8 · suxametônio", "smiles": C["suxametônio"],
+  "muda": "**dois cátions a uma distância fixa** + ésteres lábeis  [rever os bloqueadores](#sec-bnm)",
+  "efeito": "a distância decide o receptor; o éster decide a duração",
+  "adverso": "hiperpotassemia e apneia na BuChE atípica"},
+], papeis=CAT, por_linha=4, largura=280, altura=240)
+```
+
+```{python}
+#| label: tbl-alavancas
+#| echo: false
+rea_tabela([
+ ("β-metil e carbamato na ACh ([rever](#sec-rea-agonistas))", "Seletividade M (metil) e estabilidade (carbamato)", "Betanecol esvazia a bexiga, mas fecha o brônquio"),
+ ("Quaternário → amina protonável ([rever](#sec-nao-classicos))", "Fração neutra: absorção oral e entrada no SNC", "Pilocarpina causa sudorese; fisostigmina trata o delirium anticolinérgico"),
+ ("Carbamato transferível à Ser203 ([rever](#sec-carbamatos))", "Inibição pseudo-irreversível, de minutos a horas", "Neostigmina e piridostigmina: crise colinérgica em excesso"),
+ ("Dois sítios e um espaçador exato ([rever](#sec-alzheimer))", "Afinidade nanomolar e seletividade AChE/BuChE", "Donepezila: dose única diária, efeitos que demoram a sair"),
+ ("Fósforo no lugar do carbono ([rever](#sec-organofosforados))", "Fosforil-enzima estável, que envelhece", "Intoxicação por agrotóxicos; oxima tem prazo"),
+ ("Volume em V + OH α ([rever](#sec-antimuscarinicos))", "Agonista vira antagonista; tempo de residência no M₃", "Tiotrópio uma vez ao dia; boca seca e retenção urinária"),
+ ("pK~a~ e carga ([rever](#sec-carga))", "Decide quem entra no SNC", "Escopolamina e oxibutinina confundem; tróspio e ipratrópio não"),
+ ("Distância N⁺···N⁺ e ésteres ([rever](#sec-bnm))", "Gânglio (C6) ou placa (C10); duração pela BuChE ou por Hofmann", "Hiperpotassemia, apneia farmacogenética, laudanosina"),
+])
+```
+
+::: {.quiz data-resposta="3"}
+Pergunta de integração: qual das afirmações **não** é um exemplo de "uma pequena mudança estrutural
+muda o efeito adverso"?
+
+- Epóxido da escopolamina → pK~a~ menor → mais efeitos centrais que a atropina
+- Desmetilação do N do anel A (pancurônio → vecurônio) → menos taquicardia
+- Troca de éster por carbamato (ACh → carbacol) → maior seletividade muscarínica
+- Isolar um estereoisômero (atracúrio → cisatracúrio) → menos liberação de histamina
+
+::: {.quiz-exp}
+O carbamato do carbacol aumenta a **estabilidade**, mas **não** a seletividade — o carbacol é ativo
+em receptores muscarínicos e nicotínicos. A seletividade muscarínica vem do **β‑metil** (metacolina,
+betanecol).
+:::
+:::
+
+@@BLOCO:867-1117@@

@@ -1,0 +1,30 @@
+FAIXA 09 — REA 2: CARBAMATOS, A FISOSTIGMINA E SEUS HERDEIROS
+Seção da página: REA 2 — carbamatos: a fisostigmina e seus herdeiros
+Duração estimada: cerca de 5 minutos (697 palavras, a 150 palavras por minuto)
+Arquivo de saída: audio/cap1/faixa-09.mp3 (mono, 48 kbps)
+
+[TEXTO PARA O SINTETIZADOR — começa aqui]
+
+Esta faixa conta como uma semente usada em julgamentos virou o tratamento da miastenia gravis, e o que a química do carbamato tem a ver com isso.
+
+A semente é a fava de calabar, da planta Physostigma venenosum, da região do antigo Calabar, na atual Nigéria. Ela era usada em ordálios, os julgamentos por provação. O acusado engolia a semente e, se sobrevivesse, era considerado inocente. Provavelmente sobrevivia quem engolia depressa e vomitava antes de absorver a dose letal. Em mil oitocentos e cinquenta e cinco, o toxicologista escocês Robert Christison testou a semente em si mesmo, e quase morreu. O alcaloide, a fisostigmina, foi isolado em mil oitocentos e sessenta e quatro. E em mil novecentos e trinta e cinco o químico afro-americano Percy Julian completou a sua síntese total, um marco da química de produtos naturais.
+
+A virada clínica veio em mil novecentos e trinta e quatro. A médica escocesa Mary Walker percebeu que a fraqueza da miastenia gravis lembrava o envenenamento por curare. E testou nos seus pacientes o que se usava como antídoto do curare: a fisostigmina. A melhora em minutos ficou conhecida como o milagre de Saint Alfege, nome do hospital em Londres. Foi o início do tratamento da doença.
+
+Agora o mecanismo. A fisostigmina é um substrato alternativo. A acetilcolinesterase a processa como se fosse acetilcolina: a serina ataca a carbonila, o fenol sai. Mas o que fica preso na serina não é um acetila. É um grupo carbamoíla. E o carbamoíla é estável pelo mesmo motivo que o carbacol é estável. O par de elétrons do nitrogênio doa densidade à carbonila por ressonância e a deixa pouco eletrofílica. A água demora a atacar. A hidrólise da carbamoil-enzima é milhões de vezes mais lenta que a da acetil-enzima. A enzima fica fora de combate por minutos, às vezes horas. É uma inibição pseudoirreversível. O mesmo truque eletrônico que protegeu o carbacol da enzima, agora usado contra a enzima.
+
+A estrutura e atividade dos carbamatos tem quatro peças. Primeira: o carbamato, o grupo que será transferido. N-metil na fisostigmina, N,N-dimetil na neostigmina e na piridostigmina, que ficam mais estáveis em solução. Segunda: o anel aromático, que é o grupo de saída e orienta a molécula na garganta da enzima. Terceira: um nitrogênio catiônico a cerca de quatro vírgula sete angstroms do carbamato, imitando o nitrogênio da acetilcolina junto ao triptofano oitenta e seis. Quarta, e mais importante para a clínica: o nitrogênio é terciário ou quaternário?
+
+Essa pergunta decide para onde vai o fármaco. Uma amina terciária tem uma fração neutra em pê agá fisiológico, e a fração neutra atravessa membranas. Um amônio quaternário está cem por cento carregado em qualquer pê agá. A fisostigmina é terciária e entra no sistema nervoso central. A neostigmina e a piridostigmina são quaternárias e ficam na periferia. A calculadora de ionização da página permite mover o pê agá e ver isso em números.
+
+E daí sai um raciocínio clínico importante. Num paciente intoxicado por escopolamina, ou por chá de Datura, agitado e delirante, o único inibidor que reverte o quadro central é a fisostigmina. A neostigmina não chegaria ao cérebro.
+
+Do lado dos efeitos adversos, lembre que esses fármacos amplificam a acetilcolina em todas as sinapses. Os efeitos muscarínicos são bradicardia, broncoespasmo, cólicas e salivação. E o excesso produz efeitos nicotínicos: fasciculação e fraqueza, a crise colinérgica, que pode ser confundida com piora da própria miastenia. Por isso, na reversão do bloqueio neuromuscular, a neostigmina é sempre dada junto com um antimuscarínico, o glicopirrônio ou a atropina. O antimuscarínico protege o coração e deixa a acetilcolina agir no receptor nicotínico do músculo.
+
+No Brasil, a piridostigmina é dispensada como Mestinon, comprimidos de sessenta miligramas, e é a primeira linha sintomática da miastenia. Duas orientações saem direto da estrutura. Primeira: por ser quaternária, a absorção oral é baixa e irregular, então o horário deve ser regular, de preferência trinta a sessenta minutos antes das refeições, para que a força esteja no pico na hora de mastigar e engolir. Segunda: cólica, diarreia e salivação são o lado muscarínico do mesmo mecanismo. E fraqueza que aumenta com doses crescentes pode ser crise colinérgica, e não piora da doença.
+
+[TEXTO PARA O SINTETIZADOR — termina aqui]
+
+REFERÊNCIAS CITADAS NESTA FAIXA
+Walker MB. Treatment of myasthenia gravis with physostigmine. Lancet 1934;1:1200-1201. (Fonte histórica; sem DOI.)
+(Os DOIs foram resolvidos e conferidos (autores, revista, ano, volume e páginas). Os artigos NÃO foram lidos na íntegra: as afirmações da faixa se apoiam no resumo e no texto do capítulo.)

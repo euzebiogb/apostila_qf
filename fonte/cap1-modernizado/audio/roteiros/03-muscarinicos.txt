@@ -1,0 +1,31 @@
+FAIXA 03 — RECEPTORES MUSCARÍNICOS
+Seção da página: Receptores muscarínicos (M₁–M₅): GPCRs
+Duração estimada: cerca de 4 minutos (604 palavras, a 150 palavras por minuto)
+Arquivo de saída: audio/cap1/faixa-03.mp3 (mono, 48 kbps)
+
+[TEXTO PARA O SINTETIZADOR — começa aqui]
+
+Esta faixa trata dos receptores muscarínicos, os receptores da acetilcolina acoplados à proteína G.
+
+Por muitas décadas, receptor foi um conceito abstrato, deduzido de curvas de dose e resposta e de estudos de estrutura e atividade. Nos anos mil novecentos e setenta vieram os ensaios com radioligantes. Nos anos oitenta, a clonagem dos genes. E foram encontrados cinco genes muscarínicos, que codificam os subtipos chamados M um, M dois, M três, M quatro e M cinco.
+
+Todos são receptores de sete hélices transmembrana, da classe A dos receptores acoplados à proteína G. E eles se dividem em dois grupos, conforme a proteína G que acionam. M um, M três e M cinco usam a proteína G q. Ativam a fosfolipase C, geram trifosfato de inositol e diacilglicerol, e aumentam o cálcio intracelular. O resultado típico é contração de músculo liso e secreção de glândulas. M dois e M quatro usam a proteína G i. Inibem a adenilil ciclase, reduzem o AMP cíclico e, pelas subunidades beta e gama, abrem canais de potássio. O resultado típico é inibição: no coração, a frequência cai.
+
+Uma forma simples de lembrar onde cada um importa clinicamente. M um, no córtex, no hipocampo e nos gânglios: memória e aprendizado. Bloquear M um no idoso causa confusão. M dois, no coração e no terminal pré-sináptico, onde funciona como freio da própria liberação de acetilcolina. M três, nos brônquios, na bexiga, no intestino, nas glândulas e no olho: é o subtipo da maior parte dos efeitos adversos dos dois lados. M quatro, no estriado, freando a liberação de dopamina: é o alvo dos novos antipsicóticos muscarínicos. E M cinco, ainda pouco caracterizado em humanos.
+
+O explorador da página permite seguir essa cadeia, do receptor até o efeito adverso que você vê no paciente. Use-o, em vez de decorar a tabela.
+
+Agora, o nível atômico. Como um receptor acoplado à proteína G reconhece um amônio quaternário? A primeira estrutura cristalográfica do receptor M três, publicada por Kruse e colaboradores na revista Nature em dois mil e doze, com o broncodilatador tiotrópio no sítio, respondeu a essa pergunta. O sítio da acetilcolina é uma cavidade profunda entre as hélices três, cinco, seis e sete. E tem três elementos.
+
+O primeiro é um aspartato na hélice três, chamado aspartato três ponto trinta e dois na numeração genérica. O carboxilato dele faz a interação iônica com o nitrogênio positivo. O segundo é uma gaiola aromática, formada por várias tirosinas e um triptofano, que envolve as metilas do amônio por interação cátion-pi. É por isso que o nitrogênio com três metilas é tão bem reconhecido, e que trocar metila por etila derruba a atividade: a gaiola é estreita. O terceiro é uma asparagina na hélice seis, a asparagina seis ponto cinquenta e dois, que doa uma ligação de hidrogênio ao oxigênio do éster.
+
+Aspartato, gaiola aromática e asparagina. Cátion, volume e aceptor. Exatamente os três elementos que as regras empíricas de estrutura e atividade tinham previsto décadas antes.
+
+E aqui está o problema central da seletividade. Esse sítio é praticamente idêntico nos cinco subtipos. Por isso é tão difícil desenhar um fármaco que toque só o M três ou só o M um. A saída que a pesquisa moderna encontrou está um pouco acima do sítio, num vestíbulo extracelular menos conservado: o sítio alostérico. Em dois mil e treze, Kruse e colaboradores publicaram a estrutura do receptor M dois ativo, com o agonista iperoxo no sítio ortostérico e um modulador alostérico positivo ligado justamente nesse vestíbulo. O mapa de interações da página foi gerado a partir dessa estrutura, projetando no plano a pose real do cristal.
+
+[TEXTO PARA O SINTETIZADOR — termina aqui]
+
+REFERÊNCIAS CITADAS NESTA FAIXA
+Kruse AC et al. Structure and dynamics of the M3 muscarinic acetylcholine receptor. Nature 2012;482:552-556. https://doi.org/10.1038/nature10867
+Kruse AC et al. Activation and allosteric modulation of a muscarinic acetylcholine receptor. Nature 2013;504:101-106. https://doi.org/10.1038/nature12735
+(Os DOIs foram resolvidos e conferidos (autores, revista, ano, volume e páginas). Os artigos NÃO foram lidos na íntegra: as afirmações da faixa se apoiam no resumo e no texto do capítulo.)

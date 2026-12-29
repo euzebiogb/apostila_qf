@@ -1,0 +1,277 @@
+## A acetilcolinesterase: arquitetura e mecanismo {#sec-ache}
+
+<div class="faixa" data-faixa="08" data-min="4" data-dir="audio/cap1/"></div>
+
+Inibir a AChE aumenta a concentração e o tempo de permanência da ACh endógena na fenda; o efeito
+aparece em **todos** os locais onde há tônus colinérgico (colinomiméticos de ação indireta). Usos:
+miastenia gravis, reversão de bloqueio neuromuscular, glaucoma, doença de Alzheimer — e, fora da
+clínica, inseticidas.
+
+### Arquitetura da enzima
+
+A AChE sináptica do músculo é um tetrâmero ancorado à lâmina basal pela cauda de colágeno ColQ; no
+cérebro, ancora‑se à membrana pela proteína PRIMA; em eritrócitos, é um dímero ancorado por GPI
+(@fig-aches). A **butirilcolinesterase** (BuChE) plasmática, de especificidade mais ampla, hidrolisa
+suxametônio, mivacúrio e vários ésteres — será importante adiante.
+
+![Formas moleculares da AChE e seus ancoramentos. A forma muda o endereço, não o sítio ativo: todas as variantes têm a mesma garganta catalítica.](img/aches.jpg){#fig-aches width="85%"}
+
+### O sítio ativo: uma garganta de 20 Å
+
+::: {.atomico}
+**Anatomia da garganta catalítica (numeração humana, PDB 4EY7).** O sítio ativo está no fundo de
+uma garganta estreita de ~20 Å, revestida por cerca de 14 resíduos aromáticos — a descoberta que a
+primeira estrutura cristalográfica revelou e que mudou a ideia de um "sítio aniônico" carregado
+(Sussman *et al.*, *Science* 1991).
+
+| Região | AChE humana (hAChE) | *Torpedo* (TcAChE) | Função |
+|---|---|---|---|
+| Tríade catalítica | **Ser203**, His447, Glu334 | Ser200, His440, Glu327 | nucleófilo / base geral / estabiliza a His |
+| Cavidade do oxiânion | Gly121, Gly122, Ala204 | Gly118, Gly119, Ala201 | NHs da cadeia principal estabilizam o intermediário tetraédrico |
+| Subsítio aniônico (colina) | **Trp86**, Tyr337, Phe338 | Trp84, Phe330 | cátion–π com o N⁺ |
+| Bolsão acila | Phe295, Phe297 | Phe288, Phe290 | acomoda o grupo acetila (e explica a seletividade sobre BuChE) |
+| Sítio aniônico periférico (PAS) | **Trp286**, Tyr72, Tyr124, Asp74 | Trp279, Tyr70, Tyr121 | captura inicial do substrato na entrada |
+
+**Atenção à numeração:** livros mais antigos usam a enzima do peixe‑elétrico *Torpedo* (Trp84,
+Trp279, Ser200, His440). As estruturas da enzima humana, usadas hoje em docking, deslocam esses
+números (Trp86, Trp286, Ser203, His447). São os mesmos resíduos — confira sempre a espécie do PDB
+antes de comparar trabalhos.
+
+Um forte gradiente eletrostático (o dipolo da enzima aponta para a garganta) "puxa" cátions para
+dentro — parte da explicação para a eficiência próxima ao limite de difusão.
+:::
+
+@@BLOCO:417-428@@
+
+### Mecanismo catalítico {#sec-mecanismo-ache}
+
+A Ser203, ativada pela His447 (base geral, que por sua vez é orientada pelo Glu334), ataca a
+carbonila do éster; o **intermediário tetraédrico** é estabilizado pela cavidade do oxiânion; a
+colina sai, protonada pela His; forma‑se a **acetil‑enzima**; a água, ativada pela mesma His,
+hidrolisa a acetil‑enzima e regenera a Ser. Percorra as etapas no widget abaixo — as figuras são os
+esquemas originais do mecanismo. O ciclo leva ~100 µs. **Toda a química dos inibidores é uma
+variação sobre a etapa da enzima acilada:** quanto mais estável o "acil" deixado na serina, mais
+longa a inibição.
+
+@@BLOCO:434-469@@
+
+## REA 2 — carbamatos: a fisostigmina e seus herdeiros {#sec-carbamatos}
+
+<div class="faixa" data-faixa="09" data-min="5" data-dir="audio/cap1/"></div>
+
+::: {.historia}
+**A fava‑de‑calabar: do julgamento por provação à miastenia.** As sementes de *Physostigma
+venenosum* eram usadas no antigo Calabar (atual Nigéria) em **ordálios**: o acusado ingeria a
+semente e, se sobrevivesse, era inocente — provavelmente porque quem a engolia rápido vomitava antes
+de absorver a dose letal. Em 1855, o toxicologista Robert Christison testou a semente em si mesmo e
+quase morreu. A fisostigmina foi isolada em 1864, entrou na oftalmologia em 1877 e teve a estrutura
+elucidada em 1925. Em **1935**, o químico afro‑americano **Percy Julian** completou sua síntese
+total, um marco da química de produtos naturais.
+
+Em 1934, a médica escocesa **Mary Walker** percebeu a semelhança entre a fraqueza da miastenia
+gravis e o envenenamento por curare, e testou o "antídoto do curare", a fisostigmina: a melhora em
+minutos ficou conhecida como o "milagre de St Alfege's" e inaugurou o tratamento da doença.
+:::
+
+A fisostigmina é um **substrato alternativo**: a enzima a processa como se fosse ACh, mas o que fica
+na serina é um **carbamoil**. O par de elétrons do N do carbamato doa densidade à carbonila por
+ressonância, tornando‑a pouco eletrofílica; a hidrólise da carbamoil‑enzima é milhões de vezes mais
+lenta que a da acetil‑enzima — o mesmo truque eletrônico que deu estabilidade ao carbacol
+([rever](#sec-rea-agonistas)), agora usado contra a enzima.
+
+![A fisostigmina carbamoila a serina catalítica: a metade fenólica sai, o N‑metilcarbamoil fica preso.](img/fis_mec.png){#fig-fis-mec width="80%"}
+
+::: {.sar}
+**REA dos carbamatos inibidores de AChE.**
+
+* **Carbamato** — o grupo "transferível"; N‑metil (fisostigmina) ou N,N‑dimetil (neostigmina,
+  piridostigmina — mais estáveis em solução).
+* **Anel aromático** — o grupo de saída (fenol); orienta o carbamato e interage com os aromáticos da
+  garganta.
+* **Nitrogênio catiônico** a ~4,7 Å do carbamato — mimetiza o N⁺ da ACh no subsítio aniônico
+  (Trp86).
+* **Amina terciária vs quaternária** — decide se o fármaco entra no SNC (fisostigmina, rivastigmina)
+  ou fica na periferia (neostigmina, piridostigmina).
+:::
+
+![A fisostigmina e os requisitos estruturais dos carbamatos, no desenho original.](img/fisos.png){#fig-fisos width="60%"}
+
+```{python}
+#| label: fig-carbamatos
+#| fig-cap: "REA dos inibidores carbamatos e do edrofônio. Em laranja, o carbamato que será transferido à serina; em azul, o nitrogênio catiônico que ancora no subsítio aniônico; em cinza, o anel aromático que orienta a molécula na garganta. Fisostigmina e rivastigmina não têm nitrogênio quaternário — são aminas terciárias, e é por isso que chegam ao SNC. O edrofônio não tem carbamato: liga‑se e sai, sem acilar nada."
+#| echo: false
+rea([
+ {"nome": "fisostigmina", "smiles": C["fisostigmina"],
+  "muda": "protótipo natural: **N-metilcarbamato** de um fenol tricíclico com amina terciária",
+  "efeito": "carbamoila a Ser203; pK~a~ ≈ 7,9: ~24 % neutra em pH 7,4, entra no SNC",
+  "adverso": "efeitos centrais (náusea, agitação, convulsão em dose alta); instável em solução"},
+ {"nome": "neostigmina", "smiles": C["neostigmina"],
+  "muda": "**N,N-dimetilcarbamato** + **amônio quaternário** no anel",
+  "efeito": "estável, periférica; reverte o bloqueio neuromuscular e trata a miastenia",
+  "adverso": "efeitos muscarínicos (bradicardia, broncoespasmo): exige um antimuscarínico junto"},
+ {"nome": "piridostigmina", "smiles": C["piridostigmina"],
+  "muda": "o quaternário passa para dentro do anel: **piridínio**",
+  "efeito": "ação mais longa e mais suave que a neostigmina: o fármaco da manutenção na miastenia",
+  "adverso": "cólicas e diarreia; em excesso, crise colinérgica indistinguível da crise miastênica"},
+ {"nome": "rivastigmina", "smiles": C["rivastigmina"],
+  "muda": "**N-etil-N-metilcarbamato**; amina terciária numa cadeia aberta",
+  "efeito": "central; inibe AChE **e** BuChE; disponível em adesivo transdérmico",
+  "adverso": "náusea e vômitos por via oral, atenuados pelo adesivo (menos pico plasmático)"},
+ {"nome": "edrofônio", "smiles": C["edrofônio"],
+  "muda": "**sem carbamato**: só fenol + amônio quaternário",
+  "efeito": "inibidor reversível não covalente; age em segundos, dura 5–10 min",
+  "adverso": "serve para teste diagnóstico (Tensilon®), não para tratamento"},
+], papeis={"labil": "[NX3][CX3](=O)[OX2]", "cation": "[$([#7+]),$([NX3;H0;!$(NC=O);!$(N-c);!$(N=*);!$(n)])]",
+          "hidrofobico": "c1ccccc1"},
+   por_linha=3, largura=300, altura=240)
+```
+
+#### Quaternário ou terciário? Teste com a calculadora
+
+A fração **neutra** de uma amina é a que atravessa membranas por difusão passiva
+(Henderson–Hasselbalch: fração neutra = 1/(1 + 10^pKa−pH^)). Amônios quaternários estão 100 %
+carregados em qualquer pH. Mova o pH e compare.
+
+@@BLOCO:509-518@@
+
+::: {.toxico}
+**Inibidores de AChE periféricos: amplificam a ACh em toda parte.** Como amplificam a ACh em
+**todas** as sinapses, os efeitos adversos são muscarínicos (bradicardia, broncoespasmo, cólicas,
+salivação) e, em excesso, nicotínicos (fasciculações e fraqueza — a **crise colinérgica**, que pode
+ser confundida com a própria crise miastênica). Por isso a neostigmina, na reversão anestésica, é
+sempre coadministrada com um antimuscarínico quaternário (glicopirrônio) ou terciário (atropina): o
+antimuscarínico bloqueia o M₂ cardíaco e deixa a ACh agir no nAChR muscular.
+:::
+
+::: {.brasil}
+**Miastenia gravis no balcão.** A **piridostigmina** é dispensada como **Mestinon** (60 mg,
+comprimidos), e é o fármaco sintomático de primeira linha da miastenia no Brasil. Duas orientações
+saem direto da estrutura: (1) é um amônio quaternário — absorção oral baixa e errática, então o
+horário deve ser regular e, de preferência, 30 a 60 minutos antes das refeições, para que a força
+esteja no pico na hora de mastigar e engolir; (2) cólicas, diarreia e salivação são o lado
+muscarínico do mesmo mecanismo, e o aumento da fraqueza com doses crescentes pode ser **crise
+colinérgica**, não piora da doença. A **neostigmina** injetável (metilsulfato) é de uso hospitalar,
+quase sempre na reversão do bloqueio neuromuscular.
+:::
+
+::: {.quiz data-resposta="1"}
+Um paciente intoxicado por chá de *Datura* (escopolamina) está agitado e delirante. Qual inibidor de
+AChE faz sentido para reverter o quadro **central**?
+
+- Fisostigmina
+- Neostigmina
+- Piridostigmina
+- Edrofônio
+
+::: {.quiz-exp}
+Só a **fisostigmina**, amina terciária com fração neutra significativa em pH 7,4, atravessa a
+barreira hematoencefálica. As outras três são amônios quaternários.
+:::
+:::
+
+## Inibidores da AChE para a doença de Alzheimer {#sec-alzheimer}
+
+<div class="faixa" data-faixa="10" data-min="5" data-dir="audio/cap1/"></div>
+
+A **hipótese colinérgica** (anos 1970–80) associou o declínio cognitivo à perda de neurônios
+colinérgicos do núcleo basal de Meynert. Inibir a AChE central dá benefício sintomático modesto, mas
+real.
+
+::: {.historia}
+**Tacrina → donepezila: a primeira geração e a correção.** A **tacrina** (aminoacridina sintetizada
+na Austrália nos anos 1940 como antisséptico) foi o primeiro fármaco aprovado para Alzheimer (FDA,
+1993). Na Eisai, **Hachiya Sugimoto** — movido pela doença da própria mãe — partiu de um "hit" de
+triagem com N‑benzilpiperidina e otimizou a série até a **donepezila** (Sugimoto *et al.*, *J Med
+Chem* 1995; aprovada em 1996), que dominou o mercado. A **galantamina**, alcaloide de *Galanthus*
+isolado na União Soviética nos anos 1950, e a **rivastigmina**, carbamato derivado da fisostigmina,
+chegaram em 2000–2001.
+:::
+
+```{python}
+#| label: fig-rea-alzheimer
+#| fig-cap: "Os quatro inibidores centrais, lado a lado. Em azul, o nitrogênio que se protona e ancora no subsítio aniônico; em cinza, os aromáticos que empilham com os triptofanos da garganta. Todos são aminas terciárias ou primárias, nenhum é quaternário: é a condição para chegar ao cérebro."
+#| echo: false
+rea([
+ {"nome": "tacrina", "smiles": C["tacrina"],
+  "muda": "**aminoacridina** plana: o N do anel se protona (pK~a~ ≈ 9,9)",
+  "efeito": "inibidor reversível de AChE e BuChE; primeiro aprovado (1993)",
+  "adverso": "hepatotoxicidade em cerca de metade dos pacientes: retirada dos EUA em 2013"},
+ {"nome": "donepezila", "smiles": C["donepezila"],
+  "muda": "**N-benzilpiperidina + indanona dimetoxilada** separadas por um CH₂",
+  "efeito": "inibidor de **dois sítios** (Trp86 no fundo, Trp286 na boca); seletivo sobre BuChE",
+  "adverso": "meia-vida de ~70 h: dose única diária, mas bradicardia e síncope demoram a sair"},
+ {"nome": "galantamina", "smiles": C["galantamina"],
+  "muda": "alcaloide tetracíclico rígido, amina terciária",
+  "efeito": "inibidor competitivo reversível; possível modulador alostérico positivo de nAChR",
+  "adverso": "náusea e vômitos na titulação; cautela em insuficiência hepática"},
+ {"nome": "rivastigmina", "smiles": C["rivastigmina"],
+  "muda": "carbamato herdeiro da fisostigmina ([rever](#sec-carbamatos))",
+  "efeito": "pseudo-irreversível; inibe AChE e BuChE",
+  "adverso": "adesivo transdérmico reduz o pico e, com ele, a náusea"},
+], papeis={"cation": "[$([NX3;H0;!$(NC=O);!$(N-c);!$(n)]),$([nX2;r6])]", "hidrofobico": "c1ccccc1"},
+   largura=290, altura=240)
+```
+
+![A figura original: tacrina, donepezila, galantamina, edrofônio e rivastigmina.](img/other_ache.png){#fig-other-ache width="80%"}
+
+::: {.toxico}
+**A hepatotoxicidade da tacrina.** Cerca de metade dos pacientes em uso de tacrina apresentou
+elevação de transaminases. A causa é estrutural: o núcleo aminoacridina plano e rico em elétrons é
+oxidado pelo **CYP1A2** (hidroxilação no anel, como a 7‑hidroxitacrina) a espécies que geram
+**intermediários eletrofílicos do tipo quinona‑metídeo**, capazes de reagir com proteínas hepáticas.
+A lição de química medicinal: um sistema aromático plano, com amina, facilmente oxidável é um
+"alerta estrutural" (*structural alert*) de bioativação. A tacrina foi retirada dos EUA em 2013, mas
+seu núcleo continua sendo usado em híbridos experimentais — agora com os sítios de oxidação
+bloqueados.
+:::
+
+#### Donepezila: um inibidor de "dois sítios" visto átomo por átomo
+
+A donepezila atravessa toda a garganta da AChE: a **indanona dimetoxilada** empilha com o
+**Trp286** do sítio periférico, a **piperidina protonada** fica no meio da garganta interagindo com
+**Tyr337/Phe338** (cátion–π), e o **benzil** empilha com o **Trp86** no fundo. A carbonila da
+indanona recebe uma ligação de H (mediada pela cadeia principal) da região do Phe295. O comprimento
+do espaçador (piperidina–CH₂–indanona) é o "compasso" que permite tocar os dois sítios ao mesmo
+tempo, o que explica a altíssima afinidade (IC~50~ na faixa de nM) e a seletividade sobre a BuChE,
+cuja garganta tem menos aromáticos. Na enzima humana, a donepezila se liga de modo diferente do que
+fazia na enzima de *Torpedo* (Cheung *et al.*, *J Med Chem* 2012) — mais uma razão para usar o PDB
+da espécie certa.
+
+```{python}
+#| label: fig-donepezila
+#| fig-cap: "Donepezila (E20) no sítio da acetilcolinesterase humana (PDB 4EY7, cadeia A). Note o empilhamento com Trp86 (fundo) e Trp286 (entrada) e a cátion–π da piperidina protonada com Tyr337. Abra a tabela de interações."
+#| echo: false
+complexo("pdbs/4EY7-donepezil.pdb", ligante="E20", cadeia="A")
+```
+
+::: {.sar}
+**REA da donepezila (série de Sugimoto).**
+
+* **N‑benzilpiperidina**: a basicidade do N (pK~a~ ≈ 8,9) é essencial; trocar a piperidina por
+  anéis não básicos derruba a potência centenas de vezes.
+* **Espaçador de um CH₂** entre a piperidina e a indanona: encurtar ou alongar desalinha os dois
+  sítios.
+* **5,6‑dimetoxi** na indanona: aumenta o empilhamento com Trp286 e a afinidade.
+* **Enantiômeros**: os dois se interconvertem *in vivo* (centro ácido α‑carbonila) — o fármaco é
+  usado como racemato.
+:::
+
+::: {.toxico}
+**Inibidores centrais também inibem a enzima periférica.** Náuseas, vômitos, diarreia (M₃
+gastrointestinal), **bradicardia e síncope** (M₂), câimbras. A meia‑vida longa da donepezila
+(~70 h) permite dose única diária, mas prolonga os efeitos adversos quando aparecem. Atenção ao par
+"inibidor de AChE + antimuscarínico para bexiga" na mesma prescrição de um idoso: um anula o outro —
+a chamada **cascata de prescrição** ([ver a bexiga hiperativa no idoso](#sec-carga)).
+:::
+
+::: {.brasil}
+**Alzheimer pelo SUS.** Donepezila, galantamina e rivastigmina (cápsulas, solução oral e adesivo)
+são dispensadas pelo **Componente Especializado da Assistência Farmacêutica**, segundo o Protocolo
+Clínico e Diretrizes Terapêuticas da doença de Alzheimer (Portaria Conjunta nº 13/2020, em revisão
+pela Conitec em 2025), para doença leve a moderada; a memantina, um antagonista NMDA, entra na fase
+moderada a grave. O farmacêutico da farmácia de alto custo vê o processo inteiro: laudo, escala
+cognitiva, renovação periódica. Nas farmácias privadas, as marcas de referência são **Eranz**
+(donepezila), **Reminyl ER** (galantamina de liberação prolongada) e **Exelon** / **Exelon Patch**
+(rivastigmina), com genéricos para as três. No balcão, a pergunta de segurança é sempre a mesma:
+*o paciente usa também oxibutinina, amitriptilina ou outro anticolinérgico?*
+:::

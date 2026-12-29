@@ -1,0 +1,31 @@
+FAIXA 02 — A DESCOBERTA DA NEUROTRANSMISSÃO QUÍMICA
+Seção da página: A descoberta da neurotransmissão química
+Duração estimada: cerca de 4 minutos (525 palavras, a 150 palavras por minuto)
+Arquivo de saída: audio/cap1/faixa-02.mp3 (mono, 48 kbps)
+
+[TEXTO PARA O SINTETIZADOR — começa aqui]
+
+Esta faixa conta como a acetilcolina foi descoberta, e por que essa história é também a história do primeiro neurotransmissor.
+
+Mil novecentos e catorze. Henry Dale, em Londres, estudava um extrato de esporão-do-centeio, o ergot. Sem que ele soubesse, o extrato estava contaminado com acetilcolina. Dale percebeu que ésteres de colina reproduziam ora os efeitos da muscarina, o alcaloide do cogumelo Amanita muscaria, ora os efeitos da nicotina. Foi assim que nasceu a divisão entre efeitos muscarínicos e efeitos nicotínicos, décadas antes de os receptores serem isolados.
+
+Dale notou mais uma coisa: o efeito da acetilcolina era fugaz. Desaparecia em pouco tempo. E ele fez uma previsão ousada. Se o efeito some tão depressa, deve existir nos tecidos uma esterase que destrói a acetilcolina. Essa enzima, a acetilcolinesterase, só foi caracterizada cerca de vinte anos depois.
+
+Mil novecentos e vinte e um. Otto Loewi, em Graz, na Áustria. Segundo o relato do próprio Loewi, o desenho do experimento lhe veio em sonho, na noite do domingo de Páscoa. Ele acordou, anotou a ideia, e no dia seguinte não conseguiu ler o que tinha escrito. Na noite seguinte o sonho voltou, e dessa vez ele foi direto para o laboratório.
+
+O experimento é de uma simplicidade admirável. Loewi isolou dois corações de rã. Estimulou o nervo vago do primeiro coração, que desacelerou, como se esperava. Depois, pegou o líquido que banhava esse primeiro coração e o transferiu para o segundo coração, que não tinha sido estimulado. E o segundo coração também desacelerou.
+
+Pense no que isso significa. O segundo coração desacelerou sem nenhum estímulo nervoso. Só pelo líquido. Então o nervo não age por contato elétrico direto: ele libera uma substância química. Loewi chamou essa substância de Vagusstoff, a substância do vago. Em mil novecentos e vinte e seis, com Navratil, mostrou que o Vagusstoff era a acetilcolina, e que a fisostigmina protegia essa substância da degradação. Guarde a fisostigmina; ela volta mais adiante no capítulo. Dale e Loewi dividiram o Prêmio Nobel de Fisiologia ou Medicina de mil novecentos e trinta e seis.
+
+Agora olhe as duas moléculas que deram nome aos receptores, desenhadas lado a lado com a acetilcolina na página. A muscarina é quase uma acetilcolina cíclica. O amônio quaternário, com as três metilas, é idêntico. O éster virou um éter dentro de um anel de cinco membros, com uma hidroxila. A nicotina guarda apenas o essencial: um nitrogênio que fica protonado e um aceptor de ligação de hidrogênio, o nitrogênio da piridina, no papel que na acetilcolina é do oxigênio.
+
+Por fim, volte aos três defeitos da abertura, porque eles estão todos nesta história. A acetilcolina não é seletiva: ativa receptores muscarínicos e nicotínicos. Não é absorvida: é um cátion permanente. E não dura: o éster é hidrolisado em ácido acético e colina. A figura da hidrólise mostra os dois produtos. A colina fica com o cátion e perde o éster. O acetato fica com a carbonila. Separados, nenhum dos dois ativa o receptor com a potência da acetilcolina. O farmacóforo precisa das duas metades na mesma molécula.
+
+O resto do capítulo é a resposta da química medicinal a esses três problemas.
+
+[TEXTO PARA O SINTETIZADOR — termina aqui]
+
+REFERÊNCIAS CITADAS NESTA FAIXA
+Dale HH. The action of certain esters and ethers of choline, and their relation to muscarine. J Pharmacol Exp Ther 1914;6:147-190. (Fonte histórica; sem DOI.)
+Loewi O. Über humorale Übertragbarkeit der Herznervenwirkung. Pflügers Arch 1921;189:239-242. (Fonte histórica; DOI não conferido.)
+(Os DOIs foram resolvidos e conferidos (autores, revista, ano, volume e páginas). Os artigos NÃO foram lidos na íntegra: as afirmações da faixa se apoiam no resumo e no texto do capítulo.)

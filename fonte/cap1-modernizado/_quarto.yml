@@ -1,5 +1,5 @@
-# Projeto de pré-visualização isolado do capítulo 1 modernizado.
-# Não altera o livro principal (../_quarto.yml). Para ver: quarto preview chapter1.qmd
+# Projeto isolado do capítulo 1 modernizado.
+# Não altera o livro principal. Para ver: quarto preview chapter1.qmd
 project:
   type: default
 format:
@@ -10,5 +10,6 @@ format:
     number-sections: true
     embed-resources: true
     lang: pt-BR
+    lightbox: auto
 execute:
   freeze: false

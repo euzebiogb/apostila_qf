@@ -22,6 +22,7 @@ Dependências: rdkit, py3Dmol, numpy  (pip install rdkit py3Dmol numpy)
 from __future__ import annotations
 
 import html
+import re
 import itertools
 import uuid
 
@@ -29,7 +30,8 @@ import numpy as np
 import py3Dmol
 from IPython.display import HTML, display
 from rdkit import Chem
-from rdkit.Chem import AllChem, Crippen, Descriptors, rdCoordGen, rdFMCS, rdMolDescriptors
+from rdkit import Geometry
+from rdkit.Chem import AllChem, Crippen, Descriptors, rdCoordGen, rdDepictor, rdFMCS, rdMolDescriptors
 from rdkit.Chem.Draw import rdMolDraw2D
 from rdkit.Geometry import Point2D
 
@@ -116,28 +118,489 @@ def _separacao(mol):
     return float(d.min())
 
 
-def _coords2d(mol):
-    """Coordenadas 2D legíveis: tenta CoordGen e o gerador clássico, fica com o melhor.
+def _espelhar(mol, padrao="c1ccc(O)cc1"):
+    """Deixa o anel aromático fenólico à esquerda, como nas figuras do livro.
 
-    Sistemas em ponte (tropano) e espiro saem sobrepostos em um gerador e limpos no
-    outro, sem regra fixa — então geramos os dois e escolhemos pela separação mínima
-    entre átomos.
+    Os geradores automáticos escolhem a orientação pelo grafo, e com frequência saem
+    com a imagem espelhada da pose em que a classe é sempre desenhada. Espelhar em x é
+    seguro para a estereoquímica porque os traços em cunha são recalculados a partir do
+    grafo na hora de desenhar, e não guardados nas coordenadas.
     """
-    melhor, nota = None, -1.0
-    for gerar in (lambda m: rdCoordGen.AddCoords(m), lambda m: AllChem.Compute2DCoords(m)):
-        teste = Chem.Mol(mol)
+    alvo = Chem.MolFromSmarts(padrao)
+    match = mol.GetSubstructMatch(alvo) if alvo is not None else ()
+    if not match:
+        return
+    conf = mol.GetConformer()
+    xs = [conf.GetAtomPosition(i).x for i in range(mol.GetNumAtoms())]
+    centro = sum(xs) / len(xs)
+    anel = sum(conf.GetAtomPosition(i).x for i in match) / len(match)
+    if anel <= centro:
+        return
+    for i in range(mol.GetNumAtoms()):
+        p = conf.GetAtomPosition(i)
+        conf.SetAtomPosition(i, Geometry.Point3D(2 * centro - p.x, p.y, 0.0))
+    Chem.AssignStereochemistryFrom3D if False else None
+    for b in mol.GetBonds():
+        b.SetBondDir(Chem.BondDir.NONE)
+    Chem.AssignChiralTypesFromBondDirs(mol) if False else None
+
+
+def _cruzamentos(mol):
+    """Quantos pares de ligações se cruzam no desenho, sem compartilhar átomo."""
+    conf = mol.GetConformer()
+    seg = []
+    for b in mol.GetBonds():
+        i, j = b.GetBeginAtomIdx(), b.GetEndAtomIdx()
+        pi, pj = conf.GetAtomPosition(i), conf.GetAtomPosition(j)
+        seg.append((i, j, (pi.x, pi.y), (pj.x, pj.y)))
+
+    def lado(a, b, c):
+        return (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0])
+
+    n = 0
+    for x in range(len(seg)):
+        i1, j1, a, b = seg[x]
+        for y in range(x + 1, len(seg)):
+            i2, j2, c, d = seg[y]
+            if {i1, j1} & {i2, j2}:
+                continue
+            if ((lado(a, b, c) > 0) != (lado(a, b, d) > 0)) and \
+               ((lado(c, d, a) > 0) != (lado(c, d, b) > 0)):
+                n += 1
+    return n
+
+
+# ---------------------------------------------------------------------------
+# Gabaritos fixos: a pose canônica da morfina, desenhada uma vez e congelada.
+#
+# Nenhum gerador automático (CoordGen, o clássico do RDKit) acerta de forma
+# confiável a orientação em que a família morfinânica é sempre impressa: anel A
+# fenólico no alto à esquerda, ponte éter 4,5 à esquerda, anel C embaixo com o
+# 6-OH à esquerda, ponte etanamina com o nitrogênio à direita. Os três blocos
+# abaixo guardam essa pose em coordenadas 2D fixas:
+#   _TPL_EPOXI     4,5-epoxi-morfinano — morfina, codeína, oxicodona, naloxona,
+#                  buprenorfina, etorfina, naltrindol…
+#   _TPL_MORFINANO morfinano sem a ponte éter — levorfanol, dextrometorfano,
+#                  levalorfano, butorfanol.
+#   _TPL_BENZO     benzomorfano — metazocina, pentazocina, fenazocina.
+# São testados nessa ordem (do mais específico ao mais geral); o desenho sai de
+# GenerateDepictionMatching2DStructure, que mantém a orientação do gabarito e
+# acomoda os substituintes em volta. Espelhar ou girar é seguro para a
+# estereoquímica: os traços em cunha são recalculados a partir do grafo na hora
+# de desenhar, e não ficam guardados nas coordenadas.
+# ---------------------------------------------------------------------------
+_TPL_EPOXI = """
+     RDKit          2D
+
+ 18 22  0  0  0  0  0  0  0  0999 V2000
+    1.6524   -1.2746    0.0000 N   0  0  0  0  0  0  0  0  0  0  0  0
+    0.6880   -1.8586    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0
+   -0.2762   -1.2741    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0
+   -0.1768   -0.1382    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0
+   -0.1790    0.8598    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0
+    0.6859    1.3742    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0
+    0.6885    2.3751    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0
+   -0.1776    2.8734    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0
+   -1.0566    2.3737    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0
+   -1.0554    1.3611    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0
+   -1.7157    0.3597    0.0000 O   0  0  0  0  0  0  0  0  0  0  0  0
+   -1.0544   -0.6512    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0
+   -1.0567   -1.6521    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0
+   -0.1779   -2.1497    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0
+    0.6892   -1.6514    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0
+    0.6880   -0.6403    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0
+    1.5660   -0.1387    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0
+    1.5677    0.8614    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0
+  1  2  1  0
+  2  3  1  0
+  3  4  1  0
+  4  5  1  0
+  5  6  2  0
+  6  7  1  0
+  7  8  2  0
+  8  9  1  0
+  9 10  2  0
+ 10 11  1  0
+ 11 12  1  0
+ 12 13  1  0
+ 13 14  1  0
+ 14 15  2  0
+ 15 16  1  0
+ 16 17  1  0
+ 17 18  1  0
+ 17  1  1  0
+ 12  4  1  0
+ 16  4  1  0
+ 10  5  1  0
+ 18  6  1  0
+M  END"""
+
+_TPL_MORFINANO = """
+     RDKit          2D
+
+ 17 20  0  0  0  0  0  0  0  0999 V2000
+    1.6524   -1.2746    0.0000 N   0  0  0  0  0  0  0  0  0  0  0  0
+    0.6880   -1.8586    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0
+   -0.2762   -1.2741    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0
+   -0.1768   -0.1382    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0
+   -0.1790    0.8598    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0
+    0.6859    1.3742    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0
+    0.6885    2.3751    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0
+   -0.1776    2.8734    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0
+   -1.0566    2.3737    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0
+   -1.0554    1.3611    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0
+   -1.0544   -0.6512    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0
+   -1.0567   -1.6521    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0
+   -0.1779   -2.1497    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0
+    0.6892   -1.6514    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0
+    0.6880   -0.6403    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0
+    1.5660   -0.1387    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0
+    1.5677    0.8614    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0
+  1  2  1  0
+  2  3  1  0
+  3  4  1  0
+  4  5  1  0
+  5  6  1  0
+  6  7  2  0
+  7  8  1  0
+  8  9  2  0
+  9 10  1  0
+ 11 12  1  0
+ 12 13  1  0
+ 13 14  2  0
+ 14 15  1  0
+ 15 16  1  0
+ 16 17  1  0
+ 16  1  1  0
+ 11  4  1  0
+ 15  4  1  0
+ 10  5  2  0
+ 17  6  1  0
+M  END"""
+
+_TPL_BENZO = """
+     RDKit          2D
+
+ 13 15  0  0  0  0  0  0  0  0999 V2000
+    1.6524   -1.2746    0.0000 N   0  0  0  0  0  0  0  0  0  0  0  0
+    0.6880   -1.8586    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0
+   -0.2762   -1.2741    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0
+   -0.1768   -0.1382    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0
+   -0.1790    0.8598    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0
+    0.6859    1.3742    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0
+    0.6885    2.3751    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0
+   -0.1776    2.8734    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0
+   -1.0566    2.3737    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0
+   -1.0554    1.3611    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0
+    0.6880   -0.6403    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0
+    1.5660   -0.1387    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0
+    1.5677    0.8614    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0
+  1  2  1  0
+  2  3  1  0
+  3  4  1  0
+  4  5  1  0
+  5  6  1  0
+  6  7  2  0
+  7  8  1  0
+  8  9  2  0
+  9 10  1  0
+ 11 12  1  0
+ 12 13  1  0
+ 12  1  1  0
+ 11  4  1  0
+ 10  5  2  0
+ 13  6  1  0
+M  END"""
+
+_tpl_cache = {}
+
+
+def _gabaritos():
+    """Os três gabaritos já preparados como consulta (ordem: do mais específico)."""
+    if "lista" not in _tpl_cache:
+        ps = Chem.AdjustQueryParameters.NoAdjustments()
+        ps.makeBondsGeneric = True   # o anel C pode estar insaturado, saturado ou cetônico
+        lista = []
+        for bloco in (_TPL_EPOXI, _TPL_MORFINANO, _TPL_BENZO):
+            ref = Chem.MolFromMolBlock(bloco)
+            if ref is None:
+                continue
+            lista.append((ref, Chem.AdjustQueryProperties(ref, ps)))
+        _tpl_cache["lista"] = lista
+    return _tpl_cache["lista"]
+
+
+def _alinhar(mol, ref, consulta):
+    """Gira/espelha o desenho do mol até o núcleo ficar sobre o do gabarito.
+
+    Para os que têm pontes extras (orvinóis 6,14; o indol do naltrindol), copiar as
+    coordenadas do gabarito espreme o substituinte contra o núcleo. Aqui o desenho é
+    o do CoordGen, que acomoda a ponte, e só a orientação vem do gabarito: uma
+    transformação rígida (rotação, com reflexão quando ela aproxima mais) ajustada
+    pelos átomos do núcleo. Reflexão não mexe na estereoquímica, que é recalculada
+    do grafo na hora de desenhar.
+    """
+    ma, mb = mol.GetSubstructMatch(consulta), ref.GetSubstructMatch(consulta)
+    if not ma or len(ma) != len(mb):
+        return False
+    ca, cb = mol.GetConformer(), ref.GetConformer()
+    A = np.array([[ca.GetAtomPosition(i).x, ca.GetAtomPosition(i).y] for i in ma])
+    B = np.array([[cb.GetAtomPosition(i).x, cb.GetAtomPosition(i).y] for i in mb])
+    a0, b0 = A.mean(0), B.mean(0)
+    U, _, Vt = np.linalg.svd((A - a0).T @ (B - b0))
+    R = (U @ Vt).T            # reflexão permitida: não forçamos det = +1
+    for i in range(mol.GetNumAtoms()):
+        p = ca.GetAtomPosition(i)
+        x, y = (np.array([p.x, p.y]) - a0) @ R.T + b0
+        ca.SetAtomPosition(i, Geometry.Point3D(float(x), float(y), 0.0))
+    return True
+
+
+def _anel_extra(mol, match):
+    """Há anel fundido ou em ponte sobre o núcleo que o gabarito não prevê?
+
+    É o caso dos orvinóis (ponte 6,14-etano ou eteno da buprenorfina, da etorfina e
+    da diprenorfina) e do indol fundido do naltrindol. Copiar as coordenadas do
+    gabarito nesses casos espreme o anel novo contra o núcleo; eles recebem o
+    desenho do CoordGen, apenas girado até a pose do gabarito.
+    """
+    nucleo = set(match)
+    for anel in mol.GetRingInfo().AtomRings():
+        dentro = sum(1 for i in anel if i in nucleo)
+        if dentro >= 2 and dentro < len(anel):
+            return True
+    return False
+
+
+
+def _cruzamentos(mol):
+    """Número de pares de ligações que se cruzam no desenho."""
+    c = mol.GetConformer()
+    p = [(c.GetAtomPosition(i).x, c.GetAtomPosition(i).y) for i in range(mol.GetNumAtoms())]
+    bs = [(b.GetBeginAtomIdx(), b.GetEndAtomIdx()) for b in mol.GetBonds()]
+    ccw = lambda a, b, q: (q[1] - a[1]) * (b[0] - a[0]) - (b[1] - a[1]) * (q[0] - a[0])
+    n = 0
+    for i in range(len(bs)):
+        for j in range(i + 1, len(bs)):
+            a, b = bs[i]; e, f = bs[j]
+            if len({a, b, e, f}) < 4:
+                continue
+            A, B, E, F = p[a], p[b], p[e], p[f]
+            if ccw(A, B, E) * ccw(A, B, F) < 0 and ccw(E, F, A) * ccw(E, F, B) < 0:
+                n += 1
+    return n
+
+
+def _lineares(mol):
+    """Átomos de anel com duas ligações alinhadas a 180° (o RDKit escreve "C" neles)."""
+    c = mol.GetConformer()
+    n = 0
+    for a in mol.GetAtoms():
+        nb = [x.GetIdx() for x in a.GetNeighbors()]
+        if len(nb) == 2 and a.IsInRing():
+            o = np.array([c.GetAtomPosition(a.GetIdx()).x, c.GetAtomPosition(a.GetIdx()).y])
+            v1 = np.array([c.GetAtomPosition(nb[0]).x, c.GetAtomPosition(nb[0]).y]) - o
+            v2 = np.array([c.GetAtomPosition(nb[1]).x, c.GetAtomPosition(nb[1]).y]) - o
+            if v1 @ v2 / (np.linalg.norm(v1) * np.linalg.norm(v2) + 1e-9) < -0.97:
+                n += 1
+    return n
+
+
+_TROPINA = None
+
+
+def _tropina():
+    """Tropina na pose de livro (ponte N por cima do anel de seis), usada como gabarito."""
+    global _TROPINA
+    if _TROPINA is None:
+        _TROPINA = Chem.MolFromSmiles("CN1C2CCC1CC(C2)O")
+        rdDepictor.Compute2DCoords(_TROPINA, useRingTemplates=True)
+    return _TROPINA
+
+_EPOX = Chem.MolFromSmarts("[#6;R]1[#8;R][#6;R]1")
+
+
+def _epoxido_livre(mol):
+    """Recoloca o O de cada epóxido no ponto, em volta da ligação C–C, que zera os
+    cruzamentos e mais afasta os átomos. Devolve True se o desenho ficou sem cruzar."""
+    c = mol.GetConformer()
+    for a, o, b in mol.GetSubstructMatches(_EPOX):
+        pa = np.array([c.GetAtomPosition(a).x, c.GetAtomPosition(a).y])
+        pb = np.array([c.GetAtomPosition(b).x, c.GetAtomPosition(b).y])
+        meio, L, melhor = (pa + pb) / 2, np.linalg.norm(pa - pb), None
+        for ang in np.linspace(0, 2 * np.pi, 72, endpoint=False):
+            for r in (0.6, 0.8, 1.0):
+                q = meio + r * L * np.array([np.cos(ang), np.sin(ang)])
+                c.SetAtomPosition(o, Geometry.Point3D(float(q[0]), float(q[1]), 0.0))
+                nota = (_cruzamentos(mol), -_separacao(mol), abs(r - 0.8))
+                if melhor is None or nota < melhor[0]:
+                    melhor = (nota, q)
+        c.SetAtomPosition(o, Geometry.Point3D(float(melhor[1][0]), float(melhor[1][1]), 0.0))
+    return _cruzamentos(mol) == 0
+
+
+_TROPANO = Chem.MolFromSmarts("[#6]1[#6][#6]2[#6][#6][#6]([#6]1)[#7]2")
+
+
+def _coords2d(mol):
+    """Coordenadas 2D na pose canônica de livro.
+
+    Para a família morfinânica a orientação vem sempre dos gabaritos fixos. O
+    caminho normal é copiar as coordenadas do gabarito; quando isso aperta os
+    átomos (pontes extras), o desenho sai do CoordGen e só é girado até casar com
+    o gabarito. Quem não é morfinano fica com o CoordGen (o mesmo motor do
+    Maestro); o gerador clássico do RDKit só entra se o CoordGen sobrepuser átomos.
+    """
+    for ref, consulta in _gabaritos():
+        match = mol.GetSubstructMatch(consulta)
+        if not match:
+            continue
+        if _anel_extra(mol, match):
+            solto = Chem.Mol(mol)
+            try:
+                rdCoordGen.AddCoords(solto)
+            except Exception:
+                solto = None
+            if solto is not None and _alinhar(solto, ref, consulta):
+                mol.RemoveAllConformers()
+                mol.AddConformer(solto.GetConformer(), assignId=True)
+                return
         try:
-            gerar(teste)
-            s = _separacao(teste)
+            AllChem.GenerateDepictionMatching2DStructure(
+                mol, ref, refPatt=consulta, acceptFailure=False)
+            return
         except Exception:
             continue
-        if s > nota:
-            melhor, nota = teste, s
-    if melhor is not None:
-        mol.RemoveAllConformers()
-        mol.AddConformer(melhor.GetConformer(), assignId=True)
-    else:
+    if mol.HasSubstructMatch(_TROPANO):
+        # tropanos (atropina, escopolamina, tiotrópio...): o molde de anéis em ponte
+        # do RDKit dá a pose de livro, com a ponte N–CH₃ por cima do anel de seis.
+        # O CoordGen achata o biciclo e esconde o nitrogênio.
+        # 1º: copiar o biciclo da tropina (serve a tróspio, ipratrópio, atropina);
+        # com epóxido na ponte o gabarito cruza ligações, e aí vale o molde de anéis.
+        gab = Chem.Mol(mol)
+        try:
+            AllChem.GenerateDepictionMatching2DStructure(
+                gab, _tropina(), refPatt=_TROPANO, acceptFailure=False)
+            if _cruzamentos(gab) == 0 and _lineares(gab) == 0 and _separacao(gab) > 0.30:
+                mol.RemoveAllConformers()
+                mol.AddConformer(gab.GetConformer(), assignId=True)
+                return
+        except Exception:
+            pass
+        molde = Chem.Mol(mol)
+        try:
+            rdDepictor.Compute2DCoords(molde, useRingTemplates=True)
+            if _separacao(molde) > 0.30 and _cruzamentos(molde) == 0:
+                mol.RemoveAllConformers()
+                mol.AddConformer(molde.GetConformer(), assignId=True)
+                return
+        except Exception:
+            pass
+        # 3º (N quaternário + epóxido: butilescopolamina, tiotrópio): gabarito da
+        # tropina, com o oxigênio do epóxido recolocado onde não cruza nada.
+        try:
+            if gab.GetNumConformers() and _epoxido_livre(gab) and _separacao(gab) > 0.30:
+                mol.RemoveAllConformers()
+                mol.AddConformer(gab.GetConformer(), assignId=True)
+                return
+        except Exception:
+            pass
+    alvo = Chem.Mol(mol)
+    try:
+        rdCoordGen.AddCoords(alvo)
+        bom = _separacao(alvo) > 0.35
+    except Exception:
+        bom = False
+    if bom and rdMolDescriptors.CalcNumBridgeheadAtoms(mol) > 0:
+        # biciclos em ponte (quinuclidina, citisina): o CoordGen às vezes cruza ligações
+        molde = Chem.Mol(mol)
+        try:
+            rdDepictor.Compute2DCoords(molde, useRingTemplates=True)
+            nota = lambda m: (_cruzamentos(m) + _lineares(m), -_separacao(m))
+            if _separacao(molde) > 0.35 and nota(molde) < nota(alvo):
+                alvo = molde
+        except Exception:
+            pass
+    if not bom:
+        alternativa = Chem.Mol(mol)
+        try:
+            AllChem.Compute2DCoords(alternativa)
+            if _separacao(alternativa) > _separacao(alvo):
+                alvo = alternativa
+        except Exception:
+            pass
+    mol.RemoveAllConformers()
+    try:
+        mol.AddConformer(alvo.GetConformer(), assignId=True)
+    except Exception:
         AllChem.Compute2DCoords(mol)
+    if mol.GetNumHeavyAtoms() > 40:
+        _deitar(mol)
+    _espelhar(mol)
+
+
+def _deitar(mol):
+    """Gira o desenho até o eixo principal ficar na horizontal.
+
+    Moléculas grandes e alongadas (mivacúrio) saem do CoordGen na diagonal e
+    ficam minúsculas na caixa; deitadas, ocupam a largura da figura."""
+    c = mol.GetConformer()
+    p = np.array([[c.GetAtomPosition(i).x, c.GetAtomPosition(i).y] for i in range(mol.GetNumAtoms())])
+    centro = p.mean(0)
+    _, _, vt = np.linalg.svd(p - centro, full_matrices=False)
+    ang = np.arctan2(vt[0, 1], vt[0, 0])
+    r = np.array([[np.cos(-ang), -np.sin(-ang)], [np.sin(-ang), np.cos(-ang)]])
+    q = (p - centro) @ r.T
+    for i, (x, y) in enumerate(q):
+        c.SetAtomPosition(i, Geometry.Point3D(float(x), float(y), 0.0))
+
+
+def _pos_mcs(m, ref, core):
+    """Desenha o mol alinhado à referência pelo núcleo comum, sem espremer átomos.
+
+    O alinhamento por subestrutura máxima é o que permite pintar de verde só o que
+    mudou, mas ele impõe as coordenadas da referência ao núcleo e deixa os
+    substituintes novos se acomodarem como der — na série do fentanil, o éster em
+    C-4 da remifentanila e da carfentanila acabava por cima da anilida. Quando isso
+    acontece, o desenho passa a ser o do CoordGen, apenas girado até a orientação da
+    referência; o verde continua no lugar, porque ele é escolhido pelo grafo.
+    """
+    if m.HasSubstructMatch(_TROPANO):
+        # nos tropanos, impor as coordenadas do núcleo amassa os substituintes do
+        # nitrogênio (ipratrópio, tiotrópio): desenha-se pelo molde e só se gira.
+        solto = Chem.Mol(m)
+        _coords2d(solto)
+        if _alinhar(solto, ref, core):
+            m.RemoveAllConformers()
+            m.AddConformer(solto.GetConformer(), assignId=True)
+            return
+    AllChem.GenerateDepictionMatching2DStructure(m, ref, refPatt=core)
+    _recanonizar(m)
+    if _separacao(m) >= 0.40:
+        return
+    solto = Chem.Mol(m)
+    try:
+        rdCoordGen.AddCoords(solto)
+    except Exception:
+        return
+    if _separacao(solto) > _separacao(m) and _alinhar(solto, ref, core):
+        m.RemoveAllConformers()
+        m.AddConformer(solto.GetConformer(), assignId=True)
+
+
+def _recanonizar(m):
+    """Devolve a pose do gabarito depois de um alinhamento por MCS.
+
+    O alinhamento por subestrutura máxima serve para pintar de verde o que mudou em
+    relação à referência, mas pode girar ou espelhar a molécula: o MCS costuma ser
+    menor que o núcleo inteiro e, em esqueletos simétricos, casa de mais de um jeito.
+    Nos morfinanos a pose canônica vale mais que o alinhamento, e todos ficam na
+    mesma orientação de qualquer modo, porque a referência também está nela.
+    """
+    for _, consulta in _gabaritos():
+        if m.HasSubstructMatch(consulta):
+            _coords2d(m)
+            return
 
 
 def _legenda_papeis(papeis):
@@ -163,7 +626,7 @@ def estrutura2d(smiles, nome="", papeis=None, largura=340, altura=250):
     display(HTML(f'<div class="mv-2d">{svg}{leg}</div>'))
 
 
-def serie2d(itens, referencia=None, papeis=None, por_linha=4, largura=260, altura=200):
+def serie2d(itens, referencia=None, papeis=None, por_linha=None, largura=260, altura=200):
     """Série de análogos lado a lado, no mesmo padrão visual.
 
     itens: lista de (nome, smiles).
@@ -190,7 +653,7 @@ def serie2d(itens, referencia=None, papeis=None, por_linha=4, largura=260, altur
                 core = Chem.MolFromSmarts(mcs.smartsString)
         if core is not None and m.HasSubstructMatch(core) and ref.HasSubstructMatch(core):
             try:
-                AllChem.GenerateDepictionMatching2DStructure(m, ref, refPatt=core)
+                _pos_mcs(m, ref, core)
                 alinhou = True
                 comum = set(m.GetSubstructMatch(core))
                 atoms = [a.GetIdx() for a in m.GetAtoms() if a.GetIdx() not in comum]
@@ -203,6 +666,7 @@ def serie2d(itens, referencia=None, papeis=None, por_linha=4, largura=260, altur
             atoms, cores = _papeis(m, papeis)
         blocos.append(f'<div class="mv-cel">{_svg(m, nome, atoms=atoms, cores=cores, w=largura, h=altura)}</div>')
     leg = _legenda_papeis(list(papeis)) if papeis else (_legenda_papeis(["novo"]) if alinhou else "")
+    por_linha = por_linha or min(4, max(1, len(itens)))
     display(HTML(f'<div class="mv-grade" style="grid-template-columns:repeat({por_linha},1fr)">'
                  + "".join(blocos) + f"</div>{leg}"))
 
@@ -280,12 +744,12 @@ def _ler_pdb(caminho):
         return f.read()
 
 
-def _filtrar_pdb(pdb, cadeia):
-    """Mantém só a cadeia pedida, sem águas — o HTML fica muito menor e carrega mais rápido."""
+def _filtrar_pdb(pdb, cadeia, aguas=False):
+    """Mantém só a cadeia pedida; sem águas por padrão, o que deixa o HTML bem menor."""
     manter, seriais = [], set()
     for l in pdb.splitlines():
         if l.startswith(("ATOM", "HETATM")):
-            if l[21] == cadeia and l[17:20] not in ("HOH", "WAT", "DOD"):
+            if l[21] == cadeia and (aguas or l[17:20] not in ("HOH", "WAT", "DOD")):
                 manter.append(l)
                 seriais.add(l[6:11].strip())
     for l in pdb.splitlines():
@@ -387,7 +851,7 @@ def _rotulo(a):
 
 
 def complexo(arquivo_pdb, ligante, cadeia="A", raio=4.0, residuos=None, interacoes=True,
-             titulo="", ocultar_resi_acima=None, superficie=False,
+             titulo="", ocultar_resi_acima=None, superficie=False, aguas=False,
              largura=LARGURA, altura=ALTURA):
     """Complexo proteína–ligante no padrão do livro.
 
@@ -397,8 +861,12 @@ def complexo(arquivo_pdb, ligante, cadeia="A", raio=4.0, residuos=None, interaco
                 geometricamente e imprime uma tabela-resumo.
     ocultar_resi_acima: oculta resíduos com número maior (ex. 1000 para a lisozima
                         T4 fundida em estruturas de GPCR).
+    aguas: desenha as moléculas de água do arquivo como esferas, com as pontes de
+           hidrogênio até o ligante e até os resíduos do sítio. Use só quando as
+           águas forem relevantes para o argumento — e diga na legenda se elas foram
+           modeladas e não observadas na densidade.
     """
-    pdb = _filtrar_pdb(_ler_pdb(arquivo_pdb), cadeia)
+    pdb = _filtrar_pdb(_ler_pdb(arquivo_pdb), cadeia, aguas=aguas)
     atomos = _atomos(pdb)
     lig_sel = lambda a: a["resn"] == ligante and a["cad"] == cadeia
     lig = [a for a in atomos if lig_sel(a)]
@@ -450,6 +918,24 @@ def complexo(arquivo_pdb, ligante, cadeia="A", raio=4.0, residuos=None, interaco
                       "</tr></thead><tbody>" + "".join(linhas) + "</tbody></table>"
                       '<div class="mv-nota">Critérios: N/O···N/O ≤ 3,5 Å; N⁺···O⁻ (Asp/Glu) ≤ 4,5 Å; N catiônico···centróide aromático ≤ 5,0 Å; '
                       "centróide···centróide ≤ 5,5 Å. É uma triagem didática, não substitui PLIP/LigPlot.</div></details>")
+    if aguas:
+        w = [a for a in atomos if a["resn"] in ("HOH", "WAT", "DOD") and a["cad"] == cadeia]
+        if w:
+            v.addStyle({"resn": ["HOH", "WAT", "DOD"], "chain": cadeia},
+                       {"sphere": {"radius": 0.33, "color": "#1565c0"}})
+            polares = [a for a in atomos if a["el"] in ("N", "O")
+                       and (a["resn"] == ligante or (a["rec"] == "ATOM" and a["resi"] in residuos))]
+            for ag in w:
+                v.addLabel("H₂O", {"position": dict(zip("xyz", map(float, ag["xyz"]))),
+                                   "fontSize": 10, "fontColor": "#1565c0", "backgroundColor": "white",
+                                   "backgroundOpacity": 0.75, "borderThickness": 0})
+                for p in polares:
+                    d = float(np.linalg.norm(ag["xyz"] - p["xyz"]))
+                    if d <= 3.4:
+                        v.addCylinder({"start": dict(zip("xyz", map(float, ag["xyz"]))),
+                                       "end": dict(zip("xyz", map(float, p["xyz"]))),
+                                       "radius": 0.055, "dashed": True, "color": COR["hbond"],
+                                       "fromCap": 1, "toCap": 1})
     v.zoomTo({"resn": ligante, "chain": cadeia})
     v.zoom(0.8)
     _mostrar(v, titulo, legenda=True, extra=tabela)
@@ -529,7 +1015,7 @@ def matriz_sar(eixos, celulas, referencia=None, largura=300, altura=220):
             mcs = rdFMCS.FindMCS([ref, m], timeout=5)
             core = Chem.MolFromSmarts(mcs.smartsString)
             try:
-                AllChem.GenerateDepictionMatching2DStructure(m, ref, refPatt=core)
+                _pos_mcs(m, ref, core)
             except Exception:
                 _coords2d(m)
             comum = set(m.GetSubstructMatch(core))
@@ -758,8 +1244,57 @@ def explorador_subtipos(itens):
     _widget("subtipos", {"itens": itens})
 
 
+def _embutir_img(caminho, largura_max=1000, qualidade=82):
+    """Devolve a imagem como data URI, para que ela viaje dentro do HTML.
+
+    O widget de mecanismo monta as <img> por JavaScript, depois do render: o
+    `embed-resources` do Quarto não as alcança, e a página publicada sem a
+    pasta `img/` ao lado mostrava imagem quebrada. Aqui elas entram no próprio
+    arquivo, o que também mantém a página funcionando offline.
+    """
+    import base64
+    import os
+    if not caminho or caminho.startswith(("data:", "http://", "https://")):
+        return caminho
+    if not os.path.exists(caminho):
+        return caminho
+    ext = os.path.splitext(caminho)[1].lower()
+    if ext == ".svg":
+        dados = open(caminho, "rb").read()
+        return "data:image/svg+xml;base64," + base64.b64encode(dados).decode()
+    try:
+        from PIL import Image
+        import io
+        im = Image.open(caminho)
+        # fundo branco sob a transparência: convert("RGB") direto deixava o
+        # fundo transparente preto (os esquemas exportados do ChemDraw).
+        rgba = im.convert("RGBA")
+        fundo = Image.new("RGBA", rgba.size, "white")
+        fundo.alpha_composite(rgba)
+        im = fundo.convert("RGB")
+        traco = ext == ".png"   # esquema de traço: PNG indexado fica menor e nítido
+        if max(im.size) > largura_max:
+            escala = largura_max / max(im.size)
+            im = im.resize((round(im.width * escala), round(im.height * escala)),
+                           Image.LANCZOS)
+        buf = io.BytesIO()
+        if traco:
+            im.quantize(256, method=Image.Quantize.MEDIANCUT).save(buf, "PNG", optimize=True)
+            mime = "image/png"
+        else:
+            im.save(buf, "JPEG", quality=qualidade, optimize=True)
+            mime = "image/jpeg"
+        dados = buf.getvalue()
+    except Exception:
+        dados = open(caminho, "rb").read()
+        mime = {".png": "image/png", ".gif": "image/gif",
+                ".webp": "image/webp"}.get(ext, "image/jpeg")
+    return f"data:{mime};base64," + base64.b64encode(dados).decode()
+
+
 def mecanismo(passos):
     """Mecanismo em passo a passo navegável. passos: lista de dicts rotulo, img, texto, eletrons."""
+    passos = [dict(p, img=_embutir_img(p.get("img", ""))) for p in passos]
     _widget("mecanismo", {"passos": passos})
 
 
@@ -808,3 +1343,132 @@ def sitio3d(arquivo_pdb, regioes, cadeia="A", ligante=None, superficie=True, tit
     leg = " &nbsp; ".join(f'<span class="mv-chip" style="background:{c}"></span>{html.escape(n)}'
                           for n, c, _ in regioes)
     _mostrar(v, titulo, legenda=False, extra=f'<div class="mv-legenda">{leg}</div>')
+
+
+def _enf(texto):
+    """Escapa o texto e converte a marcação leve do markdown usada nos painéis:
+    **negrito**, *itálico*, ~subscrito~, ^sobrescrito^ e [texto](#ancora).
+
+    Só links internos (começados por #) são aceitos — é o que o capítulo usa
+    para mandar o leitor de volta à seção onde o assunto foi visto."""
+    s = html.escape(str(texto))
+    s = re.sub(r"\[([^\]\n]+?)\]\(#([A-Za-z0-9_:.-]+)\)",
+               r'<a class="mv-volta" href="#\2">\1</a>', s)
+    s = re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", s)
+    s = re.sub(r"(?<!\*)\*([^*\n]+?)\*(?!\*)", r"<i>\1</i>", s)
+    s = re.sub(r"~([^~\s]{1,12})~", r"<sub>\1</sub>", s)
+    s = re.sub(r"\^([^\^\s]{1,12})\^", r"<sup>\1</sup>", s)
+    return s
+
+
+def rea(itens, referencia=None, papeis=None, por_linha=None, largura=300, altura=250,
+        rotulo_muda="muda", rotulo_efeito="efeito"):
+    """Painel de relação estrutura–atividade: a série desenhada + o que cada
+    modificação faz.
+
+    itens: lista de dicts com as chaves
+        nome    (str)  — nome do fármaco
+        smiles  (str)
+        muda    (str, opcional) — a modificação em relação à referência/ao anterior
+        efeito  (str, opcional) — a consequência farmacológica
+        adverso (str, opcional) — a consequência indesejada
+    referencia: SMILES do protótipo. Quando dado, as moléculas saem na mesma
+      orientação do núcleo comum e os átomos novos ficam em verde.
+    papeis: como em serie2d, para séries heterogêneas demais para alinhar.
+    """
+    norm = []
+    for it in itens:
+        if isinstance(it, dict):
+            norm.append(it)
+        else:  # (nome, smiles, muda, efeito)
+            d = dict(zip(("nome", "smiles", "muda", "efeito", "adverso"), it))
+            norm.append(d)
+
+    mols = [Chem.MolFromSmiles(d["smiles"]) for d in norm]
+    ref = Chem.MolFromSmiles(referencia) if referencia else None
+    if ref is not None:
+        _coords2d(ref)
+
+    cels, alinhou = [], False
+    for d, m in zip(norm, mols):
+        atoms, cores, core = [], {}, None
+        if ref is not None:
+            mcs = rdFMCS.FindMCS([ref, m], ringMatchesRingOnly=True, completeRingsOnly=True,
+                                 timeout=5)
+            if mcs.numAtoms >= max(4, 0.5 * ref.GetNumAtoms()):
+                core = Chem.MolFromSmarts(mcs.smartsString)
+        if core is not None and m.HasSubstructMatch(core) and ref.HasSubstructMatch(core):
+            try:
+                _pos_mcs(m, ref, core)
+                alinhou = True
+                comum = set(m.GetSubstructMatch(core))
+                atoms = [a.GetIdx() for a in m.GetAtoms() if a.GetIdx() not in comum]
+                cores = {a: DESTAQUE["novo"] for a in atoms}
+            except Exception:
+                _coords2d(m)
+        else:
+            _coords2d(m)
+        if papeis:
+            atoms, cores = _papeis(m, papeis)
+
+        linhas = ""
+        if d.get("muda"):
+            linhas += (f'<div class="rea-muda"><b>{html.escape(rotulo_muda)}:</b> '
+                       f'{_enf(d["muda"])}</div>')
+        if d.get("efeito"):
+            linhas += (f'<div class="rea-efeito"><b>{html.escape(rotulo_efeito)}:</b> '
+                       f'{_enf(d["efeito"])}</div>')
+        if d.get("adverso"):
+            linhas += f'<div class="rea-adverso">⚠️ {_enf(d["adverso"])}</div>'
+        cels.append(f'<div class="rea-cel">'
+                    + _svg(m, d["nome"], atoms=atoms, cores=cores, w=largura, h=altura)
+                    + f'<div class="rea-txt">{linhas}</div></div>')
+
+    leg = _legenda_papeis(list(papeis)) if papeis else (_legenda_papeis(["novo"]) if alinhou else "")
+    por_linha = por_linha or min(4, max(1, len(norm)))
+    display(HTML(f'<div class="rea" style="grid-template-columns:repeat({por_linha},1fr)">'
+                 + "".join(cels) + f"</div>{leg}"))
+
+
+def rea_tabela(linhas, cabecalho=("Mudança estrutural", "Consequência farmacológica",
+                                  "Consequência clínica")):
+    """Tabela compacta de REA, para fechar uma classe sem redesenhar as estruturas."""
+    th = "".join(f"<th>{html.escape(c)}</th>" for c in cabecalho)
+    tr = "".join("<tr>" + "".join(f"<td>{_enf(c)}</td>" for c in li) + "</tr>"
+                 for li in linhas)
+    display(HTML(f'<table class="rea-tab"><thead><tr>{th}</tr></thead><tbody>{tr}</tbody></table>'))
+
+
+def escala_log(itens, titulo="", unidade="× a potência da morfina", base_rotulo="morfina = 1"):
+    """Régua logarítmica de potência relativa.
+
+    itens: lista de (nome, valor, nota). O valor é a potência relativa (morfina = 1).
+    Desenha barras proporcionais a log10(valor), que é a única forma honesta de pôr
+    morfina (1) e carfentanila (10 000) na mesma figura.
+    """
+    import math
+    vals = [v for _, v, _ in itens]
+    lo = math.log10(min(min(vals), 1.0))
+    hi = math.log10(max(vals))
+    span = (hi - lo) or 1.0
+    linhas = []
+    for nome, v, nota in itens:
+        frac = (math.log10(v) - lo) / span
+        larg = max(2.0, frac * 100)
+        rot = (f"{v:g}" if v >= 1 else f"{v:g}") + "×"
+        linhas.append(
+            f'<div class="esc-linha"><div class="esc-nome">{html.escape(nome)}</div>'
+            f'<div class="esc-barra"><i style="width:{larg:.1f}%"></i>'
+            f'<b class="{"dentro" if larg > 72 else ""}">{rot}</b></div>'
+            f'<div class="esc-nota">{_enf(nota)}</div></div>')
+    marcas = "".join(f'<span>10<sup>{e}</sup></span>' for e in range(int(lo), int(hi) + 1))
+    eixo = (f'<div class="esc-linha"><div></div>'
+            f'<div class="esc-eixo">{marcas}</div><div></div></div>')
+    display(HTML(
+        f'<div class="molviz escala">'
+        + (f'<div class="mv-nome">{html.escape(titulo)}</div>' if titulo else "")
+        + "".join(linhas)
+        + eixo
+        + f'<div class="mv-rodape">Escala logarítmica · {html.escape(base_rotulo)} · '
+        f'{html.escape(unidade)}. Potências equianalgésicas são aproximadas e variam com a via, '
+        f'a espécie e o modelo de dor.</div></div>'))

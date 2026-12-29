@@ -1,0 +1,33 @@
+FAIXA 16 — AS ALAVANCAS DESTE CAPÍTULO
+Seção da página: As alavancas deste capítulo
+Duração estimada: cerca de 3 minutos (412 palavras, a 150 palavras por minuto)
+Arquivo de saída: audio/cap1/faixa-16.mp3 (mono, 48 kbps)
+
+[TEXTO PARA O SINTETIZADOR — começa aqui]
+
+Esta é a faixa de fechamento. Oito decisões de desenho percorreram o capítulo inteiro, e cada uma aparece no painel da página com a molécula que melhor a representa e um link de volta para a seção onde ela foi discutida.
+
+Alavanca um: o metila beta e o carbamato, no betanecol. O metila comprou seletividade muscarínica. O carbamato comprou estabilidade. E a lição clínica: a seletividade é entre receptores, não entre órgãos. O betanecol esvazia a bexiga, mas fecha o brônquio.
+
+Alavanca dois: trocar o amônio quaternário por uma amina protonável, como na pilocarpina. A fração neutra traz absorção oral e distribuição pelo corpo. A pilocarpina causa sudorese. E a fisostigmina, pelo mesmo motivo, é a única que trata o delirium anticolinérgico.
+
+Alavanca três: um carbamato transferível à serina, como na neostigmina. A carbamoil-enzima dura minutos. A inibição é pseudoirreversível, e o excesso leva à crise colinérgica.
+
+Alavanca quatro: dois sítios ligados por um espaçador de comprimento exato, como na donepezila. O triptofano do fundo e o triptofano da entrada ao mesmo tempo. Afinidade nanomolar, seletividade sobre a butirilcolinesterase, e uma meia-vida que faz os efeitos adversos demorarem a sair.
+
+Alavanca cinco: um fósforo no lugar do carbono, como no paraoxon. A fosforil-enzima é estável, envelhece, e deixa de ser reativável. Por isso a oxima tem prazo.
+
+Alavanca seis: um epóxido, na escopolamina. Ele baixa o pê Ká de nove vírgula oito para sete vírgula seis, a fração neutra aumenta cerca de cem vezes, e a molécula entra no cérebro. Um átomo de oxigênio, um perfil clínico inteiro.
+
+Alavanca sete: a carga permanente como filtro, no tróspio. Bloqueia a periferia e deixa o cérebro intacto. É a base da combinação com a xanomelina para esquizofrenia.
+
+Alavanca oito: dois cátions a uma distância fixa, mais ésteres lábeis, como no suxametônio. A distância decide o receptor, gânglio ou placa motora. O éster, ou a eliminação de Hofmann, decide a duração.
+
+Se você reler as oito, vai perceber que são só três tipos de decisão. Onde fica a carga e se ela é permanente. O que fica preso na serina da enzima. E a que distância estão os grupos que o receptor reconhece. Quase todo fármaco colinérgico, e quase todo efeito adverso deles, sai de uma dessas três decisões.
+
+A página termina com uma pergunta de integração e com dez casos clínicos. Tente responder antes de abrir as respostas. Se errar algum, o link ao lado de cada alavanca leva de volta ao argumento completo.
+
+[TEXTO PARA O SINTETIZADOR — termina aqui]
+
+REFERÊNCIAS CITADAS NESTA FAIXA
+Nenhuma citação direta nesta faixa; o conteúdo segue o texto do capítulo.

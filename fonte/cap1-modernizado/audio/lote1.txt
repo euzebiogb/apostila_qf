@@ -1,0 +1,72 @@
+=====01-abertura|FAIXA 01 — ABERTURA: O PARASSIMPÁTICO E A ACETILCOLINA|O sistema nervoso parassimpático e a acetilcolina=====
+Bem-vindo ao capítulo de fármacos colinérgicos.
+
+Antes de qualquer fármaco, vamos combinar o eixo deste capítulo, porque ele vai organizar tudo o que vem depois. O eixo é este: a acetilcolina é um fármaco ruim. E toda a química medicinal colinérgica é a história de como corrigir os três defeitos dela.
+
+O primeiro defeito é a falta de seletividade. A acetilcolina ativa ao mesmo tempo todos os receptores muscarínicos e todos os receptores nicotínicos. O segundo defeito é a má absorção. Ela é um amônio quaternário, ou seja, carrega uma carga positiva permanente, e moléculas com carga permanente atravessam membranas muito mal. O terceiro defeito é a instabilidade. O éster da acetilcolina é destruído em milissegundos pela acetilcolinesterase, e também é hidrolisado em meio ácido e pela butirilcolinesterase do plasma.
+
+Guarde esses três defeitos: seletividade, absorção e estabilidade. Cada classe que você vai estudar neste capítulo é uma resposta a um deles. E algumas classes fazem o contrário: exploram deliberadamente um desses defeitos. Você vai ver, por exemplo, fármacos que usam a carga permanente de propósito, para não entrar no cérebro.
+
+Agora, onde está a acetilcolina no organismo? Em muitos lugares, e isso explica quase todos os efeitos adversos do capítulo. Ela é liberada pelas fibras pré e pós-ganglionares do parassimpático. É liberada também pelas fibras pré-ganglionares do simpático, em todos os gânglios autonômicos. Aparece nas fibras simpáticas que inervam as glândulas sudoríparas. É o transmissor do neurônio motor na placa motora. E está em várias vias do sistema nervoso central.
+
+Os receptores que reconhecem a acetilcolina foram divididos em dois grupos, muito antes de alguém saber o que era um receptor: os muscarínicos, que respondem ao alcaloide muscarina, e os nicotínicos, que respondem à nicotina.
+
+Repare na consequência disso. Nenhum fármaco colinérgico age num lugar só. A mesma molécula encontra o mesmo transmissor em quatro endereços diferentes: no gânglio, na placa motora, no órgão inervado pelo parassimpático e no cérebro.
+
+Na página, a figura da acetilcolina mostra o código de cores que o livro inteiro usa. Em azul, o amônio quaternário, o cátion permanente. Em vermelho, o oxigênio da carbonila, que aceita ligação de hidrogênio. E em laranja, o éster, o ponto fraco da molécula. Cátion, aceptor e éster: esse trio vai aparecer em quase todas as estruturas do capítulo.
+
+Agora uma ideia central para a prática clínica. Fisiologia é farmacologia. Se você sabe o que o parassimpático faz, você prevê o que um agonista muscarínico faz: miose, bradicardia, broncoconstrição, salivação, sudorese, cólica e micção. E prevê o que um antagonista faz: exatamente o contrário. Midríase, taquicardia, broncodilatação, boca seca, pele quente e seca, constipação, retenção urinária e, se a molécula entrar no cérebro, confusão e delirium.
+
+A tabela da página pede que você preveja antes de conferir. Faça isso. Perceba que a coluna dos agonistas é a lista de efeitos adversos dos colinomiméticos, e a coluna dos antagonistas é a lista de efeitos adversos dos anticolinérgicos.
+
+A frase que resume esta abertura é a seguinte: efeito terapêutico e efeito adverso são a mesma farmacologia em órgãos diferentes. O que separa um do outro é a seletividade. E seletividade, neste capítulo, sempre vai ser explicada pela estrutura química.
+=====02-descoberta|FAIXA 02 — A DESCOBERTA DA NEUROTRANSMISSÃO QUÍMICA|A descoberta da neurotransmissão química=====
+Esta faixa conta como a acetilcolina foi descoberta, e por que essa história é também a história do primeiro neurotransmissor.
+
+Mil novecentos e catorze. Henry Dale, em Londres, estudava um extrato de esporão-do-centeio, o ergot. Sem que ele soubesse, o extrato estava contaminado com acetilcolina. Dale percebeu que ésteres de colina reproduziam ora os efeitos da muscarina, o alcaloide do cogumelo Amanita muscaria, ora os efeitos da nicotina. Foi assim que nasceu a divisão entre efeitos muscarínicos e efeitos nicotínicos, décadas antes de os receptores serem isolados.
+
+Dale notou mais uma coisa: o efeito da acetilcolina era fugaz. Desaparecia em pouco tempo. E ele fez uma previsão ousada. Se o efeito some tão depressa, deve existir nos tecidos uma esterase que destrói a acetilcolina. Essa enzima, a acetilcolinesterase, só foi caracterizada cerca de vinte anos depois.
+
+Mil novecentos e vinte e um. Otto Loewi, em Graz, na Áustria. Segundo o relato do próprio Loewi, o desenho do experimento lhe veio em sonho, na noite do domingo de Páscoa. Ele acordou, anotou a ideia, e no dia seguinte não conseguiu ler o que tinha escrito. Na noite seguinte o sonho voltou, e dessa vez ele foi direto para o laboratório.
+
+O experimento é de uma simplicidade admirável. Loewi isolou dois corações de rã. Estimulou o nervo vago do primeiro coração, que desacelerou, como se esperava. Depois, pegou o líquido que banhava esse primeiro coração e o transferiu para o segundo coração, que não tinha sido estimulado. E o segundo coração também desacelerou.
+
+Pense no que isso significa. O segundo coração desacelerou sem nenhum estímulo nervoso. Só pelo líquido. Então o nervo não age por contato elétrico direto: ele libera uma substância química. Loewi chamou essa substância de Vagusstoff, a substância do vago. Em mil novecentos e vinte e seis, com Navratil, mostrou que o Vagusstoff era a acetilcolina, e que a fisostigmina protegia essa substância da degradação. Guarde a fisostigmina; ela volta mais adiante no capítulo. Dale e Loewi dividiram o Prêmio Nobel de Fisiologia ou Medicina de mil novecentos e trinta e seis.
+
+Agora olhe as duas moléculas que deram nome aos receptores, desenhadas lado a lado com a acetilcolina na página. A muscarina é quase uma acetilcolina cíclica. O amônio quaternário, com as três metilas, é idêntico. O éster virou um éter dentro de um anel de cinco membros, com uma hidroxila. A nicotina guarda apenas o essencial: um nitrogênio que fica protonado e um aceptor de ligação de hidrogênio, o nitrogênio da piridina, no papel que na acetilcolina é do oxigênio.
+
+Por fim, volte aos três defeitos da abertura, porque eles estão todos nesta história. A acetilcolina não é seletiva: ativa receptores muscarínicos e nicotínicos. Não é absorvida: é um cátion permanente. E não dura: o éster é hidrolisado em ácido acético e colina. A figura da hidrólise mostra os dois produtos. A colina fica com o cátion e perde o éster. O acetato fica com a carbonila. Separados, nenhum dos dois ativa o receptor com a potência da acetilcolina. O farmacóforo precisa das duas metades na mesma molécula.
+
+O resto do capítulo é a resposta da química medicinal a esses três problemas.
+=====03-muscarinicos|FAIXA 03 — RECEPTORES MUSCARÍNICOS|Receptores muscarínicos (M₁–M₅): GPCRs=====
+Esta faixa trata dos receptores muscarínicos, os receptores da acetilcolina acoplados à proteína G.
+
+Por muitas décadas, receptor foi um conceito abstrato, deduzido de curvas de dose e resposta e de estudos de estrutura e atividade. Nos anos mil novecentos e setenta vieram os ensaios com radioligantes. Nos anos oitenta, a clonagem dos genes. E foram encontrados cinco genes muscarínicos, que codificam os subtipos chamados M um, M dois, M três, M quatro e M cinco.
+
+Todos são receptores de sete hélices transmembrana, da classe A dos receptores acoplados à proteína G. E eles se dividem em dois grupos, conforme a proteína G que acionam. M um, M três e M cinco usam a proteína G q. Ativam a fosfolipase C, geram trifosfato de inositol e diacilglicerol, e aumentam o cálcio intracelular. O resultado típico é contração de músculo liso e secreção de glândulas. M dois e M quatro usam a proteína G i. Inibem a adenilil ciclase, reduzem o AMP cíclico e, pelas subunidades beta e gama, abrem canais de potássio. O resultado típico é inibição: no coração, a frequência cai.
+
+Uma forma simples de lembrar onde cada um importa clinicamente. M um, no córtex, no hipocampo e nos gânglios: memória e aprendizado. Bloquear M um no idoso causa confusão. M dois, no coração e no terminal pré-sináptico, onde funciona como freio da própria liberação de acetilcolina. M três, nos brônquios, na bexiga, no intestino, nas glândulas e no olho: é o subtipo da maior parte dos efeitos adversos dos dois lados. M quatro, no estriado, freando a liberação de dopamina: é o alvo dos novos antipsicóticos muscarínicos. E M cinco, ainda pouco caracterizado em humanos.
+
+O explorador da página permite seguir essa cadeia, do receptor até o efeito adverso que você vê no paciente. Use-o, em vez de decorar a tabela.
+
+Agora, o nível atômico. Como um receptor acoplado à proteína G reconhece um amônio quaternário? A primeira estrutura cristalográfica do receptor M três, publicada por Kruse e colaboradores na revista Nature em dois mil e doze, com o broncodilatador tiotrópio no sítio, respondeu a essa pergunta. O sítio da acetilcolina é uma cavidade profunda entre as hélices três, cinco, seis e sete. E tem três elementos.
+
+O primeiro é um aspartato na hélice três, chamado aspartato três ponto trinta e dois na numeração genérica. O carboxilato dele faz a interação iônica com o nitrogênio positivo. O segundo é uma gaiola aromática, formada por várias tirosinas e um triptofano, que envolve as metilas do amônio por interação cátion-pi. É por isso que o nitrogênio com três metilas é tão bem reconhecido, e que trocar metila por etila derruba a atividade: a gaiola é estreita. O terceiro é uma asparagina na hélice seis, a asparagina seis ponto cinquenta e dois, que doa uma ligação de hidrogênio ao oxigênio do éster.
+
+Aspartato, gaiola aromática e asparagina. Cátion, volume e aceptor. Exatamente os três elementos que as regras empíricas de estrutura e atividade tinham previsto décadas antes.
+
+E aqui está o problema central da seletividade. Esse sítio é praticamente idêntico nos cinco subtipos. Por isso é tão difícil desenhar um fármaco que toque só o M três ou só o M um. A saída que a pesquisa moderna encontrou está um pouco acima do sítio, num vestíbulo extracelular menos conservado: o sítio alostérico. Em dois mil e treze, Kruse e colaboradores publicaram a estrutura do receptor M dois ativo, com o agonista iperoxo no sítio ortostérico e um modulador alostérico positivo ligado justamente nesse vestíbulo. O mapa de interações da página foi gerado a partir dessa estrutura, projetando no plano a pose real do cristal.
+=====04-nicotinicos|FAIXA 04 — RECEPTORES NICOTÍNICOS|Receptores nicotínicos: canais iônicos pentaméricos=====
+Esta faixa trata dos receptores nicotínicos, que são um tipo completamente diferente de proteína.
+
+Os receptores muscarínicos são receptores acoplados à proteína G. Os nicotínicos não: são canais iônicos ativados por ligante. Pertencem à mesma família dos receptores de GABA tipo A, de glicina e de serotonina tipo três. São cinco subunidades arranjadas em volta de um poro. Cada subunidade atravessa a membrana quatro vezes, e a segunda hélice de cada uma reveste o poro. Quando o canal abre, entram sódio e cálcio, sai potássio, e a membrana despolariza em milissegundos.
+
+Existem dois grandes tipos. O muscular, na placa motora, formado por duas subunidades alfa um, uma beta um, uma delta e uma épsilon no adulto. No feto, e no músculo desnervado, a épsilon é substituída pela gama. Guarde essa troca: ela vai explicar um efeito adverso grave do suxametônio, mais adiante. O segundo tipo é o neuronal, com combinações de subunidades alfa e beta. O mais importante para a clínica é o alfa quatro beta dois, o receptor da dependência de nicotina. E há também o homomérico alfa sete.
+
+Para abrir o canal são necessárias duas moléculas de acetilcolina, que se ligam nas interfaces que contêm uma subunidade alfa. A ligação faz os domínios extracelulares girarem, e essa rotação abre o portão hidrofóbico do poro.
+
+Agora, o nível atômico, e um dos experimentos mais elegantes da química biológica. O sítio de ligação fica numa caixa aromática formada por cinco resíduos: tirosinas e triptofanos. O mais importante é um triptofano chamado triptofano B. O grupo de Dennis Dougherty, no Caltech, usou uma técnica de mutagênese com aminoácidos não naturais. Eles substituíram esse triptofano por versões com flúor no anel, um, dois, três, quatro flúores. Cada flúor retira densidade eletrônica do anel aromático. E a cada flúor, a potência da acetilcolina caiu de forma regular. Essa é a prova experimental de que o nitrogênio positivo da acetilcolina faz uma interação cátion-pi com o anel do triptofano.
+
+Em dois mil e nove, Xiu e colaboradores, do mesmo grupo, publicaram na Nature um resultado que explica um fato clínico do dia a dia. A nicotina protonada faz uma interação cátion-pi forte com o triptofano B no receptor cerebral alfa quatro beta dois. Mas no receptor muscular essa interação forte está ausente, embora os resíduos imediatos do sítio sejam idênticos. A diferença está numa mutação pontual perto do triptofano, que muda a forma do sítio. Uma diferença de interação em nível atômico explica por que fumar vicia, mas não paralisa: a nicotina é potente no cérebro e fraca na placa motora nas doses de um cigarro.
+
+E fica aqui, de novo, a pergunta que atravessa o capítulo. Se o sítio é tão parecido entre subtipos, como conseguir seletividade? Para os muscarínicos, a resposta vai ser o vestíbulo alostérico, ou o tempo de residência. Para os nicotínicos, vai ser a distância entre dois nitrogênios, como você vai ver nos bloqueadores neuromusculares.
