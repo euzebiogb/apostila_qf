@@ -1,0 +1,199 @@
+# Fármacos Colinérgicos {#sec-colinergicos}
+
+<div class="faixa" data-faixa="01" data-min="4" data-dir="audio/cap1/"></div>
+
+```{=html}
+<link rel="stylesheet" href="assets/interativos.css">
+<script src="assets/3Dmol-min.js"></script>   <!-- 3Dmol local: a página funciona sem internet -->
+<script src="assets/interativos.js"></script>
+```
+
+```{python}
+#| include: false
+from molviz import *              # padrão único de visualização do livro
+from colinergicos import SMILES as C, s
+ACH = C["acetilcolina"]
+CAT = {"cation": "[$([N+;!$([N+][O-])]),$([NX3;H0,H1;!$(NC=O);!$(N-c);!$(N=*);!$(n)]),$([nX2;r5])]"}
+```
+
+::: {.callout-tip title="Como estudar este capítulo" icon=false}
+Este capítulo tem um eixo só: **a acetilcolina é um fármaco ruim, e toda a química medicinal
+colinérgica é a história de como corrigir seus três defeitos** — falta de seletividade, má
+absorção e destruição em milissegundos. Cada classe que você vai ver é uma resposta a um desses
+defeitos, ou a exploração deliberada de um deles.
+
+Cada fármaco é contado em quatro camadas, sempre com a mesma moldura:
+
+* 📜 **História** — de onde veio a molécula e que problema ela resolvia;
+* ⚛ **Nível atômico** — quais átomos do fármaco tocam quais átomos do alvo;
+* 🔬 **REA** — o que muda quando mudamos a estrutura;
+* ⚠ **Estrutura → efeito adverso** — por que a molécula também faz o que não queremos;
+* 🇧🇷 **No Brasil, na bancada** — como esse fármaco chega ao balcão e ao SUS.
+
+Os painéis de REA seguem sempre o mesmo formato: **o que muda → o efeito farmacológico →
+⚠ a consequência clínica**, com os átomos alterados em verde sobre o protótipo. As figuras 3D
+usam o padrão do livro: **proteína em cinza**, **ligante com carbonos laranja**, **resíduos do
+sítio em azul-petróleo**, interações em tracejado (amarelo = ligação de H, azul = interação iônica,
+verde = cátion–π, magenta = π–π). Toda figura amplia em tela cheia com um clique. Cada seção tem a
+sua narração em áudio, no player logo abaixo do título, quando ela estiver disponível.
+:::
+
+**Objetivos de aprendizagem.** Ao final, você deverá ser capaz de: (1) relacionar cada etapa da
+neurotransmissão colinérgica a um ponto de intervenção farmacológica; (2) descrever, em nível de
+resíduos, o reconhecimento da acetilcolina por receptores e pela acetilcolinesterase; (3) aplicar as
+regras de REA de agonistas, inibidores de AChE, antimuscarínicos e bloqueadores neuromusculares;
+(4) prever efeitos adversos a partir da estrutura química — carga, lipofilia, grupos lábeis e
+semelhança com a ACh; (5) reconhecer esses fármacos nas apresentações que circulam no Brasil.
+
+## O sistema nervoso parassimpático e a acetilcolina {#sec-sna}
+
+Nenhum outro sistema de mamíferos ou neurotransmissor foi estudado tão exaustivamente quanto o
+sistema nervoso parassimpático e a acetilcolina (ACh). A ACh é liberada por fibras pré e
+pós‑ganglionares parassimpáticas, por fibras pré‑ganglionares simpáticas e por algumas
+pós‑ganglionares simpáticas (glândulas sudoríparas), pelo neurônio motor somático e por várias vias
+do SNC (@fig-ache-local). Os receptores que a reconhecem são classificados em **muscarínicos** ou
+**nicotínicos**, conforme respondam aos alcaloides muscarina ou nicotina.
+
+![Vias neuronais dos sistemas nervoso somático e autônomo. Repare onde a acetilcolina aparece: em **todos** os gânglios, na placa motora e no órgão‑alvo parassimpático. É por isso que nenhum fármaco colinérgico atua num lugar só — a mesma molécula encontra o mesmo transmissor em quatro endereços diferentes.](img/ache_local.jpg){#fig-ache-local width="100%"}
+
+* **Somático:** o neurônio motor libera ACh sobre nAChR musculares → contração voluntária.
+* **Parassimpático:** ACh em nAChR ganglionares e, depois, em mAChR dos órgãos‑alvo → bradicardia,
+  aumento da motilidade gastrointestinal, miose, secreção.
+* **Simpático:** ACh em nAChR ganglionares; o neurônio pós‑ganglionar libera noradrenalina sobre
+  receptores α e β.
+
+```{python}
+#| label: fig-ach
+#| fig-cap: "Acetilcolina com seus três elementos farmacofóricos: o amônio quaternário (cátion permanente), o oxigênio carbonílico (aceptor de ligação de H) e o próprio éster, o ponto fraco da molécula. Este é o código de cores 2D usado em todo o livro."
+#| echo: false
+estrutura2d(ACH, "acetilcolina",
+            papeis={"labil": "[CX3](=O)[OX2]", "cation": "[N+](C)(C)C", "aceptor": "[OX1]=[CX3]"})
+```
+
+Compostos que estimulam o parassimpático são **colinomiméticos** (parassimpaticomiméticos):
+agonistas diretos dos receptores ou **inibidores da acetilcolinesterase** (AChE). Compostos com
+afinidade, mas sem atividade intrínseca, são **antagonistas** (anticolinérgicos,
+parassimpaticolíticos).
+
+### Fisiologia é farmacologia: preveja antes de ler
+
+Compreender o SNA é prever efeitos: um agonista muscarínico reproduz o parassimpático; um
+antagonista deixa o simpático "sozinho". Antes de olhar a @fig-locais, tente preencher a tabela
+abaixo e clique nas células para conferir.
+
+::: {.revelar}
+| Órgão / função | Agonista muscarínico | Antagonista muscarínico |
+|---|---|---|
+| Pupila (esfíncter da íris, M₃) | Miose | Midríase (e cicloplegia) |
+| Coração (nó sinoatrial, M₂) | Bradicardia | Taquicardia |
+| Brônquios (M₃) | Broncoconstrição e secreção | Broncodilatação, secreção espessa |
+| Glândulas salivares e sudoríparas (M₃) | Salivação, sudorese | Boca seca, pele quente e seca |
+| Trato gastrointestinal (M₃/M₂) | Cólica, diarreia | Constipação |
+| Bexiga – detrusor (M₃) | Micção | Retenção urinária |
+| SNC (M₁) | — (depende de penetrar a BHE) | Confusão, delirium (aminas terciárias) |
+:::
+
+Repare que a coluna da esquerda resume os efeitos adversos de colinomiméticos (o mnemônico em
+inglês **SLUDGE**: *salivation, lacrimation, urination, defecation, GI distress, emesis*) e a da
+direita, os de anticolinérgicos ("seco como um osso, vermelho como beterraba, cego como um morcego,
+quente como uma lebre, louco como um chapeleiro"). **Efeito terapêutico e efeito adverso são a mesma
+farmacologia em órgãos diferentes** — a seletividade é que os separa, e seletividade é estrutura
+química.
+
+![Ações opostas e complementares do parassimpático e do simpático sobre os órgãos‑alvo. Use‑a para conferir a tabela acima: cada linha da tabela é uma seta desta figura, com o sinal trocado pelo fármaco.](img/locais.png){#fig-locais width="80%"}
+
+## A descoberta da neurotransmissão química {#sec-descoberta}
+
+<div class="faixa" data-faixa="02" data-min="3" data-dir="audio/cap1/"></div>
+
+::: {.historia}
+**Dale, Loewi e o *Vagusstoff*.**
+
+**1914 — Henry Dale.** Estudando um extrato de esporão‑do‑centeio (*ergot*) contaminado, sem que
+soubesse, por acetilcolina, Dale observou que ésteres de colina reproduziam ora os efeitos da
+**muscarina** (do cogumelo *Amanita muscaria*), ora os da **nicotina** (@fig-alcaloides). O químico
+Arthur Ewins isolou a ACh do extrato. Dale cunhou o termo *parassimpaticomimético* e, ao notar que o
+efeito era fugaz, previu a existência de uma esterase tecidual — a AChE, caracterizada duas décadas
+depois.
+
+**1921 — Otto Loewi.** Segundo o próprio Loewi, o desenho do experimento lhe veio em sonho na noite
+de Páscoa. Ele estimulou o vago de um coração de rã isolado e transferiu o líquido de perfusão para
+um segundo coração, que também desacelerou (@fig-loewi). A substância responsável, o *Vagusstoff*,
+foi identificada como acetilcolina em 1926 (Loewi e Navratil), que também mostraram que a
+fisostigmina protegia o *Vagusstoff* da degradação. Dale e Loewi dividiram o Nobel de 1936.
+:::
+
+```{python}
+#| label: fig-alcaloides
+#| fig-cap: "Os dois alcaloides que deram nome às duas famílias de receptores, ao lado da acetilcolina. Em azul, o nitrogênio catiônico; em vermelho, o aceptor de ligação de H. A muscarina é quase uma acetilcolina cíclica — o éster virou éter e hidroxila, o N⁺(CH₃)₃ ficou igual. A nicotina guarda só o par N⁺···aceptor, com a piridina no papel do oxigênio."
+#| echo: false
+serie2d([("acetilcolina", ACH), ("muscarina", C["muscarina"]),
+         ("nicotina (protonada)", C["nicotina (protonada)"])],
+        papeis={"cation": "[#7+]", "aceptor": ["[OX1]=[CX3]", "[OX2;R]", "[OX2H]", "[nX2]"]},
+        largura=300, altura=230)
+```
+
+![A figura original: muscarina e nicotina, as duas moléculas que separaram os receptores colinérgicos antes que alguém soubesse o que era um receptor.](img/mus_nic.png){#fig-musnic width="65%"}
+
+![Esquema do experimento de Loewi com dois corações de rã: o líquido que banhava o coração estimulado pelo vago desacelerou o segundo coração, provando a comunicação química.](img/loewi.jpg){#fig-loewi width="45%"}
+
+### Por que a própria acetilcolina não é um bom fármaco {#sec-defeitos}
+
+1. **Falta de seletividade:** ativa todos os mAChR e nAChR ao mesmo tempo.
+2. **Má absorção:** é um amônio quaternário — carga permanente, logo baixíssima difusão passiva
+   através de membranas.
+3. **Rápida degradação:** o éster é hidrolisado em meio ácido e por esterases (AChE e
+   butirilcolinesterase plasmática) (@fig-hidrolise).
+
+```{python}
+#| label: fig-hidrolise
+#| fig-cap: "Os dois produtos da hidrólise, desenhados ao lado do substrato. A colina guarda o cátion e perde o éster; o acetato leva a carbonila. Separados, nenhum dos dois ativa o receptor com a potência da ACh: o farmacóforo precisa das duas metades na mesma molécula."
+#| echo: false
+serie2d([("acetilcolina", ACH), ("colina", C["colina"]), ("ácido acético", "CC(=O)O")],
+        papeis={"cation": "[N+]", "labil": "[CX3](=O)[OX2]"}, largura=260, altura=200)
+```
+
+![A reação, no desenho original: hidrólise da acetilcolina em ácido acético e colina.](img/ach_bre.png){#fig-ace-bre width="60%"}
+
+Toda a química medicinal colinérgica deste capítulo é uma resposta a esses três problemas.
+
+::: {.quiz data-resposta="3"}
+O experimento de Loewi (1921) foi decisivo porque demonstrou que:
+
+- a acetilcolina é hidrolisada por uma esterase
+- existem dois tipos de receptores colinérgicos
+- o sinal do nervo vago pode ser transferido por uma substância química em solução
+- a nicotina e a muscarina têm efeitos opostos
+
+::: {.quiz-exp}
+O segundo coração desacelerou **sem estímulo nervoso**, apenas pelo líquido transferido: a
+comunicação era química. A existência da esterase foi uma *previsão* de Dale, e a dicotomia
+muscarínico/nicotínico veio das observações de Dale de 1914.
+:::
+:::
+
+## Receptores muscarínicos (M₁–M₅): GPCRs {#sec-muscarinicos}
+
+<div class="faixa" data-faixa="03" data-min="4" data-dir="audio/cap1/"></div>
+
+Por décadas os receptores foram uma abstração deduzida de curvas dose‑resposta e de estudos de REA.
+A ligação de radioligantes nos anos 1970, a purificação do nAChR do órgão elétrico de *Torpedo* (o
+primeiro receptor de neurotransmissor isolado) e a clonagem dos cinco genes muscarínicos nos anos
+1980 transformaram o conceito em proteína. A partir de 2012, estruturas cristalográficas e de
+crio‑EM dos receptores M₂ e M₃ permitiram, finalmente, olhar os átomos que reconhecem a ACh.
+
+Os mAChRs são receptores acoplados à proteína G (classe A), com sete hélices transmembrana. Dois
+grupos, conforme a proteína G:
+
+| Subtipo | Proteína G | Via | Localização e papel principais |
+|---|---|---|---|
+| **M₁** "neural" | G~q/11~ | ↑ PLC → IP₃/DAG → ↑ Ca²⁺, PKC | Córtex, hipocampo, gânglios; memória (alvo pró‑cognitivo) |
+| **M₂** "cardíaco" | G~i/o~ | ↓ adenilil ciclase → ↓ cAMP; βγ abre canais GIRK (K⁺) | Nó SA e AV; autorreceptor pré‑sináptico |
+| **M₃** "glandular/músculo liso" | G~q/11~ | ↑ PLC → ↑ Ca²⁺ | Brônquios, bexiga, TGI, glândulas, íris, endotélio (NO) |
+| **M₄** | G~i/o~ | ↓ cAMP | Estriado; modula dopamina (alvo antipsicótico) |
+| **M₅** | G~q/11~ | ↑ PLC | Substância negra/ATV; pouco caracterizado |
+
+![Vias de sinalização dos receptores muscarínicos: M₁/M₃/M₅ via Gq–PLC; M₂/M₄ via Gi–adenilil ciclase. Fonte: Int. J. Mol. Sci. 2024, 25, 7560.](img/muscarinic.jpg){#fig-mus width="90%"}
+
+Em vez de decorar a tabela, explore: escolha um subtipo e siga a cadeia que vai da proteína G
+até o efeito adverso que você vai ver no paciente.

@@ -1,0 +1,38 @@
+FAIXA 13 — A CARGA COMO FILTRO: BEXIGA, CÉREBRO E ESQUIZOFRENIA
+Seção da página: A carga como filtro: bexiga, cérebro e esquizofrenia
+Duração estimada: cerca de 3 minutos (507 palavras, a 150 palavras por minuto)
+Arquivo de saída: audio/cap1/faixa-13.mp3 (mono, 48 kbps)
+
+[TEXTO PARA O SINTETIZADOR — começa aqui]
+
+Esta faixa junta três problemas clínicos que parecem diferentes e têm a mesma resposta química. Uma carga positiva permanente impede a molécula de entrar no cérebro.
+
+Você já viu essa alavanca funcionando sem chamar atenção: no betanecol, na neostigmina, no ipratrópio. Aqui ela vira estratégia de desenho.
+
+Primeiro problema: a bexiga hiperativa no idoso. A oxibutinina é uma amina terciária lipofílica. Ela entra no sistema nervoso central e bloqueia o receptor M um do córtex. O resultado é confusão, déficit de memória e aumento da chamada carga anticolinérgica. Num estudo de coorte prospectivo com três mil quatrocentos e trinta e quatro idosos, publicado por Gray e colaboradores no JAMA Internal Medicine em dois mil e quinze, o uso cumulativo de anticolinérgicos foi associado a maior risco de demência. É uma associação observacional, não uma prova de causa, mas foi suficiente para mudar a prescrição em geriatria.
+
+A química oferece três respostas diferentes para esse mesmo problema, e o painel da página mostra as três moléculas.
+
+A primeira resposta é a carga. O tróspio é um amônio quaternário. Praticamente não atravessa a barreira hematoencefálica. É a alternativa racional para o idoso.
+
+A segunda resposta é a seletividade de subtipo. A darifenacina prefere o M três, que contrai o detrusor, e poupa o M um do córtex e o M dois do coração.
+
+A terceira resposta é o efluxo. A darifenacina é substrato da glicoproteína P, uma bomba que fica na barreira hematoencefálica e devolve a molécula para o sangue. Ela até entra, mas é posta para fora.
+
+Carga, subtipo e efluxo. Três estratégias estruturais para o mesmo problema clínico.
+
+E agora a fronteira atual, onde a mesma ideia virou um fármaco novo. A xanomelina é um agonista com preferência pelos receptores M um e M quatro. Nos anos noventa, mostrou efeito antipsicótico, mas foi abandonada. Os efeitos colinérgicos periféricos, náusea, vômito e sudorese, eram intoleráveis.
+
+A solução foi combiná-la com o tróspio. O raciocínio é elegante. O tróspio, quaternário, não entra no cérebro. Ele bloqueia os receptores muscarínicos da periferia, que são a fonte dos efeitos adversos. E deixa a xanomelina livre para agir nos receptores M um e M quatro centrais. A combinação foi testada em fase dois, por Brannan e colaboradores, no New England Journal of Medicine em dois mil e vinte e um, e em fase três, por Kaul e colaboradores, no Lancet em dois mil e vinte e quatro. A agência americana a aprovou em dois mil e vinte e quatro para esquizofrenia. É o primeiro antipsicótico cujo mecanismo não passa pelo bloqueio direto do receptor de dopamina.
+
+Repare no que aconteceu. A farmacocinética determinada pela estrutura, a carga permanente, foi usada deliberadamente como filtro de efeitos adversos. O mesmo átomo de nitrogênio quaternário que limita a absorção oral do tróspio é o que torna a combinação possível.
+
+Leve isso para o balcão. Diante de um idoso com bexiga hiperativa que também usa um inibidor da acetilcolinesterase, pergunte primeiro se a oxibutinina é necessária, e lembre que existem alternativas que não entram no cérebro.
+
+[TEXTO PARA O SINTETIZADOR — termina aqui]
+
+REFERÊNCIAS CITADAS NESTA FAIXA
+Gray SL et al. Cumulative use of strong anticholinergics and incident dementia. JAMA Intern Med 2015;175:401-407. https://doi.org/10.1001/jamainternmed.2014.7663
+Brannan SK et al. Muscarinic cholinergic receptor agonist and peripheral antagonist for schizophrenia. N Engl J Med 2021;384:717-726. https://doi.org/10.1056/NEJMoa2017015
+Kaul I et al. (EMERGENT-2). Lancet 2024;403:160-170. https://doi.org/10.1016/S0140-6736(23)02190-6
+(Os DOIs foram resolvidos e conferidos (autores, revista, ano, volume e páginas). Os artigos NÃO foram lidos na íntegra: as afirmações da faixa se apoiam no resumo e no texto do capítulo.)

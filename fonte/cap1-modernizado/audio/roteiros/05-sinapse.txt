@@ -1,0 +1,31 @@
+FAIXA 05 — A SINAPSE COLINÉRGICA E SEUS PONTOS DE INTERVENÇÃO
+Seção da página: A neurotransmissão colinérgica e seus pontos de intervenção
+Duração estimada: cerca de 4 minutos (537 palavras, a 150 palavras por minuto)
+Arquivo de saída: audio/cap1/faixa-05.mp3 (mono, 48 kbps)
+
+[TEXTO PARA O SINTETIZADOR — começa aqui]
+
+Esta faixa percorre a sinapse colinérgica etapa por etapa, e em cada etapa pergunta: existe um fármaco que age aqui?
+
+Primeira etapa: a captação de colina. O terminal nervoso recolhe colina da fenda por um transportador de alta afinidade, dependente de sódio, chamado CHT um. Cerca de metade da colina que o neurônio usa vem da própria acetilcolina que acabou de ser hidrolisada. A sinapse recicla o seu substrato. E como essa é a etapa mais lenta de todo o processo, é ela que limita quanto neurotransmissor o terminal consegue repor.
+
+A ferramenta clássica para bloquear essa etapa é o hemicolínio três. Olhe a estrutura na página. São, literalmente, duas colinas ciclizadas na forma de hemicetal, presas a um bifenil. Os dois amônios quaternários enganam o transportador, que os reconhece como colina. O resultado é que o terminal para de repor acetilcolina. Em animais, isso leva à paralisia respiratória. É uma ferramenta de pesquisa, não um fármaco.
+
+Segunda etapa: a síntese. A enzima colina acetiltransferase transfere o grupo acetila da acetil coenzima A, que vem da mitocôndria, para a colina. Essa enzima é o marcador bioquímico do neurônio colinérgico. E a perda dela no núcleo basal de Meynert foi o achado que originou a hipótese colinérgica da doença de Alzheimer. Nenhum fármaco clínico inibe essa enzima.
+
+Terceira etapa: o armazenamento. Um transportador vesicular troca dois prótons por uma molécula de acetilcolina e concentra o neurotransmissor dentro da vesícula, junto com ATP. Cada vesícula guarda alguns milhares de moléculas, o chamado quantum. O vesamicol bloqueia esse transportador; a acetilcolina continua sendo sintetizada, mas não entra na vesícula. De novo, é uma ferramenta experimental, que deu origem a radiotraçadores para imagem.
+
+Quarta etapa: a liberação. O potencial de ação abre canais de cálcio dependentes de voltagem. O cálcio que entra dispara a fusão das vesículas com a membrana, por um complexo de proteínas chamado complexo SNARE, formado por sintaxina, SNAP vinte e cinco e sinaptobrevina. É exatamente aqui que age a toxina botulínica, que corta a SNAP vinte e cinco. Ela tem uma faixa só para ela, no fim do capítulo.
+
+Quinta etapa: o fim do sinal. A acetilcolinesterase hidrolisa a acetilcolina em colina e acetato. E faz isso a uma velocidade próxima do limite de difusão. A constante catalítica é da ordem de dez mil por segundo, e a eficiência é tão alta que a reação é limitada praticamente pelo tempo que o substrato leva para encontrar a enzima. É essa velocidade que torna a sinapse colinérgica rápida o bastante para controlar músculo. Os inibidores dessa enzima formam uma das maiores classes do capítulo: neostigmina, piridostigmina, donepezila, rivastigmina, galantamina. E, do lado tóxico, os organofosforados e os carbamatos inseticidas.
+
+Sexta etapa: o freio. A própria acetilcolina liberada ativa receptores M dois no terminal pré-sináptico, que reduzem a liberação seguinte. É um controle de ganho local. Por isso bloquear o M dois aumenta a liberação de acetilcolina.
+
+E por fim os dois receptores pós-sinápticos. O nicotínico, canal iônico rápido, de milissegundos. O muscarínico, receptor acoplado à proteína G, de resposta lenta, de centenas de milissegundos a segundos.
+
+O esquema da página é clicável. Use-o como mapa do capítulo inteiro: cada classe que vem a seguir mora num desses pontos.
+
+[TEXTO PARA O SINTETIZADOR — termina aqui]
+
+REFERÊNCIAS CITADAS NESTA FAIXA
+Nenhuma citação direta nesta faixa; o conteúdo segue o texto do capítulo.

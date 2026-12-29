@@ -1,0 +1,26 @@
+FAIXA 04 — RECEPTORES NICOTÍNICOS
+Seção da página: Receptores nicotínicos: canais iônicos pentaméricos
+Duração estimada: cerca de 3 minutos (486 palavras, a 150 palavras por minuto)
+Arquivo de saída: audio/cap1/faixa-04.mp3 (mono, 48 kbps)
+
+[TEXTO PARA O SINTETIZADOR — começa aqui]
+
+Esta faixa trata dos receptores nicotínicos, que são um tipo completamente diferente de proteína.
+
+Os receptores muscarínicos são receptores acoplados à proteína G. Os nicotínicos não: são canais iônicos ativados por ligante. Pertencem à mesma família dos receptores de GABA tipo A, de glicina e de serotonina tipo três. São cinco subunidades arranjadas em volta de um poro. Cada subunidade atravessa a membrana quatro vezes, e a segunda hélice de cada uma reveste o poro. Quando o canal abre, entram sódio e cálcio, sai potássio, e a membrana despolariza em milissegundos.
+
+Existem dois grandes tipos. O muscular, na placa motora, formado por duas subunidades alfa um, uma beta um, uma delta e uma épsilon no adulto. No feto, e no músculo desnervado, a épsilon é substituída pela gama. Guarde essa troca: ela vai explicar um efeito adverso grave do suxametônio, mais adiante. O segundo tipo é o neuronal, com combinações de subunidades alfa e beta. O mais importante para a clínica é o alfa quatro beta dois, o receptor da dependência de nicotina. E há também o homomérico alfa sete.
+
+Para abrir o canal são necessárias duas moléculas de acetilcolina, que se ligam nas interfaces que contêm uma subunidade alfa. A ligação faz os domínios extracelulares girarem, e essa rotação abre o portão hidrofóbico do poro.
+
+Agora, o nível atômico, e um dos experimentos mais elegantes da química biológica. O sítio de ligação fica numa caixa aromática formada por cinco resíduos: tirosinas e triptofanos. O mais importante é um triptofano chamado triptofano B. O grupo de Dennis Dougherty, no Caltech, usou uma técnica de mutagênese com aminoácidos não naturais. Eles substituíram esse triptofano por versões com flúor no anel, um, dois, três, quatro flúores. Cada flúor retira densidade eletrônica do anel aromático. E a cada flúor, a potência da acetilcolina caiu de forma regular. Essa é a prova experimental de que o nitrogênio positivo da acetilcolina faz uma interação cátion-pi com o anel do triptofano.
+
+Em dois mil e nove, Xiu e colaboradores, do mesmo grupo, publicaram na Nature um resultado que explica um fato clínico do dia a dia. A nicotina protonada faz uma interação cátion-pi forte com o triptofano B no receptor cerebral alfa quatro beta dois. Mas no receptor muscular essa interação forte está ausente, embora os resíduos imediatos do sítio sejam idênticos. A diferença está numa mutação pontual perto do triptofano, que muda a forma do sítio. Uma diferença de interação em nível atômico explica por que fumar vicia, mas não paralisa: a nicotina é potente no cérebro e fraca na placa motora nas doses de um cigarro.
+
+E fica aqui, de novo, a pergunta que atravessa o capítulo. Se o sítio é tão parecido entre subtipos, como conseguir seletividade? Para os muscarínicos, a resposta vai ser o vestíbulo alostérico, ou o tempo de residência. Para os nicotínicos, vai ser a distância entre dois nitrogênios, como você vai ver nos bloqueadores neuromusculares.
+
+[TEXTO PARA O SINTETIZADOR — termina aqui]
+
+REFERÊNCIAS CITADAS NESTA FAIXA
+Xiu X et al. Nicotine binding to brain receptors requires a strong cation-pi interaction. Nature 2009;458:534-537. https://doi.org/10.1038/nature07768
+(Os DOIs foram resolvidos e conferidos (autores, revista, ano, volume e páginas). Os artigos NÃO foram lidos na íntegra: as afirmações da faixa se apoiam no resumo e no texto do capítulo.)

@@ -1,0 +1,33 @@
+FAIXA 01 — ABERTURA: O PARASSIMPÁTICO E A ACETILCOLINA
+Seção da página: O sistema nervoso parassimpático e a acetilcolina
+Duração estimada: cerca de 4 minutos (529 palavras, a 150 palavras por minuto)
+Arquivo de saída: audio/cap1/faixa-01.mp3 (mono, 48 kbps)
+
+[TEXTO PARA O SINTETIZADOR — começa aqui]
+
+Bem-vindo ao capítulo de fármacos colinérgicos.
+
+Antes de qualquer fármaco, vamos combinar o eixo deste capítulo, porque ele vai organizar tudo o que vem depois. O eixo é este: a acetilcolina é um fármaco ruim. E toda a química medicinal colinérgica é a história de como corrigir os três defeitos dela.
+
+O primeiro defeito é a falta de seletividade. A acetilcolina ativa ao mesmo tempo todos os receptores muscarínicos e todos os receptores nicotínicos. O segundo defeito é a má absorção. Ela é um amônio quaternário, ou seja, carrega uma carga positiva permanente, e moléculas com carga permanente atravessam membranas muito mal. O terceiro defeito é a instabilidade. O éster da acetilcolina é destruído em milissegundos pela acetilcolinesterase, e também é hidrolisado em meio ácido e pela butirilcolinesterase do plasma.
+
+Guarde esses três defeitos: seletividade, absorção e estabilidade. Cada classe que você vai estudar neste capítulo é uma resposta a um deles. E algumas classes fazem o contrário: exploram deliberadamente um desses defeitos. Você vai ver, por exemplo, fármacos que usam a carga permanente de propósito, para não entrar no cérebro.
+
+Agora, onde está a acetilcolina no organismo? Em muitos lugares, e isso explica quase todos os efeitos adversos do capítulo. Ela é liberada pelas fibras pré e pós-ganglionares do parassimpático. É liberada também pelas fibras pré-ganglionares do simpático, em todos os gânglios autonômicos. Aparece nas fibras simpáticas que inervam as glândulas sudoríparas. É o transmissor do neurônio motor na placa motora. E está em várias vias do sistema nervoso central.
+
+Os receptores que reconhecem a acetilcolina foram divididos em dois grupos, muito antes de alguém saber o que era um receptor: os muscarínicos, que respondem ao alcaloide muscarina, e os nicotínicos, que respondem à nicotina.
+
+Repare na consequência disso. Nenhum fármaco colinérgico age num lugar só. A mesma molécula encontra o mesmo transmissor em quatro endereços diferentes: no gânglio, na placa motora, no órgão inervado pelo parassimpático e no cérebro.
+
+Na página, a figura da acetilcolina mostra o código de cores que o livro inteiro usa. Em azul, o amônio quaternário, o cátion permanente. Em vermelho, o oxigênio da carbonila, que aceita ligação de hidrogênio. E em laranja, o éster, o ponto fraco da molécula. Cátion, aceptor e éster: esse trio vai aparecer em quase todas as estruturas do capítulo.
+
+Agora uma ideia central para a prática clínica. Fisiologia é farmacologia. Se você sabe o que o parassimpático faz, você prevê o que um agonista muscarínico faz: miose, bradicardia, broncoconstrição, salivação, sudorese, cólica e micção. E prevê o que um antagonista faz: exatamente o contrário. Midríase, taquicardia, broncodilatação, boca seca, pele quente e seca, constipação, retenção urinária e, se a molécula entrar no cérebro, confusão e delirium.
+
+A tabela da página pede que você preveja antes de conferir. Faça isso. Perceba que a coluna dos agonistas é a lista de efeitos adversos dos colinomiméticos, e a coluna dos antagonistas é a lista de efeitos adversos dos anticolinérgicos.
+
+A frase que resume esta abertura é a seguinte: efeito terapêutico e efeito adverso são a mesma farmacologia em órgãos diferentes. O que separa um do outro é a seletividade. E seletividade, neste capítulo, sempre vai ser explicada pela estrutura química.
+
+[TEXTO PARA O SINTETIZADOR — termina aqui]
+
+REFERÊNCIAS CITADAS NESTA FAIXA
+Nenhuma citação direta nesta faixa; o conteúdo segue o texto do capítulo.

@@ -1,0 +1,78 @@
+=====13-carga|FAIXA 13 — A CARGA COMO FILTRO: BEXIGA, CÉREBRO E ESQUIZOFRENIA|A carga como filtro: bexiga, cérebro e esquizofrenia=====
+Esta faixa junta três problemas clínicos que parecem diferentes e têm a mesma resposta química. Uma carga positiva permanente impede a molécula de entrar no cérebro.
+
+Você já viu essa alavanca funcionando sem chamar atenção: no betanecol, na neostigmina, no ipratrópio. Aqui ela vira estratégia de desenho.
+
+Primeiro problema: a bexiga hiperativa no idoso. A oxibutinina é uma amina terciária lipofílica. Ela entra no sistema nervoso central e bloqueia o receptor M um do córtex. O resultado é confusão, déficit de memória e aumento da chamada carga anticolinérgica. Num estudo de coorte prospectivo com três mil quatrocentos e trinta e quatro idosos, publicado por Gray e colaboradores no JAMA Internal Medicine em dois mil e quinze, o uso cumulativo de anticolinérgicos foi associado a maior risco de demência. É uma associação observacional, não uma prova de causa, mas foi suficiente para mudar a prescrição em geriatria.
+
+A química oferece três respostas diferentes para esse mesmo problema, e o painel da página mostra as três moléculas.
+
+A primeira resposta é a carga. O tróspio é um amônio quaternário. Praticamente não atravessa a barreira hematoencefálica. É a alternativa racional para o idoso.
+
+A segunda resposta é a seletividade de subtipo. A darifenacina prefere o M três, que contrai o detrusor, e poupa o M um do córtex e o M dois do coração.
+
+A terceira resposta é o efluxo. A darifenacina é substrato da glicoproteína P, uma bomba que fica na barreira hematoencefálica e devolve a molécula para o sangue. Ela até entra, mas é posta para fora.
+
+Carga, subtipo e efluxo. Três estratégias estruturais para o mesmo problema clínico.
+
+E agora a fronteira atual, onde a mesma ideia virou um fármaco novo. A xanomelina é um agonista com preferência pelos receptores M um e M quatro. Nos anos noventa, mostrou efeito antipsicótico, mas foi abandonada. Os efeitos colinérgicos periféricos, náusea, vômito e sudorese, eram intoleráveis.
+
+A solução foi combiná-la com o tróspio. O raciocínio é elegante. O tróspio, quaternário, não entra no cérebro. Ele bloqueia os receptores muscarínicos da periferia, que são a fonte dos efeitos adversos. E deixa a xanomelina livre para agir nos receptores M um e M quatro centrais. A combinação foi testada em fase dois, por Brannan e colaboradores, no New England Journal of Medicine em dois mil e vinte e um, e em fase três, por Kaul e colaboradores, no Lancet em dois mil e vinte e quatro. A agência americana a aprovou em dois mil e vinte e quatro para esquizofrenia. É o primeiro antipsicótico cujo mecanismo não passa pelo bloqueio direto do receptor de dopamina.
+
+Repare no que aconteceu. A farmacocinética determinada pela estrutura, a carga permanente, foi usada deliberadamente como filtro de efeitos adversos. O mesmo átomo de nitrogênio quaternário que limita a absorção oral do tróspio é o que torna a combinação possível.
+
+Leve isso para o balcão. Diante de um idoso com bexiga hiperativa que também usa um inibidor da acetilcolinesterase, pergunte primeiro se a oxibutinina é necessária, e lembre que existem alternativas que não entram no cérebro.
+=====14-bnm|FAIXA 14 — REA 4: BLOQUEADORES NEUROMUSCULARES|REA 4 — bloqueadores neuromusculares=====
+Esta faixa trata dos bloqueadores neuromusculares, os fármacos que paralisam o músculo esquelético durante a anestesia. E é a faixa em que a distância entre dois átomos de nitrogênio decide quase tudo.
+
+A história começa com o curare, o veneno de flechas de povos indígenas da Amazônia. Nos anos mil oitocentos e cinquenta, Claude Bernard mostrou que o curare paralisa sem impedir a condução no nervo e sem impedir a contração direta do músculo. O bloqueio estava na junção entre os dois. Foi uma das primeiras vezes em que se localizou o sítio de ação de um fármaco. Harold King isolou a d-tubocurarina em mil novecentos e trinta e cinco. E em mil novecentos e quarenta e dois, em Montreal, Griffith e Johnson usaram o curare purificado na anestesia geral. O relaxamento muscular controlado mudou a cirurgia moderna.
+
+A d-tubocurarina tem dois nitrogênios, um quaternário e um terciário protonado, presos numa estrutura rígida, a cerca de um vírgula um nanômetro um do outro. É mais ou menos a distância entre os dois sítios de acetilcolina no receptor nicotínico do músculo. A molécula é volumosa e rígida demais para abrir o canal. É um antagonista competitivo, um bloqueador não despolarizante.
+
+Daí nasceu o farmacóforo bisquaternário. Dois nitrogênios positivos separados por uma cadeia de carbonos. Com dez carbonos, o decametônio. Com seis, o hexametônio. E a distância decide o subtipo de receptor. O decametônio age na placa motora. O hexametônio é um bloqueador ganglionar. O decametônio, pequeno e flexível, ainda tem uma surpresa: ele ativa o canal. Despolariza a placa, causa fasciculações e, como fica ligado, leva à dessensibilização e à paralisia flácida.
+
+Em mil novecentos e quarenta e nove, Daniel Bovet, em Roma, mostrou que o suxametônio, que é na prática duas acetilcolinas unidas costas com costas, tinha o mesmo efeito despolarizante, mas durava poucos minutos. Bovet recebeu o Nobel de mil novecentos e cinquenta e sete. Os dois ésteres do suxametônio são pontos fracos desenhados. A butirilcolinesterase do plasma hidrolisa um deles, a molécula perde o caráter biscatiônico e o efeito acaba em cinco a dez minutos. É ideal para intubação de sequência rápida. E é também a origem da apneia prolongada em pessoas com variantes genéticas dessa enzima.
+
+A segunda família são os aminoesteroides. Aqui o núcleo esteroide funciona como uma régua rígida, que fixa a distância entre os dois nitrogênios. Nos anéis A e D, fragmentos que imitam a acetilcolina aumentam a afinidade. E uma pequena mudança muda o efeito adverso. No pancurônio, o fragmento do anel A é tão parecido com a acetilcolina que bloqueia o receptor M dois do coração, e causa taquicardia. No vecurônio, falta só a metila desse nitrogênio. A amina terciária deixa de imitar a acetilcolina no M dois, e a taquicardia praticamente desaparece. O rocurônio é cerca de seis vezes menos potente, e justamente por isso tem início mais rápido. Com dose maior, mais moléculas chegam ao mesmo tempo à junção. É o princípio que Bowman discutiu no British Journal of Pharmacology em dois mil e seis. E o sugamadex, uma gama-ciclodextrina modificada, encapsula o rocurônio e o vecurônio e reverte o bloqueio sem tocar na acetilcolinesterase.
+
+A terceira família são as benzilisoquinolinas, e aqui a química orgânica faz o trabalho do fígado. No atracúrio, há uma carbonila de éster em posição beta ao nitrogênio quaternário. Os dois grupos juntos tornam ácido o hidrogênio do carbono entre eles. Em pê agá sete vírgula quatro e trinta e sete graus, uma base remove esse próton e a ligação carbono-nitrogênio se rompe. É a eliminação de Hofmann, não enzimática. A duração depende só de pê agá e temperatura, e fica previsível mesmo na insuficiência hepática ou renal. O produto é um acrilato e uma amina terciária, a laudanosina, que está desenhada na página.
+
+A laudanosina é lipofílica, atravessa a barreira hematoencefálica e, em concentração alta, causa convulsões em animais. O atracúrio é uma mistura de dez estereoisômeros e libera histamina. O cisatracúrio é um único isômero, cerca de quatro a cinco vezes mais potente. Usa-se dose menor, forma-se menos laudanosina, e quase não há liberação de histamina. Separar um estereoisômero resolveu dois efeitos adversos de uma vez. E o mivacúrio tem um espaçador desenhado para ser substrato da butirilcolinesterase: curta duração, com a mesma vulnerabilidade genética do suxametônio.
+
+No Brasil, o rocurônio é dispensado como Esmeron e em genéricos, e o sugamadex como Bridion. O cisatracúrio é o bloqueador de escolha da UTI para pacientes com falência hepática e renal. Duas regras de farmácia hospitalar saem da química. Os bloqueadores com éster degradam em temperatura ambiente e ficam na geladeira, com prazo reduzido depois de retirados. E todo bloqueador neuromuscular é medicamento de alta vigilância: rotulado, separado, nunca guardado ao lado de ampolas parecidas. Ele paralisa sem sedar.
+=====15-botulinica|FAIXA 15 — TOXINA BOTULÍNICA: BLOQUEIO DA LIBERAÇÃO|Toxina botulínica: bloqueio da liberação=====
+Esta faixa trata do único agente do capítulo que não age num receptor nem numa enzima da fenda. A toxina botulínica impede a liberação da acetilcolina.
+
+A história começa com salsichas estragadas. Entre mil oitocentos e dezessete e mil oitocentos e vinte e dois, o médico alemão Justinus Kerner descreveu a intoxicação por salsicha. O nome botulismo vem do latim botulus, que quer dizer salsicha. Em mil oitocentos e noventa e cinco, Émile van Ermengem isolou a bactéria, o Clostridium botulinum. Nos anos setenta, o oftalmologista americano Alan Scott usou a toxina tipo A para tratar o estrabismo, e o uso foi aprovado em mil novecentos e oitenta e nove. A observação casual de que as rugas entre as sobrancelhas sumiam levou ao uso estético. Hoje a toxina trata distonias, espasticidade depois de AVC, enxaqueca crônica, sudorese excessiva e bexiga neurogênica.
+
+A molécula é uma proteína de cerca de cento e cinquenta quilodáltons, com três domínios. A estrutura cristalográfica completa foi publicada por Lacy e colaboradores na Nature Structural Biology em mil novecentos e noventa e oito, e é a estrutura três B T A que a página mostra em três dimensões, colorida por domínio.
+
+Cada domínio faz uma etapa. O domínio de ligação reconhece gangliosídeos e uma proteína vesicular chamada SV dois, que só existe no terminal colinérgico. É o endereço. Depois da endocitose, o domínio de translocação leva a cadeia leve através da membrana da vesícula até o citosol. E a cadeia leve, que é uma protease, corta a SNAP vinte e cinco. Sem SNAP vinte e cinco funcional, o complexo SNARE não se forma, a vesícula não se funde, e a acetilcolina não é liberada. Lembre da faixa cinco, sobre a sinapse: é exatamente a quarta etapa que a toxina interrompe.
+
+Em nível atômico, a cadeia leve é uma metaloprotease de zinco. O sítio ativo tem o motivo clássico H E x x H. Duas histidinas e um glutamato coordenam o íon zinco, e outro glutamato ativa a molécula de água que ataca uma única ligação peptídica da SNAP vinte e cinco, entre uma glutamina e uma arginina. A especificidade vem de uma superfície extensa de reconhecimento, que abraça o substrato longe do sítio catalítico. É por isso que a toxina é tão seletiva e tão potente. A dose letal estimada é da ordem de nanogramas por quilo. O efeito dura de três a seis meses, o tempo que o terminal leva para brotar novas sinapses e repor a proteína.
+
+Os efeitos adversos são farmacologia no lugar errado. A toxina difunde para músculos vizinhos: queda da pálpebra depois de aplicação na testa, dificuldade de engolir depois de aplicação no pescoço. E doses repetidas podem induzir anticorpos neutralizantes, o que motivou formulações sem as proteínas complexantes.
+
+No Brasil, circulam várias toxinas do tipo A com registro na Anvisa, entre elas Botox, Dysport, Xeomin, Prosigne e Botulift. A orientação mais importante para o farmacêutico é esta: as unidades não são intercambiáveis entre marcas. Cada fabricante define a unidade pelo seu próprio ensaio biológico. Trocar cem unidades de uma por cem unidades de outra é erro de dose. Em dois mil e vinte e cinco, a Anvisa e o Ministério da Saúde emitiram alertas sobre lotes falsificados e sobre casos de botulismo iatrogênico ligados a aplicações estéticas com produto irregular. Uma toxina com dose letal de nanogramas por quilo não admite procedência duvidosa.
+=====16-alavancas|FAIXA 16 — AS ALAVANCAS DESTE CAPÍTULO|As alavancas deste capítulo=====
+Esta é a faixa de fechamento. Oito decisões de desenho percorreram o capítulo inteiro, e cada uma aparece no painel da página com a molécula que melhor a representa e um link de volta para a seção onde ela foi discutida.
+
+Alavanca um: o metila beta e o carbamato, no betanecol. O metila comprou seletividade muscarínica. O carbamato comprou estabilidade. E a lição clínica: a seletividade é entre receptores, não entre órgãos. O betanecol esvazia a bexiga, mas fecha o brônquio.
+
+Alavanca dois: trocar o amônio quaternário por uma amina protonável, como na pilocarpina. A fração neutra traz absorção oral e distribuição pelo corpo. A pilocarpina causa sudorese. E a fisostigmina, pelo mesmo motivo, é a única que trata o delirium anticolinérgico.
+
+Alavanca três: um carbamato transferível à serina, como na neostigmina. A carbamoil-enzima dura minutos. A inibição é pseudoirreversível, e o excesso leva à crise colinérgica.
+
+Alavanca quatro: dois sítios ligados por um espaçador de comprimento exato, como na donepezila. O triptofano do fundo e o triptofano da entrada ao mesmo tempo. Afinidade nanomolar, seletividade sobre a butirilcolinesterase, e uma meia-vida que faz os efeitos adversos demorarem a sair.
+
+Alavanca cinco: um fósforo no lugar do carbono, como no paraoxon. A fosforil-enzima é estável, envelhece, e deixa de ser reativável. Por isso a oxima tem prazo.
+
+Alavanca seis: um epóxido, na escopolamina. Ele baixa o pê Ká de nove vírgula oito para sete vírgula seis, a fração neutra aumenta cerca de cem vezes, e a molécula entra no cérebro. Um átomo de oxigênio, um perfil clínico inteiro.
+
+Alavanca sete: a carga permanente como filtro, no tróspio. Bloqueia a periferia e deixa o cérebro intacto. É a base da combinação com a xanomelina para esquizofrenia.
+
+Alavanca oito: dois cátions a uma distância fixa, mais ésteres lábeis, como no suxametônio. A distância decide o receptor, gânglio ou placa motora. O éster, ou a eliminação de Hofmann, decide a duração.
+
+Se você reler as oito, vai perceber que são só três tipos de decisão. Onde fica a carga e se ela é permanente. O que fica preso na serina da enzima. E a que distância estão os grupos que o receptor reconhece. Quase todo fármaco colinérgico, e quase todo efeito adverso deles, sai de uma dessas três decisões.
+
+A página termina com uma pergunta de integração e com dez casos clínicos. Tente responder antes de abrir as respostas. Se errar algum, o link ao lado de cada alavanca leva de volta ao argumento completo.

@@ -1,0 +1,33 @@
+FAIXA 11 — ORGANOFOSFORADOS E ANTÍDOTOS: INIBIÇÃO IRREVERSÍVEL
+Seção da página: Organofosforados e antídotos: inibição irreversível
+Duração estimada: cerca de 5 minutos (715 palavras, a 150 palavras por minuto)
+Arquivo de saída: audio/cap1/faixa-11.mp3 (mono, 48 kbps)
+
+[TEXTO PARA O SINTETIZADOR — começa aqui]
+
+Esta faixa trata dos organofosforados: inseticidas, alguns fármacos de uso restrito e, no extremo, armas químicas. E trata do antídoto desenhado racionalmente para eles.
+
+O mecanismo é o mesmo que você já conhece, com uma troca de átomo. A serina duzentos e três ataca agora um fósforo, e não um carbono. A geometria do ataque é parecida. Mas o que fica preso na serina é um grupo fosforila, e a fosforil-enzima é extraordinariamente resistente à hidrólise. A inibição dura horas, dias, ou é permanente.
+
+O problema de saúde pública é enorme. Eddleston e colaboradores, numa revisão publicada no Lancet em dois mil e oito, estimaram que a autointoxicação por organofosforados mata cerca de duzentas mil pessoas por ano, sobretudo em regiões rurais de países em desenvolvimento. O quadro é de crise colinérgica completa: efeitos muscarínicos, como secreção brônquica, broncoespasmo, bradicardia, miose e diarreia; efeitos nicotínicos, como fasciculação e paralisia; e efeitos centrais, como convulsão e depressão respiratória.
+
+O painel de estrutura e atividade da página mostra seis organofosforados. Repare no grupo de saída, a ligação do fósforo que se rompe quando ele é transferido para a serina. E repare no átomo ligado ao fósforo por dupla ligação. Quando é enxofre, os chamados tionofosfatos, como o malation e o paration, quase não inibem a enzima. Eles precisam ser convertidos em oxon, com oxigênio no lugar do enxofre, por uma reação de dessulfuração oxidativa catalisada por enzimas CYP.
+
+E aqui aparece uma das lições mais bonitas de seletividade entre espécies. O malation tem dois ésteres carboxílicos que não participam da inibição. No mamífero, carboxilesterases hidrolisam esses ésteres rapidamente, e o malation é inativado antes de virar oxon. O inseto tem pouca carboxilesterase, e no inseto o malation vira malaoxon e mata. O paration não tem esse fusível, e por isso é muito mais tóxico para mamíferos. Um grupo funcional inerte no alvo, mas lábil a uma enzima de mamífero, criou a seletividade.
+
+Agora o conceito mais importante para o tratamento: o envelhecimento. Depois da fosforilação, a enzima pode perder um dos grupos alquila ligados ao fósforo. O que sobra é um fosfato com carga negativa, estabilizado por uma ponte salina com a histidina quatrocentos e quarenta e sete protonada. Esse ânion repele qualquer nucleófilo. A enzima envelhecida não pode mais ser reativada. O tempo de envelhecimento vai de minutos a dias, conforme o composto. Com alguns agentes militares, é de minutos.
+
+O antídoto. O tratamento combina atropina, que bloqueia os efeitos muscarínicos, suporte ventilatório e, quando indicado, um reativador, a pralidoxima.
+
+A pralidoxima é um dos primeiros exemplos de fármaco desenhado a partir do mecanismo. Nos anos cinquenta, Irwin Wilson, da Universidade de Columbia, raciocinou assim: se eu ancorar um nucleófilo mais forte que a água no subsítio da colina, ele poderá atacar o fósforo e liberar a serina. O trabalho com Ginsburg saiu na Biochimica et Biophysica Acta em mil novecentos e cinquenta e cinco. A molécula tem duas peças. Um piridínio quaternário, que é o gancho no subsítio aniônico, junto ao triptofano oitenta e seis. E uma oxima, cujo ânion é um nucleófilo potente, posicionada a poucos angstroms do fósforo. A oxima ataca, forma a fosforil-oxima, que se desprende, e a serina volta a funcionar.
+
+Mas a mesma carga permanente que ancora a pralidoxima impede que ela atravesse a barreira hematoencefálica. Ela reativa a enzima da placa motora, não a do cérebro. E só funciona antes do envelhecimento. Por isso tem prazo.
+
+No Brasil, há uma confusão química com consequência clínica. O chumbinho vendido ilegalmente como raticida era, na maioria das apreensões, aldicarbe. O aldicarbe é um carbamato, não um organofosforado. O grupo transferido à serina é um N-metilcarbamato, o mesmo da fisostigmina. A Anvisa retirou o aldicarbe do mercado em dois mil e doze, mas a venda clandestina continua. A diferença importa no pronto-socorro. A carbamoil-enzima se regenera sozinha em horas. A fosforil-enzima não. Por isso a oxima é discutível na intoxicação por carbamato e é indicada cedo na intoxicação por organofosforado. A pralidoxima existe no Brasil como Contrathion, injetável de uso hospitalar. E as diretrizes brasileiras para intoxicação por agrotóxicos orientam atropinização precoce e suporte ventilatório como base. Para o farmacêutico hospitalar, a pergunta prática é de estoque: atropina em quantidade, porque as doses chegam a dezenas de miligramas, e oxima à mão.
+
+[TEXTO PARA O SINTETIZADOR — termina aqui]
+
+REFERÊNCIAS CITADAS NESTA FAIXA
+Eddleston M et al. Management of acute organophosphorus pesticide poisoning. Lancet 2008;371:597-607. https://doi.org/10.1016/S0140-6736(07)61202-1
+Wilson IB, Ginsburg S. A powerful reactivator of alkylphosphate-inhibited acetylcholinesterase. Biochim Biophys Acta 1955;18:168-170. https://doi.org/10.1016/0006-3002(55)90040-8
+(Os DOIs foram resolvidos e conferidos (autores, revista, ano, volume e páginas). Os artigos NÃO foram lidos na íntegra: as afirmações da faixa se apoiam no resumo e no texto do capítulo.)

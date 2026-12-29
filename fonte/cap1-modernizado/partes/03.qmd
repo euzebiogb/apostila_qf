@@ -1,0 +1,271 @@
+## REA 1 — agonistas a partir da acetilcolina {#sec-rea-agonistas}
+
+<div class="faixa" data-faixa="06" data-min="4" data-dir="audio/cap1/"></div>
+
+::: {.sar}
+**Regras de REA dos agonistas (a partir da ACh).**
+
+1. **Nitrogênio catiônico** — de preferência amônio quaternário. Trocar N⁺ por P⁺, S⁺ ou As⁺ derruba
+   a potência (perde‑se a geometria e a densidade de carga ideais para a gaiola aromática).
+2. **Três metilas no N** — etil ou maior: perda rápida de atividade (gaiola aromática estreita). Uma
+   única etila já reduz a eficácia.
+3. **Ponte de dois carbonos** entre N⁺ e o oxigênio do éster.
+4. **Aceptor de ligação de H** (éster ou éter) — dialoga com a Asn6.52.
+5. **"Regra dos cinco" de Ing** — no máximo cinco átomos entre o N e o hidrogênio terminal da cadeia.
+   Cadeias maiores perdem atividade agonista e tendem ao antagonismo.
+:::
+
+![Resumo original das regras de REA dos agonistas colinérgicos. O painel interativo logo abaixo testa cada regra numa molécula real.](img/rea_ago.png){#fig-rea-ago width="75%"}
+
+```{python}
+#| label: fig-ach-3d
+#| fig-cap: "Conformação de baixa energia da acetilcolina (ETKDG + MMFF94) com a distância N⁺···O do éster. A distância N⁺–O (≈3 a 4,5 Å, conforme a conformação) é o eixo do farmacóforo colinérgico; a molécula é flexível e pode adotar conformações distintas em receptores muscarínicos e nicotínicos."
+#| echo: false
+ligante3d(ACH, medir=[("[N+]", "[OX2]")])
+```
+
+### Por que a ACh é tão instável: participação do grupo vizinho
+
+Em solução, a ACh adota preferencialmente a conformação *gauche* em torno de O–C–C–N, que aproxima o
+N⁺ do oxigênio carbonílico. O cátion retira densidade eletrônica da carbonila, tornando o carbono
+carbonílico mais eletrofílico e acelerando o ataque da água — a **assistência anquimérica**
+(participação de grupo vizinho).
+
+![Assistência anquimérica na hidrólise da acetilcolina: o N⁺ vizinho polariza a carbonila e a deixa mais exposta ao ataque da água.](img/ach_pol.png){#fig-ach-pol width="45%"}
+
+### As três soluções: metacolina, carbacol e betanecol
+
+Duas estratégias resolvem a instabilidade — uma **estérica** (β‑metil que bloqueia o ataque
+nucleofílico) e outra **eletrônica** (trocar o CH₃ acílico por NH₂, transformando o éster em
+carbamato, cujo par de elétrons do N doa densidade à carbonila por ressonância). O painel mostra as
+três moléculas que saíram dessas duas ideias, com o que mudou em verde.
+
+```{python}
+#| label: fig-rea-esteres
+#| fig-cap: "REA dos ésteres de colina. Em verde, o que mudou em relação à acetilcolina. O β‑metil compra seletividade muscarínica; o carbamato compra estabilidade; o betanecol soma as duas."
+#| echo: false
+rea([
+ {"nome": "acetilcolina", "smiles": ACH,
+  "muda": "protótipo: éster acético de colina",
+  "efeito": "agonista pleno M e N; meia-vida de segundos no plasma",
+  "adverso": "inútil como fármaco: não é seletiva, não é absorvida, não dura"},
+ {"nome": "metacolina", "smiles": C["metacolina"],
+  "muda": "**β-metil** no carbono vizinho ao oxigênio",
+  "efeito": "~3× mais estável; perde quase toda a atividade **nicotínica** — o sítio N não acomoda o metil. O (S) é o eutômero",
+  "adverso": "broncoconstrição intensa: é exatamente para isso que se usa (teste de broncoprovocação)"},
+ {"nome": "carbacol", "smiles": C["carbacol"],
+  "muda": "**NH₂ no lugar do CH₃** acílico: o éster vira carbamato",
+  "efeito": "resiste a esterases e à hidrólise ácida; continua ativo em M **e** N",
+  "adverso": "sem seletividade: hoje só uso tópico ocular (miose intraoperatória)"},
+ {"nome": "betanecol", "smiles": C["betanecol"],
+  "muda": "**β-metil + carbamato**: as duas soluções na mesma molécula",
+  "efeito": "estável, oral e muscarínico-seletivo; quaternário, não entra no SNC",
+  "adverso": "seletivo entre receptores, não entre órgãos: broncoespasmo e bradicardia (ver abaixo)"},
+], referencia=ACH)
+```
+
+A matriz abaixo deixa você ligar e desligar as duas modificações e ver o efeito nas três
+propriedades ao mesmo tempo.
+
+```{python}
+#| label: fig-matriz-agonistas
+#| fig-cap: "Matriz de REA interativa dos ésteres de colina. Átomos em verde = modificação em relação à acetilcolina. Barras em escala qualitativa (comparação relativa, não valores experimentais)."
+#| echo: false
+matriz_sar(
+    ["β‑metil (escudo estérico)", "carbamato (NH₂ no lugar do CH₃ acílico)"],
+    {
+        "00": dict(nome="Acetilcolina", smiles=ACH,
+                   barras=[("estabilidade à hidrólise", 5), ("atividade muscarínica", 100), ("atividade nicotínica", 100)],
+                   texto="Referência: potente nos dois receptores e destruída em segundos."),
+        "10": dict(nome="Metacolina", smiles=C["metacolina"],
+                   barras=[("estabilidade à hidrólise", 20), ("atividade muscarínica", 95), ("atividade nicotínica", 5)],
+                   texto="O β‑metil dificulta a aproximação da água e da AChE (~3× mais estável) e, de bônus, "
+                         "abole quase toda a atividade nicotínica: o sítio nicotínico não acomoda o metil extra. "
+                         "O enantiômero (S) é o eutômero muscarínico. Uso atual: teste de broncoprovocação."),
+        "01": dict(nome="Carbacol", smiles=C["carbacol"],
+                   barras=[("estabilidade à hidrólise", 85), ("atividade muscarínica", 100), ("atividade nicotínica", 90)],
+                   texto="O carbamato resiste à hidrólise (química e enzimática). O NH₂ é bioisóstero do CH₃ "
+                         "para o receptor, mas não para as esterases. Sem seletividade: uso tópico ocular (miose)."),
+        "11": dict(nome="Betanecol", smiles=C["betanecol"],
+                   barras=[("estabilidade à hidrólise", 90), ("atividade muscarínica", 90), ("atividade nicotínica", 3)],
+                   texto="As duas estratégias somadas: estável e muscarínico‑seletivo. Uso: retenção urinária "
+                         "pós‑operatória e atonia vesical. Quaternário: não atravessa a BHE."),
+    },
+    referencia=ACH,
+)
+```
+
+::: {.toxico}
+**O que o betanecol ainda faz.** A seletividade muscarínica do betanecol é **entre receptores** (M
+vs N), não **entre órgãos**. Ele contrai o detrusor (M₃), mas também a musculatura brônquica (M₃) e
+reduz a frequência cardíaca (M₂). Por isso é **contraindicado em asma, bradicardia e obstrução
+mecânica** urinária ou intestinal: a mesma farmacologia que esvazia a bexiga fecha os brônquios. Ser
+amônio quaternário, por outro lado, é uma vantagem de segurança: não há efeitos centrais.
+:::
+
+```{python}
+#| label: tbl-rea-agonistas
+#| echo: false
+rea_tabela([
+ ("β-metil (metacolina)", "Bloqueia o ataque estérico; abole a atividade nicotínica", "Seletividade M; usada só como broncoprovocador"),
+ ("CH₃ → NH₂: éster vira carbamato (carbacol)", "Carbonila menos eletrofílica: resiste a esterases", "Duração longa, mas sem seletividade M/N"),
+ ("As duas juntas (betanecol)", "Estável e muscarínico-seletivo; quaternário", "Esvazia a bexiga e fecha o brônquio: contraindicado em asma"),
+])
+```
+
+::: {.brasil}
+**O betanecol que o farmacêutico dispensa.** O cloridrato de betanecol chega ao balcão como
+**Liberan** (Apsen), em comprimidos, indicado para retenção urinária não obstrutiva e atonia
+vesical. Na hora da dispensação, as perguntas que importam saem da própria estrutura: *o paciente
+tem asma ou DPOC? Bradicardia? Úlcera? A retenção tem causa obstrutiva (hiperplasia prostática)?*
+Qualquer "sim" é contraindicação — não porque a molécula seja pouco seletiva entre receptores, mas
+porque o M₃ do brônquio é o mesmo M₃ da bexiga.
+
+A **metacolina**, por sua vez, não é dispensada: é um reagente de laboratório de função pulmonar,
+inalado em concentrações crescentes no teste de broncoprovocação para diagnóstico de asma.
+:::
+
+::: {.quiz data-resposta="4"}
+Um análogo da ACh tem o CH₃ acílico trocado por NH₂ **e** um metil no carbono β. Qual o perfil
+esperado?
+
+- Instável e não seletivo
+- Estável, mas ativo nos dois receptores
+- Instável, mas muscarínico‑seletivo
+- Estável e muscarínico‑seletivo
+
+::: {.quiz-exp}
+É o **betanecol**: o carbamato dá estabilidade eletrônica e o β‑metil dá seletividade muscarínica (e
+alguma proteção estérica). Teste na matriz acima ligando os dois interruptores.
+:::
+:::
+
+## Agonistas não clássicos e agonistas parciais nicotínicos {#sec-nao-classicos}
+
+<div class="faixa" data-faixa="07" data-min="4" data-dir="audio/cap1/"></div>
+
+::: {.historia}
+**Pilocarpina, o jaborandi e o Meio‑Norte brasileiro.** A pilocarpina é o alcaloide das folhas de
+*Pilocarpus* (jaborandi; do tupi, "o que faz babar"). Usada por povos indígenas como sialagogo,
+chegou à medicina europeia nos anos 1870, levada do Brasil à França, e logo foi adotada no
+tratamento do glaucoma. A principal fonte mundial é *Pilocarpus microphyllus*, nativo do Maranhão,
+do Piauí e do Pará; o extrativismo intenso levou a espécie à lista de ameaçadas e impulsionou o
+cultivo e o manejo, hoje feitos majoritariamente no Brasil.
+:::
+
+A pilocarpina não tem amônio quaternário. O nitrogênio N‑3 do imidazol (pK~a~ ≈ 7) está
+parcialmente protonado em pH fisiológico e faz o papel do N⁺; o **carbonil da lactona** substitui o
+oxigênio do éster como aceptor de H. Em conformação adequada, a distância N⁺···O reproduz o
+farmacóforo da ACh (@fig-pilo-ace).
+
+```{python}
+#| label: fig-rea-nao-classicos
+#| fig-cap: "Agonistas muscarínicos sem o desenho da acetilcolina, lado a lado. Em azul, o nitrogênio catiônico; em vermelho, o aceptor de H. Mesmo sem o amônio quaternário e sem o éster, todos preservam o esqueleto mínimo: um nitrogênio catiônico a poucos átomos de um aceptor de ligação de H."
+#| echo: false
+rea([
+ {"nome": "muscarina", "smiles": C["muscarina"],
+  "muda": "o éster virou **éter cíclico (THF) + hidroxila**",
+  "efeito": "agonista M pleno, sem atividade N; não é substrato da AChE",
+  "adverso": "intoxicação por cogumelos (*Inocybe*, *Clitocybe*): síndrome muscarínica que responde à atropina"},
+ {"nome": "pilocarpina (protonada)", "smiles": "CC[C@H]1[C@@H](COC1=O)Cc1c[nH+]cn1C",
+  "muda": "**imidazol** (pK~a~ ≈ 7) no lugar do N⁺; **lactona** no lugar do éster",
+  "efeito": "agonista M (parcial em alguns tecidos); amina terciária: absorvida e distribuída",
+  "adverso": "sudorese intensa por via oral; no olho, miopia acomodativa e cefaleia frontal"},
+ {"nome": "cevimelina (protonada)", "smiles": C["cevimelina"],
+  "muda": "**quinuclidina** rígida + **oxatiolano** espiro como aceptor",
+  "efeito": "agonista com preferência relativa M₁/M₃; meia-vida mais longa que a pilocarpina",
+  "adverso": "ainda é agonista muscarínico: sudorese e náusea continuam possíveis"},
+], papeis={"cation": "[#7+]", "aceptor": ["[OX1]=[CX3]", "[OX2;R]", "[OX2H]", "[SX2;R]"]},
+   largura=300, altura=250)
+```
+
+![Comparação espacial da pilocarpina e da acetilcolina: sobreposição do nitrogênio catiônico e do aceptor de H.](img/pilo_ace.jpg){#fig-pilo-ace width="70%"}
+
+No glaucoma de ângulo aberto, a ativação de M₃ no músculo ciliar traciona o esporão escleral e abre
+a malha trabecular, aumentando a drenagem do humor aquoso; no de ângulo fechado, a miose afasta a
+íris do ângulo. Por via oral, a pilocarpina (e a cevimelina, agonista M₁/M₃) trata a xerostomia da
+síndrome de Sjögren e pós‑radioterapia.
+
+::: {.callout-warning title="Exercício de REA: cevimelina, muscarina e nicotina" icon=false}
+A cevimelina (Evoxac®) é usada como cloridrato. (1) Localize na @fig-rea-nao-classicos sua forma
+protonada. (2) Aplique, ponto a ponto, as cinco regras de REA dos agonistas
+([rever as regras](#sec-rea-agonistas)): quais ela cumpre e quais "contorna"? (3) Repita a análise
+para a muscarina e a nicotina (@fig-alcaloides). Dica: procure o N catiônico, o aceptor de H e conte
+os átomos entre eles.
+:::
+
+::: {.toxico}
+**Pilocarpina: uma amina terciária que circula.** Por ser parcialmente neutra, a pilocarpina oral é
+bem absorvida e **distribui‑se sistemicamente**: sudorese é o efeito adverso mais frequente,
+seguida de náuseas, rinite e, raramente, bradicardia e broncoespasmo. No olho, a contração do
+músculo ciliar causa miopia acomodativa e cefaleia frontal. É o contraponto exato do betanecol
+quaternário.
+:::
+
+::: {.brasil}
+**Do Piauí para o mundo, e de volta ao colírio.** O jaborandi é uma das poucas matérias‑primas de
+fármaco de uso global com cadeia produtiva brasileira: a pilocarpina é extraída industrialmente no
+Piauí, a partir de folhas de *P. microphyllus* manejadas e cultivadas no Meio‑Norte. No balcão, ela
+aparece sobretudo como **colírio de cloridrato de pilocarpina** (1 % a 4 %) para glaucoma e para
+reversão de midríase. Ao dispensar, oriente que a visão noturna piora (a miose fixa reduz a entrada
+de luz) e que a cefaleia frontal nas primeiras semanas é esperada.
+:::
+
+### Agonistas parciais nicotínicos: citisina e vareniclina
+
+::: {.historia}
+**Do laburno ao Champix.** A **citisina**, alcaloide de *Laburnum anagyroides* (durante a Segunda
+Guerra, suas folhas chegaram a ser fumadas como substituto do tabaco), é vendida na Bulgária desde
+1964 como Tabex® para cessação do tabagismo. Na Pfizer, nos anos 1990, a equipe de Jotham Coe usou a
+citisina como protótipo e chegou à **vareniclina** (aprovada em 2006), com maior afinidade por
+α4β2 e melhor farmacocinética (Coe *et al.*, *J Med Chem* 2005).
+:::
+
+Um **agonista parcial** ocupa o receptor e produz uma resposta submáxima: alivia a abstinência
+(componente agonista) e impede que a nicotina do cigarro produza o pico dopaminérgico pleno
+(componente antagonista). Estruturalmente, ambas mantêm o par **amina secundária protonada + aceptor
+de H aromático** a uma distância semelhante à da nicotina — o farmacóforo nicotínico.
+
+```{python}
+#| label: fig-rea-nicotinicos
+#| fig-cap: "REA dos agonistas nicotínicos, da nicotina à vareniclina. Em azul, a amina que fica protonada; em vermelho, o aceptor de H que fala com a cadeia principal do TrpB. A citisina e a vareniclina trocam a pirrolidina flexível por uma amina secundária presa num biciclo: menos conformações, mais afinidade por α4β2."
+#| echo: false
+rea([
+ {"nome": "nicotina", "smiles": C["nicotina"],
+  "muda": "protótipo: pirrolidina N-metilada + piridina",
+  "efeito": "agonista pleno α4β2 de alta afinidade (cátion–π forte com TrpB)",
+  "adverso": "pico dopaminérgico a cada tragada: dependência"},
+ {"nome": "citisina", "smiles": C["citisina"],
+  "muda": "**amina secundária em biciclo rígido** + **piridona** como aceptor",
+  "efeito": "agonista **parcial** α4β2: alivia a abstinência e reduz o reforço",
+  "adverso": "náusea e distúrbios do sono; barata, mas pouco registrada fora do Leste Europeu"},
+ {"nome": "vareniclina", "smiles": C["vareniclina"],
+  "muda": "biciclo derivado da citisina fundido a uma **pirazina** (benzazepina com ponte)",
+  "efeito": "agonista parcial α4β2 de afinidade sub-nanomolar; agonista pleno α7 e 5-HT₃",
+  "adverso": "náusea em ~25 % (5-HT₃ e nicotínicos da área postrema); sonhos vívidos"},
+], papeis={"cation": "[NX3;H1,H0;!$(N-C=O);!$(N=*);!$(n)]", "aceptor": ["[nX2]", "[OX1]=[#6]"]},
+   largura=300, altura=240)
+```
+
+![A figura original: citisina e vareniclina. A similaridade com a nicotina é evidente.](img/nic_vare.png){#fig-nic-vare width="65%"}
+
+::: {.toxico}
+**Vareniclina: o que o 5‑HT₃ e o α7 cobram.** O efeito adverso mais comum é a **náusea** (cerca de
+um quarto dos pacientes no ensaio EAGLES), coerente com a ativação de receptores nicotínicos e
+também do receptor 5‑HT₃ — a vareniclina é agonista 5‑HT₃ — na via do vômito. A vareniclina é também
+**agonista pleno de α7**, o que contribui para sonhos vívidos e insônia. Um alerta de eventos
+neuropsiquiátricos graves (*boxed warning*) existiu entre 2009 e 2016, removido depois que o grande
+ensaio EAGLES (Anthenelli *et al.*, *Lancet* 2016, 8 144 participantes) não mostrou excesso de risco
+em relação ao placebo ou ao adesivo de nicotina.
+:::
+
+::: {.brasil}
+**O que aconteceu com o Champix.** Em 2021 a Pfizer interrompeu a distribuição do **Champix**
+(vareniclina) no Brasil e no mundo depois de detectar a nitrosamina **N‑nitroso‑vareniclina**
+acima do limite aceitável em lotes do comprimido. É um caso de química farmacêutica na prática: a
+amina secundária da vareniclina — a mesma que faz a cátion–π com o TrpB — é exatamente o grupo que,
+diante de nitrito residual de excipientes, forma a nitrosamina. Desde então, no tratamento do
+tabagismo pelo SUS, o paciente recebe sobretudo **terapia de reposição de nicotina** (adesivo,
+goma, pastilha) e **bupropiona**; vale conferir a disponibilidade de vareniclina genérica antes de
+orientar.
+:::

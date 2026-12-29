@@ -1,0 +1,384 @@
+## Organofosforados e antídotos: inibição irreversível {#sec-organofosforados}
+
+<div class="faixa" data-faixa="11" data-min="5" data-dir="audio/cap1/"></div>
+
+Os organofosforados **fosforilam** a Ser203 de modo análogo à acetilação pelo substrato, mas a
+fosforil‑enzima é extraordinariamente resistente à hidrólise. São usados como **inseticidas** e, em
+uso clínico restrito, como o ecotiofato no glaucoma; os mais potentes são **armas químicas**. A
+intoxicação (acidental, ocupacional ou intencional) por inseticidas é um importante problema de
+saúde pública no Brasil e no mundo — a autointoxicação por organofosforados mata cerca de 200 mil
+pessoas por ano, sobretudo em regiões rurais de países em desenvolvimento (Eddleston *et al.*,
+*Lancet* 2008). O quadro é de **crise colinérgica**, com efeitos muscarínicos, nicotínicos e
+centrais.
+
+![Os organofosforados, no desenho original.](img/orgfos.jpg){#fig-org-fos width="75%"}
+
+```{python}
+#| label: fig-rea-op
+#| fig-cap: "REA dos organofosforados. Em laranja, a ligação P–X que se rompe quando o fósforo é transferido à serina (o grupo de saída); em vermelho, o P=S ou P=O. Os tionofosfatos (P=S) quase não inibem a AChE: precisam virar oxon (P=O) no fígado do inseto ou do mamífero."
+#| echo: false
+rea([
+ {"nome": "paration", "smiles": C["paration"],
+  "muda": "tionofosfato: **P=S** + grupo de saída p-nitrofenóxi",
+  "efeito": "pró-inseticida: a CYP faz a dessulfuração oxidativa a paraoxon",
+  "adverso": "sem 'fusível' de detoxificação em mamíferos: altíssima toxicidade, proibido em muitos países"},
+ {"nome": "paraoxon", "smiles": C["paraoxon"],
+  "muda": "**P=O**: o oxon ativo",
+  "efeito": "fosforila a Ser203 em minutos; o p-nitrofenol é o grupo de saída",
+  "adverso": "é a espécie que de fato intoxica, formada dentro do organismo"},
+ {"nome": "malation", "smiles": C["malation"],
+  "muda": "P=S + **dois ésteres etílicos** carboxílicos",
+  "efeito": "em mamíferos, as carboxilesterases hidrolisam os ésteres antes da bioativação",
+  "adverso": "seletividade por espécie: insetos têm pouca carboxilesterase. Malation impuro (isomalation) perde o fusível"},
+ {"nome": "malaoxon", "smiles": C["malaoxon"],
+  "muda": "o oxon do malation (**P=O**)",
+  "efeito": "inibidor potente da AChE — o que se forma quando a detoxificação falha",
+  "adverso": "intoxicação grave em exposição maciça ou ingestão"},
+ {"nome": "clorpirifós", "smiles": C["clorpirifós"],
+  "muda": "dietil tionofosfato com **tricloropiridinol** como grupo de saída",
+  "efeito": "pró-inseticida lipofílico; o oxon envelhece lentamente (horas a dias)",
+  "adverso": "neurotoxicidade do desenvolvimento: banido em vários países; janela longa para a oxima"},
+ {"nome": "sarin", "smiles": C["sarin"],
+  "muda": "**P–F** (fluoreto como grupo de saída) e P–CH₃",
+  "efeito": "fosforila diretamente, sem bioativação; volátil",
+  "adverso": "arma química; a enzima fosforilada envelhece em poucas horas"},
+], papeis={"labil": ["[P]-[F]", "[P]-[OX2]-c", "[P]-[SX2]", "[P]-[OX2]-[c,n]"], "aceptor": ["[P]=[S]", "[P]=[O]"]},
+   por_linha=3, largura=290, altura=230)
+```
+
+![Fosforilação da serina catalítica: a mesma geometria de ataque da acetilação, com o fósforo no lugar do carbono.](img/phos_mec.png){#fig-org-mec width="70%"}
+
+::: {.atomico}
+**Envelhecimento (*aging*): por que o antídoto tem prazo.** Após a fosforilação, a enzima pode
+perder um dos grupos alquila ligados ao fósforo. O resultado é um fosfato **aniônico** (P–O⁻),
+estabilizado por uma ponte salina com a His447 protonada no sítio ativo. Esse ânion repele
+nucleófilos: a enzima "envelhecida" não pode mais ser reativada por oximas. O tempo de envelhecimento
+varia de minutos a dias conforme o composto — por isso o reativador deve ser dado o mais cedo
+possível.
+:::
+
+**Seletividade dos inseticidas tionofosfatos.** Malation e paration têm P=S, que inibe pouco a AChE.
+A forma ativa é o **oxon** (P=O), gerado por CYP (dessulfuração oxidativa). Em mamíferos, o malation
+é rapidamente detoxificado por **carboxilesterases** (que hidrolisam seus ésteres carboxílicos)
+antes de ser bioativado; insetos têm pouca carboxilesterase. O paration não tem esse "fusível" e é
+muito mais tóxico para mamíferos. É um exemplo didático de como um **grupo funcional inerte no
+alvo**, mas lábil a uma enzima de mamífero, cria seletividade entre espécies (@fig-mala).
+
+![Metabolismo diferencial de malation e paration em insetos e mamíferos.](img/mala.png){#fig-mala width="75%"}
+
+### Antídotos: atropina + oxima
+
+O tratamento combina **atropina** (bloqueia os efeitos muscarínicos — secreções brônquicas,
+broncoespasmo, bradicardia), suporte ventilatório e, quando indicado, um **reativador**, a
+**pralidoxima** (2‑PAM).
+
+::: {.sar}
+**Desenho racional da pralidoxima.** Na década de 1950, Irwin Wilson (Universidade de Columbia)
+raciocinou que um nucleófilo mais forte que a água, **ancorado** no subsítio aniônico, poderia atacar
+o fósforo e liberar a serina (Wilson e Ginsburg, *Biochim Biophys Acta* 1955). O resultado foi a
+pralidoxima, um dos primeiros exemplos de desenho de fármaco baseado em mecanismo:
+
+* **piridínio quaternário** → "gancho" no subsítio aniônico (Trp86), que posiciona a molécula;
+* **oxima (C=N–OH)**, cujo oxima‑ânion é um nucleófilo α‑efeito, a ~3–4 Å do fósforo → ataca o P e
+  forma a fosforil‑oxima, que se desprende.
+
+A mesma carga permanente que a ancora a impede de cruzar a BHE: a pralidoxima reativa a enzima
+**periférica** (a placa motora), não a central.
+:::
+
+```{python}
+#| label: fig-pralidoxima
+#| fig-cap: "Pralidoxima: em azul, o piridínio quaternário que ancora no subsítio aniônico; em laranja, a oxima que ataca o fósforo. Os dois grupos estão a dois átomos de distância — o mesmo compasso N⁺···grupo reativo da acetilcolina."
+#| echo: false
+estrutura2d(C["pralidoxima"], "pralidoxima (2-PAM)",
+            papeis={"cation": "[n+]", "labil": "[CX3]=[NX2][OX2H]"})
+```
+
+![Reativação da AChE fosforilada pela pralidoxima.](img/prali.png){#fig-prali width="70%"}
+
+![Autoinjetores de atropina e pralidoxima, de uso militar.](img/treat_nerve.jpg){#fig-nerve-inj width="50%"}
+
+::: {.brasil}
+**Chumbinho, agrotóxicos e o antídoto que o hospital precisa ter.** O "chumbinho" vendido
+ilegalmente como raticida era, na maioria das apreensões, **aldicarbe** — um **carbamato**
+inseticida, não um organofosforado. A Anvisa retirou o aldicarbe do mercado brasileiro em 2012, mas
+a venda clandestina continua, e outros carbamatos e organofosforados ocupam o mesmo lugar.
+
+A diferença química importa no pronto‑socorro: a carbamoil‑enzima se regenera sozinha em horas, a
+fosforil‑enzima não, e por isso a **oxima é discutível no carbamato e indicada cedo no
+organofosforado**. A pralidoxima existe no Brasil como **Contrathion** (cloridrato de pralidoxima,
+injetável), de uso hospitalar, e as *Diretrizes Brasileiras para o Diagnóstico e Tratamento de
+Intoxicações por Agrotóxicos* (Ministério da Saúde/Conitec) orientam atropinização precoce e
+suporte ventilatório como base. Para o farmacêutico hospitalar, a pergunta prática é de estoque:
+atropina em quantidade (as doses de atropinização chegam a dezenas de miligramas) e oxima à mão.
+:::
+
+```{python}
+#| label: fig-aldicarbe
+#| fig-cap: "Aldicarbe, o 'chumbinho': em laranja, o N‑metilcarbamato que é transferido à serina — o mesmo grupo da fisostigmina. O grupo de saída é uma oxima, e não um fenol; o resto é uma cadeia tioéter lipofílica que atravessa a pele e o intestino com facilidade."
+#| echo: false
+estrutura2d(C["aldicarbe"], "aldicarbe", papeis={"labil": "[NX3][CX3](=O)[OX2]"})
+```
+
+::: {.quiz data-resposta="3"}
+Por que a pralidoxima administrada tardiamente pode não reativar a AChE inibida por um
+organofosforado?
+
+- Porque a pralidoxima é hidrolisada pela BuChE
+- Porque a atropina compete com ela pelo sítio ativo
+- Porque a enzima fosforilada "envelhece": a perda de um grupo alquila forma um fosfato aniônico que repele o nucleófilo
+- Porque a oxima só funciona no SNC
+
+::: {.quiz-exp}
+O **envelhecimento** gera P–O⁻ estabilizado por interação iônica com a His447 protonada; o ânion
+resiste ao ataque nucleofílico da oxima. Além disso, a pralidoxima é quaternária e **não** atua no
+SNC.
+:::
+:::
+
+## REA 3 — antagonistas muscarínicos {#sec-antimuscarinicos}
+
+<div class="faixa" data-faixa="12" data-min="5" data-dir="audio/cap1/"></div>
+
+::: {.historia}
+**Beladona, *bella donna* e a primeira semissíntese de desenho.** *Atropa belladonna* homenageia
+Átropos, a Moira grega que cortava o fio da vida — e *bella donna* lembra o colírio de beladona que
+as damas italianas usavam para dilatar as pupilas. A atropina foi isolada em 1831 (Mein) e
+sintetizada por Ladenburg (1879), que também preparou a **homatropina**, um dos primeiros fármacos
+semissintéticos desenhados para encurtar a ação. A escopolamina (hioscina), de *Datura*,
+*Hyoscyamus* e *Scopolia*, difere apenas por um **epóxido** na ponte do tropano.
+:::
+
+![Atropina e escopolamina, no desenho original: o éster e o nitrogênio (realçados) conferem semelhança com a ACh.](img/atro_hisc.png){#fig-atr-hio width="70%"}
+
+::: {.sar}
+**REA dos antagonistas muscarínicos.**
+
+* Mantêm o **N catiônico** e o **éster** da ACh, à distância semelhante — ocupam o sítio ortostérico
+  (Asp3.32, Asn6.52).
+* Acrescentam **dois grupos volumosos em "V"** (pelo menos um aromático; frequentemente fenil +
+  cicloalquil, ou dois aromáticos) no carbono α do ácido — eles preenchem uma subcavidade
+  hidrofóbica acima do sítio e travam o receptor no estado inativo. Volume converte agonista em
+  antagonista.
+* **OH no carbono α** (ácido trópico, benzílico, glicólico) aumenta muito a afinidade por ligação de
+  H com a Asn6.52.
+* O éster é útil, mas não obrigatório (há éteres, amidas e carbamatos ativos).
+* Cadeia de 2 a 4 carbonos entre o C dos anéis e o N; dois carbonos é o ótimo mais comum.
+* **Terciário vs quaternário**: terciários entram no SNC e são bem absorvidos por via oral;
+  quaternários ficam na periferia e são mais potentes no receptor.
+:::
+
+![Requisitos estruturais dos antagonistas muscarínicos, no desenho original.](img/rea_anti_mus.png){#fig-rea-anti-mus width="75%"}
+
+O painel abaixo percorre os tropanos, a partir da atropina. Em verde, o que cada fármaco mudou.
+
+```{python}
+#| label: fig-rea-tropanos
+#| fig-cap: "REA dos antimuscarínicos tropânicos. Em verde, o que mudou em relação à atropina. Duas alavancas aparecem aqui: o epóxido, que mexe no pKa e portanto na entrada no SNC, e a quaternização do nitrogênio, que a impede."
+#| echo: false
+rea([
+ {"nome": "atropina", "smiles": C["atropina"],
+  "muda": "protótipo: tropanol esterificado com **ácido trópico**",
+  "efeito": "antagonista não seletivo M₁–M₅; pK~a~ ≈ 9,8: ~0,4 % neutra em pH 7,4",
+  "adverso": "boca seca, taquicardia, retenção urinária; em criança, febre e delirium"},
+ {"nome": "escopolamina", "smiles": C["escopolamina"],
+  "muda": "**epóxido** na ponte do tropano",
+  "efeito": "pK~a~ cai para ≈ 7,6: ~40 % neutra; entra no SNC com facilidade",
+  "adverso": "sedação, amnésia e delirium em dose terapêutica; útil na cinetose"},
+ {"nome": "homatropina", "smiles": C["homatropina"],
+  "muda": "ácido **mandélico** no lugar do trópico (perde um CH₂)",
+  "efeito": "afinidade menor e ação mais curta: midríase de horas, não de dias",
+  "adverso": "ainda terciária: efeitos sistêmicos se absorvida pela mucosa nasolacrimal"},
+ {"nome": "ipratrópio", "smiles": C["ipratrópio"],
+  "muda": "**N-isopropil** quaterniza o nitrogênio da atropina",
+  "efeito": "inalatório, não é absorvido nem cruza a BHE; broncodilatador de ação curta",
+  "adverso": "boca seca e gosto amargo; glaucoma agudo se o aerossol atinge o olho"},
+ {"nome": "tiotrópio", "smiles": C["tiotrópio"],
+  "muda": "escopina quaternária + **ácido di(2-tienil)glicólico**",
+  "efeito": "dissociação lenta do M₃ (dezenas de horas): dose única diária",
+  "adverso": "retenção urinária em homens com hiperplasia prostática; boca seca"},
+ {"nome": "butilescopolamina", "smiles": C["butilescopolamina"],
+  "muda": "**N-butil** quaterniza a escopolamina",
+  "efeito": "antiespasmódico periférico: o epóxido deixa de importar, porque o N já é carregado",
+  "adverso": "biodisponibilidade oral < 1 %; sem efeitos centrais"},
+], referencia=C["atropina"], por_linha=3, largura=300, altura=240)
+```
+
+E o "V" não é licença de desenhista: no cristal do **M₃ com tiotrópio** (Kruse *et al.*, *Nature*
+2012) os dois anéis de tiofeno abrem‑se em V sobre uma parede de resíduos apolares, enquanto a
+cabeça catiônica e a hidroxila ficam ancoradas exatamente onde a acetilcolina se ancoraria.
+
+```{python}
+#| label: fig-grupo-v
+#| fig-cap: "Mapa de interações do tiotrópio no receptor M₃ (PDB 4U15), gerado a partir do cristal. O amônio quaternário faz interação iônica com o Asp147 (3.32) e cátion–π com a Tyr529; a hidroxila do ácido doa ligação de H à Asn507 (6.52) — os mesmos três pontos de ancoragem da acetilcolina. O que a ACh não tem são os dois tiofenos, que se abrem em V sobre a cavidade hidrofóbica de Trp199, Phe239, Leu225, Ala235 e Ala238: a 'região acessória' dos esquemas clássicos, agora com nome e distância."
+#| echo: false
+mapa2d("pdbs/4U15.pdb", "0HK", smiles="C[N+]1(C)C2CC(OC(=O)C(O)(c3cccs3)c3cccs3)CC1C1OC21")
+```
+
+@@BLOCO:653-664@@
+
+::: {.atomico}
+**Seletividade cinética: o tiotrópio.** O tiotrópio tem afinidade semelhante por M₁, M₂ e M₃, mas
+**dissocia‑se muito mais lentamente do M₃** (meia‑vida de dissociação de dezenas de horas) do que do
+M₂ (Disse *et al.*, *Life Sci* 1993). A seletividade é de **tempo de residência**, não de afinidade:
+o bloqueio brônquico (M₃) persiste, enquanto o M₂ cardíaco e pré‑sináptico se libera. Os dois
+tiofenos e o OH α (ligação de H com a Asn6.52) contribuem para "trancar" o ligante sob a tampa
+extracelular formada pela alça ECL2 e pelos resíduos de tirosina — que precisam se rearranjar para o
+ligante sair.
+:::
+
+### Os não tropânicos: amidas, aminoésteres e quinuclidinas
+
+O tropano não é obrigatório. Fora dele, a REA se mantém — cátion, aceptor, dois grupos em V —, mas
+o esqueleto se abre, e cada fármaco ajusta a duração ou a distribuição para um uso clínico.
+
+```{python}
+#| label: fig-rea-nao-tropanos
+#| fig-cap: "Antimuscarínicos sem tropano, agrupados pelo uso. Em azul, o nitrogênio catiônico (permanente nos quaternários, protonável nos terciários); em vermelho, o aceptor de H que dialoga com a Asn6.52. Tropicamida e ciclopentolato são midriáticos de consultório; o glicopirrônio é broncodilatador inalado e adjuvante da neostigmina; oxibutinina e solifenacina são de bexiga; a pirenzepina, de estômago."
+#| echo: false
+rea([
+ {"nome": "tropicamida", "smiles": C["tropicamida"],
+  "muda": "**amida** terciária de ácido trópico com piridinilmetil",
+  "efeito": "midríase em 20–30 min, duração de 4–6 h",
+  "adverso": "o midriático de escolha no fundo de olho: curto e pouco cicloplégico"},
+ {"nome": "ciclopentolato", "smiles": C["ciclopentolato"],
+  "muda": "aminoéster com **ciclopentanol + fenil** no carbono α",
+  "efeito": "cicloplegia confiável por ~24 h",
+  "adverso": "em crianças pequenas, efeitos centrais (agitação, alucinação) se absorvido"},
+ {"nome": "glicopirrônio", "smiles": C["glicopirrônio"],
+  "muda": "**pirrolidínio quaternário** + ácido ciclopentil-mandélico",
+  "efeito": "periférico; inalado na DPOC, injetável com a neostigmina",
+  "adverso": "boca seca; não causa delirium pós-operatório"},
+ {"nome": "oxibutinina", "smiles": C["oxibutinina"],
+  "muda": "aminoéster de cadeia aberta, **amina terciária lipofílica**",
+  "efeito": "bexiga hiperativa; entra no SNC",
+  "adverso": "confusão e alta carga anticolinérgica no idoso ([ver](#sec-carga))"},
+ {"nome": "solifenacina", "smiles": C["solifenacina"],
+  "muda": "**carbamato** de quinuclidinol com tetra-hidroisoquinolina",
+  "efeito": "preferência M₃; meia-vida longa (dose única diária)",
+  "adverso": "constipação e boca seca; prolonga QT em dose alta"},
+ {"nome": "pirenzepina", "smiles": C["pirenzepina"],
+  "muda": "tricíclico **polar** (diazepinona) com piperazina",
+  "efeito": "preferência M₁; reduzia a secreção ácida gástrica",
+  "adverso": "histórico: substituída por bloqueadores H₂ e IBP"},
+], papeis={"cation": "[$([N+]),$([NX3;H0;!$(NC=O);!$(N-c);!$(n)])]", "aceptor": ["[OX1]=[CX3]", "[OX2H]"]},
+   por_linha=3, largura=300, altura=240)
+```
+
+![Figuras originais: homatropina, ciclopentolato e tropicamida; ipratrópio e N‑butilbrometo de escopolamina; antagonistas muscarínicos seletivos.](img/tercia_mus.png){#fig-ter-mus width="80%"}
+
+![](img/ipra_sco.png){width="70%"}
+
+![](img/ant_mus_selec.png){width="70%"}
+
+::: {.toxico}
+**Um epóxido muda o cérebro.** Atropina e escopolamina têm afinidades parecidas pelo receptor, mas
+efeitos centrais muito diferentes. O **epóxido** da escopolamina, por efeito indutivo e por
+impedir a solvatação do N, baixa o pK~a~ da amina de ≈ 9,8 para ≈ 7,6: em pH 7,4, a fração neutra
+passa de ~0,4 % para ~40 % (confira na [calculadora](#sec-carbamatos)). Resultado: a escopolamina
+atravessa a BHE com muito mais facilidade — **sedação, amnésia e delirium** em dose terapêutica, e
+por isso é o fármaco da cinetose (via vestibular central). Um único átomo de oxigênio, um perfil
+clínico inteiro. Quaternizar o nitrogênio (butilescopolamina) apaga essa diferença: com carga
+permanente, o pK~a~ deixa de existir.
+:::
+
+::: {.brasil}
+**Os antimuscarínicos mais dispensados do país.**
+
+| Produto | Fármaco | O que a estrutura explica na orientação |
+|---|---|---|
+| **Buscopan** / **Buscopan Composto** | butilbrometo de escopolamina (+ dipirona no Composto) | quaternário: quase não é absorvido por via oral e não causa sonolência; a cólica melhora mais pela via injetável |
+| **Atrovent** | brometo de ipratrópio (gotas para nebulização, aerossol) | quaternário inalado: age no brônquio; proteger os olhos na nebulização com máscara (glaucoma agudo) |
+| **Spiriva Respimat** | brometo de tiotrópio | dose única diária pela dissociação lenta do M₃ |
+| **Retemic** | cloridrato de oxibutinina | amina terciária: perguntar sobre confusão e quedas em idosos |
+| **Vesicare** | succinato de solifenacina | preferência M₃, dose única diária |
+| **Mydriacyl** | tropicamida colírio | midríase curta para exame de fundo de olho |
+
+Na rede pública, o Protocolo de DPOC do SUS (Portaria Conjunta nº 19/2021) incorporou as
+associações de antimuscarínico de longa ação com β₂‑agonista de longa ação, que incluem tiotrópio e
+umeclidínio — o mesmo raciocínio do tempo de residência no M₃, agora em política pública.
+:::
+
+## A carga como filtro: bexiga, cérebro e esquizofrenia {#sec-carga}
+
+<div class="faixa" data-faixa="13" data-min="3" data-dir="audio/cap1/"></div>
+
+Esta seção junta três problemas clínicos que parecem diferentes e têm a mesma resposta química:
+**uma carga positiva permanente impede a molécula de entrar no cérebro**. Você já viu a alavanca
+funcionando no betanecol, na neostigmina e no ipratrópio; aqui ela vira estratégia.
+
+```{python}
+#| label: fig-rea-bexiga
+#| fig-cap: "Três respostas estruturais ao mesmo problema — tratar a bexiga hiperativa sem confundir o idoso. Em azul, o nitrogênio: protonável e lipofílico na oxibutinina, permanente no tróspio, protonável na darifenacina, mas compensado pelo efluxo da glicoproteína‑P."
+#| echo: false
+rea([
+ {"nome": "oxibutinina", "smiles": C["oxibutinina"],
+  "muda": "amina terciária, logP alto",
+  "efeito": "eficaz na bexiga, mas cruza a BHE e bloqueia M₁ cortical",
+  "adverso": "confusão, déficit de memória; carga anticolinérgica associada a demência em uso prolongado"},
+ {"nome": "tróspio", "smiles": C["tróspio"],
+  "muda": "**amônio quaternário espiro** (azoniaespiro) com ácido benzílico",
+  "efeito": "carga permanente: praticamente não cruza a BHE",
+  "adverso": "alternativa racional no idoso; absorção oral baixa (tomar em jejum)"},
+ {"nome": "darifenacina", "smiles": C["darifenacina"],
+  "muda": "amina terciária com **di-hidrobenzofurano** e amida primária",
+  "efeito": "seletiva para M₃ (poupa M₁ e M₂) e substrato da glicoproteína-P",
+  "adverso": "constipação é o efeito limitante: M₃ intestinal é o mesmo M₃ da bexiga"},
+], papeis=CAT, largura=300, altura=240)
+```
+
+::: {.toxico}
+**Bexiga hiperativa no idoso.** A **oxibutinina**, amina terciária lipofílica, entra no SNC e
+bloqueia o M₁ cortical: confusão, déficit de memória e maior **carga anticolinérgica** — associada,
+num estudo de coorte prospectivo de 3 434 idosos, a maior risco de demência com o uso cumulativo
+(Gray *et al.*, *JAMA Intern Med* 2015). O **tróspio** é um amônio quaternário: praticamente não
+cruza a BHE e é a alternativa racional para idosos. A **darifenacina** é seletiva para M₃ (poupa M₁
+e M₂) e é substrato da glicoproteína‑P, que a bombeia para fora do cérebro. Três estratégias
+estruturais diferentes — carga, seletividade de subtipo e efluxo — para o mesmo problema clínico.
+:::
+
+### Fronteira atual: anular o efeito periférico com química
+
+::: {.sar}
+**Xanomelina + tróspio: um par desenhado por estrutura.** A **xanomelina**, agonista preferencial de
+M₁/M₄, mostrou efeito antipsicótico nos anos 1990, mas foi abandonada pelos efeitos colinérgicos
+periféricos (náusea, vômito, sudorese). A combinação **xanomelina–tróspio** foi testada em fase 2
+(Brannan *et al.*, *N Engl J Med* 2021) e em fase 3 (Kaul *et al.*, *Lancet* 2024), e a FDA a
+aprovou em 2024 para esquizofrenia: o tróspio, quaternário, **não entra no cérebro** e bloqueia os
+receptores muscarínicos periféricos, deixando a xanomelina agir nos M₁/M₄ centrais. É o primeiro
+antipsicótico com mecanismo não dopaminérgico direto — e um exemplo didático de como a
+farmacocinética determinada pela estrutura (carga permanente) pode ser usada como "filtro" de
+efeitos adversos.
+:::
+
+```{python}
+#| label: fig-xanomelina-trospio
+#| fig-cap: "O par da xanomelina–tróspio desenhado lado a lado. A xanomelina é uma tetra‑hidropiridina N‑metilada — a amina protonável que entra no cérebro — presa a um tiadiazol com cadeia hexiloxi. O tróspio é o oposto deliberado: um amônio quaternário que fica do lado de fora."
+#| echo: false
+rea([
+ {"nome": "xanomelina", "smiles": C["xanomelina"],
+  "muda": "agonista M₁/M₄: amina terciária lipofílica",
+  "efeito": "entra no SNC; no estriado, o M₄ freia a liberação de dopamina",
+  "adverso": "sozinha, náusea, vômito e sudorese (M₃ periférico)"},
+ {"nome": "tróspio", "smiles": C["tróspio"],
+  "muda": "antagonista M **quaternário**",
+  "efeito": "bloqueia só os receptores periféricos",
+  "adverso": "boca seca e constipação: os efeitos que sobram são os dele"},
+], papeis=CAT, largura=330, altura=250)
+```
+
+::: {.quiz data-resposta="2"}
+Na combinação xanomelina–tróspio, qual propriedade estrutural do tróspio é essencial para a
+estratégia?
+
+- Ser um agonista parcial M₄
+- Ser um amônio quaternário, que não atravessa a barreira hematoencefálica
+- Ter um epóxido que aumenta a lipofilia
+- Inibir a AChE periférica
+
+::: {.quiz-exp}
+O tróspio precisa bloquear os receptores **periféricos** (fonte dos efeitos adversos da xanomelina)
+**sem** antagonizar a xanomelina no SNC. A carga permanente do amônio quaternário garante essa
+separação.
+:::
+:::

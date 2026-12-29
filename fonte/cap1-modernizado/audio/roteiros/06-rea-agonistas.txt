@@ -1,0 +1,29 @@
+FAIXA 06 — REA 1: AGONISTAS A PARTIR DA ACETILCOLINA
+Seção da página: REA 1 — agonistas a partir da acetilcolina
+Duração estimada: cerca de 4 minutos (609 palavras, a 150 palavras por minuto)
+Arquivo de saída: audio/cap1/faixa-06.mp3 (mono, 48 kbps)
+
+[TEXTO PARA O SINTETIZADOR — começa aqui]
+
+Esta faixa é a primeira de estrutura e atividade do capítulo. A pergunta é direta: o que podemos mudar na acetilcolina, e o que acontece quando mudamos?
+
+As regras clássicas dos agonistas são cinco. Primeira: é preciso um nitrogênio catiônico, de preferência um amônio quaternário. Trocar o nitrogênio por fósforo, enxofre ou arsênio derruba a potência. Segunda: três metilas no nitrogênio. Trocar uma metila por etila já reduz a eficácia, porque a gaiola aromática do receptor é estreita. Terceira: uma ponte de dois carbonos entre o nitrogênio e o oxigênio do éster. Quarta: um aceptor de ligação de hidrogênio, o éster ou um éter, que conversa com a asparagina da hélice seis. Quinta: a chamada regra dos cinco, de Ing. No máximo cinco átomos entre o nitrogênio e o hidrogênio terminal da cadeia. Cadeias maiores perdem atividade agonista e tendem ao antagonismo. Guarde essa última regra: ela anuncia os antimuscarínicos.
+
+Agora, por que a acetilcolina é tão instável? Em solução, ela prefere uma conformação chamada gauche, em que o nitrogênio positivo fica perto do oxigênio da carbonila. O cátion puxa densidade eletrônica da carbonila, e o carbono carbonílico fica ainda mais eletrofílico, mais exposto ao ataque da água. É a chamada assistência anquimérica, ou participação do grupo vizinho. A própria carga que o receptor precisa é a carga que acelera a destruição da molécula.
+
+A química medicinal encontrou duas soluções. Uma estérica, outra eletrônica.
+
+A solução estérica é a metacolina. Um grupo metila no carbono beta, vizinho ao oxigênio. Esse metila atrapalha a aproximação da água e da enzima, e a molécula fica cerca de três vezes mais estável. Mas o ganho maior foi inesperado: a metacolina perde quase toda a atividade nicotínica. O sítio nicotínico não acomoda o metila extra. A metacolina virou um agonista muscarínico seletivo. Hoje ela é usada como reagente no teste de broncoprovocação, para diagnóstico de asma. O enantiômero S é o eutômero.
+
+A solução eletrônica é o carbacol. O grupo metila do lado ácido do éster é trocado por um grupo amino. O éster vira um carbamato. E o par de elétrons do nitrogênio do carbamato doa densidade à carbonila por ressonância. A carbonila fica menos eletrofílica, e a molécula resiste à hidrólise química e enzimática. Para o receptor, o grupo amino é um bioisóstero do metila. Para a esterase, não. Só que o carbacol continua ativo nos receptores muscarínicos e nicotínicos. É estável, mas não é seletivo. Hoje fica restrito ao uso ocular.
+
+E a terceira molécula soma as duas soluções. O betanecol tem o metila beta e o carbamato. É estável, é muscarínico seletivo, é ativo por via oral e, por ser quaternário, não entra no sistema nervoso central. É usado na retenção urinária não obstrutiva e na atonia vesical. No Brasil, é dispensado como Liberan.
+
+E agora o ponto que o farmacêutico precisa levar para o balcão. A seletividade do betanecol é entre receptores, muscarínico contra nicotínico. Não é entre órgãos. O receptor M três que contrai o detrusor da bexiga é o mesmo M três que contrai o músculo liso dos brônquios. E o M dois do coração também responde. Por isso o betanecol é contraindicado em asma, em bradicardia, em úlcera péptica e em obstrução mecânica, urinária ou intestinal. A mesma farmacologia que esvazia a bexiga fecha os brônquios.
+
+O painel de estrutura e atividade da página mostra as quatro moléculas, com o que mudou pintado de verde. E a matriz interativa logo abaixo permite ligar e desligar as duas modificações. Teste: ligue só o metila, depois só o carbamato, depois os dois, e veja o que acontece com a estabilidade e com a seletividade ao mesmo tempo.
+
+[TEXTO PARA O SINTETIZADOR — termina aqui]
+
+REFERÊNCIAS CITADAS NESTA FAIXA
+Nenhuma citação direta nesta faixa; o conteúdo segue o texto do capítulo.

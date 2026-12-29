@@ -1,0 +1,29 @@
+FAIXA 12 — REA 3: ANTAGONISTAS MUSCARÍNICOS
+Seção da página: REA 3 — antagonistas muscarínicos
+Duração estimada: cerca de 5 minutos (795 palavras, a 150 palavras por minuto)
+Arquivo de saída: audio/cap1/faixa-12.mp3 (mono, 48 kbps)
+
+[TEXTO PARA O SINTETIZADOR — começa aqui]
+
+Esta faixa trata dos antagonistas muscarínicos. E começa com uma ideia que você ouviu na faixa seis: volume transforma agonista em antagonista.
+
+Primeiro, a história. A Atropa belladonna homenageia Átropos, a Moira grega que cortava o fio da vida. E o nome bella donna lembra o colírio de beladona que as damas italianas usavam para dilatar as pupilas. A atropina foi isolada em mil oitocentos e trinta e um e sintetizada por Albert Ladenburg em mil oitocentos e setenta e nove. Ladenburg também preparou a homatropina, um dos primeiros fármacos semissintéticos desenhados para encurtar a ação. A escopolamina, também chamada hioscina, vem de plantas como Datura e Hyoscyamus, e difere da atropina por um único epóxido na ponte do tropano.
+
+As regras de estrutura e atividade. Os antagonistas mantêm o nitrogênio catiônico e o éster da acetilcolina, à distância parecida. Ocupam o mesmo sítio ortostérico, com o aspartato da hélice três e a asparagina da hélice seis. E acrescentam dois grupos volumosos em forma de V no carbono alfa do ácido, pelo menos um deles aromático. Esses grupos preenchem uma subcavidade hidrofóbica acima do sítio e travam o receptor no estado inativo. Uma hidroxila nesse carbono alfa aumenta muito a afinidade, por ligação de hidrogênio com a asparagina. O éster ajuda, mas não é obrigatório. E de novo a pergunta: o nitrogênio é terciário ou quaternário? Terciários entram no sistema nervoso central e são bem absorvidos por via oral. Quaternários ficam na periferia.
+
+O V não é licença de desenhista. Em dois mil e doze, Kruse e colaboradores publicaram na Nature o cristal do receptor M três com o tiotrópio. O mapa de interações da página foi gerado diretamente desse cristal, a estrutura quatro U quinze. O amônio quaternário faz interação iônica com o aspartato cento e quarenta e sete e cátion-pi com a tirosina quinhentos e vinte e nove. A hidroxila doa ligação de hidrogênio à asparagina quinhentos e sete. São os mesmos três pontos de ancoragem da acetilcolina. O que a acetilcolina não tem são os dois tiofenos, que se abrem em V sobre uma parede de resíduos apolares, com triptofano, fenilalanina, leucina e alaninas. A região acessória dos esquemas clássicos, agora com nome e distância.
+
+E o tiotrópio ensina uma forma de seletividade que não aparece numa tabela de afinidades. Ele tem afinidade parecida por M um, M dois e M três. Mas se dissocia muito mais devagar do M três do que do M dois, como mostraram Disse e colaboradores na Life Sciences em mil novecentos e noventa e três. A meia-vida de dissociação do M três é de dezenas de horas. É seletividade de tempo de residência. O bloqueio brônquico persiste, enquanto o M dois do coração se libera. Daí a dose única diária.
+
+Agora, o efeito adverso que um único átomo explica. Atropina e escopolamina têm afinidades parecidas pelo receptor, mas efeitos centrais muito diferentes. O epóxido da escopolamina, por efeito indutivo e por dificultar a solvatação do nitrogênio, baixa o pê Ká da amina de cerca de nove vírgula oito para cerca de sete vírgula seis. Em pê agá sete vírgula quatro, a fração neutra passa de menos de meio por cento para perto de quarenta por cento. A escopolamina atravessa a barreira hematoencefálica com muito mais facilidade. Em dose terapêutica, causa sedação, amnésia e delirium. Por isso ela é o fármaco da cinetose, que age na via vestibular central. Um átomo de oxigênio, um perfil clínico inteiro. E quaternizar o nitrogênio, como na butilescopolamina, apaga essa diferença: com carga permanente, o pê Ká deixa de existir.
+
+O tropano não é obrigatório. Fora dele, as regras se mantêm, cátion, aceptor e dois grupos em V, mas o esqueleto se abre. Tropicamida e ciclopentolato são midriáticos de consultório. O glicopirrônio é quaternário, usado como broncodilatador inalado e como adjuvante da neostigmina. Oxibutinina e solifenacina são de bexiga. A pirenzepina, de estômago.
+
+No Brasil, estes são os antimuscarínicos mais dispensados, e a estrutura explica a orientação de cada um. Buscopan, butilbrometo de escopolamina: quaternário, quase não é absorvido por via oral e não dá sono. Atrovent, ipratrópio: quaternário inalado, age no brônquio; na nebulização com máscara, proteger os olhos, pelo risco de glaucoma agudo. Spiriva Respimat, tiotrópio: dose única diária, pela dissociação lenta do M três. Retemic, oxibutinina: amina terciária, então pergunte sobre confusão e quedas no idoso. Vesicare, solifenacina: preferência pelo M três, dose única diária. E Mydriacyl, a tropicamida colírio, para midríase curta no exame de fundo de olho. Na rede pública, o protocolo de DPOC do SUS, Portaria Conjunta número dezenove, de dois mil e vinte e um, incorporou as associações de antimuscarínico de longa ação com agonista beta dois de longa ação. É o raciocínio do tempo de residência no M três, agora em política pública.
+
+[TEXTO PARA O SINTETIZADOR — termina aqui]
+
+REFERÊNCIAS CITADAS NESTA FAIXA
+Kruse AC et al. Structure and dynamics of the M3 muscarinic acetylcholine receptor. Nature 2012;482:552-556. https://doi.org/10.1038/nature10867
+Disse B et al. Tiotropium (Spiriva): mechanistical considerations and clinical profile in obstructive lung disease. Life Sci 1993;52:537-544. https://doi.org/10.1016/0024-3205(93)90312-q
+(Os DOIs foram resolvidos e conferidos (autores, revista, ano, volume e páginas). Os artigos NÃO foram lidos na íntegra: as afirmações da faixa se apoiam no resumo e no texto do capítulo.)

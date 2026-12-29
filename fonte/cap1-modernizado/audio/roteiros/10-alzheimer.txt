@@ -1,0 +1,35 @@
+FAIXA 10 — INIBIDORES DA ACETILCOLINESTERASE PARA A DOENÇA DE ALZHEIMER
+Seção da página: Inibidores da AChE para a doença de Alzheimer
+Duração estimada: cerca de 5 minutos (738 palavras, a 150 palavras por minuto)
+Arquivo de saída: audio/cap1/faixa-10.mp3 (mono, 48 kbps)
+
+[TEXTO PARA O SINTETIZADOR — começa aqui]
+
+Esta faixa trata dos inibidores da acetilcolinesterase usados na doença de Alzheimer. O desafio químico aqui é o oposto do da miastenia: agora o fármaco precisa entrar no cérebro.
+
+A base é a hipótese colinérgica, formulada entre os anos setenta e oitenta. Ela associou o declínio cognitivo à perda de neurônios colinérgicos do núcleo basal de Meynert, que projetam para o córtex e o hipocampo. Inibir a enzima central aumenta a acetilcolina que resta. O benefício é sintomático e modesto, mas real.
+
+A primeira geração foi a tacrina, uma aminoacridina sintetizada na Austrália nos anos quarenta como antisséptico. Foi o primeiro fármaco aprovado para Alzheimer, em mil novecentos e noventa e três. E é também uma lição de toxicologia. Cerca de metade dos pacientes teve elevação de transaminases. A causa é estrutural. O núcleo aminoacridina, plano e rico em elétrons, é oxidado pelo CYP um A dois a espécies que formam intermediários eletrofílicos do tipo quinona metídeo, capazes de reagir com proteínas do fígado. Um sistema aromático plano, com amina, fácil de oxidar, é o que a química medicinal chama de alerta estrutural de bioativação.
+
+A correção veio do Japão. Na empresa Eisai, o químico Hachiya Sugimoto, movido pela doença da própria mãe, partiu de um composto de triagem com uma N-benzilpiperidina e otimizou a série até a donepezila. O trabalho foi publicado no Journal of Medicinal Chemistry em mil novecentos e noventa e cinco, e o fármaco foi aprovado em mil novecentos e noventa e seis. Depois vieram a galantamina, alcaloide de Galanthus, e a rivastigmina, um carbamato herdeiro da fisostigmina, entre dois mil e dois mil e um.
+
+Olhe os quatro lado a lado no painel da página. Todos têm um nitrogênio que se protona, ou é uma amina terciária ou uma primária. Nenhum é quaternário. Essa é a condição para chegar ao cérebro.
+
+Agora, a donepezila em nível atômico, na estrutura cristalográfica quatro E Y sete, da enzima humana. A molécula atravessa a garganta inteira. A indanona com duas metoxilas empilha com o triptofano duzentos e oitenta e seis, na entrada, no sítio periférico. A piperidina protonada fica no meio da garganta e faz interação cátion-pi com a tirosina trezentos e trinta e sete e a fenilalanina trezentos e trinta e oito. E o anel benzílico empilha com o triptofano oitenta e seis, lá no fundo. É um inibidor de dois sítios. O espaçador de um único carbono entre a piperidina e a indanona é o compasso que permite tocar os dois sítios ao mesmo tempo. Encurtar ou alongar desalinha tudo. Daí vêm a afinidade na faixa nanomolar e a seletividade sobre a butirilcolinesterase, cuja garganta tem menos aromáticos.
+
+Um detalhe que importa para quem faz docking. Cheung e colaboradores mostraram, no Journal of Medicinal Chemistry em dois mil e doze, que a donepezila se acomoda na enzima humana de modo diferente do que na enzima de Torpedo. Use sempre a estrutura da espécie certa.
+
+Outras regras da série de Sugimoto: a basicidade da piperidina, com pê Ká perto de oito vírgula nove, é essencial. Trocar por um anel não básico derruba a potência centenas de vezes. As duas metoxilas aumentam o empilhamento com o triptofano da entrada. E os dois enantiômeros se interconvertem no organismo, porque o centro quiral fica ao lado da carbonila, então o fármaco é usado como racemato.
+
+Os efeitos adversos são previsíveis. O inibidor central também inibe a enzima periférica. Náusea, vômito e diarreia, pelo M três do intestino. Bradicardia e síncope, pelo M dois do coração. E câimbras. A meia-vida longa da donepezila, de cerca de setenta horas, permite dose única diária, mas faz os efeitos adversos demorarem a sair.
+
+E um alerta de prescrição. No idoso, a associação de um inibidor da acetilcolinesterase com um antimuscarínico para bexiga, como a oxibutinina, faz um anular o outro. É a cascata de prescrição. Voltaremos a ela na faixa sobre a carga como filtro.
+
+No Brasil, donepezila, galantamina e rivastigmina são dispensadas pelo Componente Especializado da Assistência Farmacêutica, conforme o Protocolo Clínico e Diretrizes Terapêuticas da doença de Alzheimer, Portaria Conjunta número treze, de dois mil e vinte, para doença leve a moderada. Nas farmácias privadas, as marcas de referência são Eranz, para a donepezila, Reminyl ER, para a galantamina de liberação prolongada, e Exelon, em cápsula ou adesivo, para a rivastigmina. No balcão, a pergunta de segurança é sempre a mesma: o paciente usa também oxibutinina, amitriptilina ou outro anticolinérgico?
+
+[TEXTO PARA O SINTETIZADOR — termina aqui]
+
+REFERÊNCIAS CITADAS NESTA FAIXA
+Sugimoto H et al. J Med Chem 1995;38:4821-4829. https://doi.org/10.1021/jm00024a009
+Cheung J et al. Structures of human acetylcholinesterase in complex with pharmacologically important ligands. J Med Chem 2012;55:10282-10286. https://doi.org/10.1021/jm300871x
+(Os DOIs foram resolvidos e conferidos (autores, revista, ano, volume e páginas). Os artigos NÃO foram lidos na íntegra: as afirmações da faixa se apoiam no resumo e no texto do capítulo.)

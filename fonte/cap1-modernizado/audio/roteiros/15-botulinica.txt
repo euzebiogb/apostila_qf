@@ -1,0 +1,26 @@
+FAIXA 15 — TOXINA BOTULÍNICA: BLOQUEIO DA LIBERAÇÃO
+Seção da página: Toxina botulínica: bloqueio da liberação
+Duração estimada: cerca de 4 minutos (563 palavras, a 150 palavras por minuto)
+Arquivo de saída: audio/cap1/faixa-15.mp3 (mono, 48 kbps)
+
+[TEXTO PARA O SINTETIZADOR — começa aqui]
+
+Esta faixa trata do único agente do capítulo que não age num receptor nem numa enzima da fenda. A toxina botulínica impede a liberação da acetilcolina.
+
+A história começa com salsichas estragadas. Entre mil oitocentos e dezessete e mil oitocentos e vinte e dois, o médico alemão Justinus Kerner descreveu a intoxicação por salsicha. O nome botulismo vem do latim botulus, que quer dizer salsicha. Em mil oitocentos e noventa e cinco, Émile van Ermengem isolou a bactéria, o Clostridium botulinum. Nos anos setenta, o oftalmologista americano Alan Scott usou a toxina tipo A para tratar o estrabismo, e o uso foi aprovado em mil novecentos e oitenta e nove. A observação casual de que as rugas entre as sobrancelhas sumiam levou ao uso estético. Hoje a toxina trata distonias, espasticidade depois de AVC, enxaqueca crônica, sudorese excessiva e bexiga neurogênica.
+
+A molécula é uma proteína de cerca de cento e cinquenta quilodáltons, com três domínios. A estrutura cristalográfica completa foi publicada por Lacy e colaboradores na Nature Structural Biology em mil novecentos e noventa e oito, e é a estrutura três B T A que a página mostra em três dimensões, colorida por domínio.
+
+Cada domínio faz uma etapa. O domínio de ligação reconhece gangliosídeos e uma proteína vesicular chamada SV dois, que só existe no terminal colinérgico. É o endereço. Depois da endocitose, o domínio de translocação leva a cadeia leve através da membrana da vesícula até o citosol. E a cadeia leve, que é uma protease, corta a SNAP vinte e cinco. Sem SNAP vinte e cinco funcional, o complexo SNARE não se forma, a vesícula não se funde, e a acetilcolina não é liberada. Lembre da faixa cinco, sobre a sinapse: é exatamente a quarta etapa que a toxina interrompe.
+
+Em nível atômico, a cadeia leve é uma metaloprotease de zinco. O sítio ativo tem o motivo clássico H E x x H. Duas histidinas e um glutamato coordenam o íon zinco, e outro glutamato ativa a molécula de água que ataca uma única ligação peptídica da SNAP vinte e cinco, entre uma glutamina e uma arginina. A especificidade vem de uma superfície extensa de reconhecimento, que abraça o substrato longe do sítio catalítico. É por isso que a toxina é tão seletiva e tão potente. A dose letal estimada é da ordem de nanogramas por quilo. O efeito dura de três a seis meses, o tempo que o terminal leva para brotar novas sinapses e repor a proteína.
+
+Os efeitos adversos são farmacologia no lugar errado. A toxina difunde para músculos vizinhos: queda da pálpebra depois de aplicação na testa, dificuldade de engolir depois de aplicação no pescoço. E doses repetidas podem induzir anticorpos neutralizantes, o que motivou formulações sem as proteínas complexantes.
+
+No Brasil, circulam várias toxinas do tipo A com registro na Anvisa, entre elas Botox, Dysport, Xeomin, Prosigne e Botulift. A orientação mais importante para o farmacêutico é esta: as unidades não são intercambiáveis entre marcas. Cada fabricante define a unidade pelo seu próprio ensaio biológico. Trocar cem unidades de uma por cem unidades de outra é erro de dose. Em dois mil e vinte e cinco, a Anvisa e o Ministério da Saúde emitiram alertas sobre lotes falsificados e sobre casos de botulismo iatrogênico ligados a aplicações estéticas com produto irregular. Uma toxina com dose letal de nanogramas por quilo não admite procedência duvidosa.
+
+[TEXTO PARA O SINTETIZADOR — termina aqui]
+
+REFERÊNCIAS CITADAS NESTA FAIXA
+Lacy DB et al. Crystal structure of botulinum neurotoxin type A and implications for toxicity. Nat Struct Biol 1998;5:898-902. https://doi.org/10.1038/2338
+(Os DOIs foram resolvidos e conferidos (autores, revista, ano, volume e páginas). Os artigos NÃO foram lidos na íntegra: as afirmações da faixa se apoiam no resumo e no texto do capítulo.)
