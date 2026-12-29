@@ -10,5 +10,6 @@ format:
     number-sections: true
     embed-resources: true
     lang: pt-BR
+    lightbox: auto
 execute:
   freeze: false

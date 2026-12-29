@@ -30,6 +30,7 @@ import numpy as np
 import py3Dmol
 from IPython.display import HTML, display
 from rdkit import Chem
+from rdkit import Geometry
 from rdkit.Chem import AllChem, Crippen, Descriptors, rdCoordGen, rdFMCS, rdMolDescriptors
 from rdkit.Chem.Draw import rdMolDraw2D
 from rdkit.Geometry import Point2D
@@ -117,28 +118,116 @@ def _separacao(mol):
     return float(d.min())
 
 
-def _coords2d(mol):
-    """Coordenadas 2D legíveis: tenta CoordGen e o gerador clássico, fica com o melhor.
+def _espelhar(mol, padrao="c1ccc(O)cc1"):
+    """Deixa o anel aromático fenólico à esquerda, como nas figuras do livro.
 
-    Sistemas em ponte (tropano) e espiro saem sobrepostos em um gerador e limpos no
-    outro, sem regra fixa — então geramos os dois e escolhemos pela separação mínima
-    entre átomos.
+    Os geradores automáticos escolhem a orientação pelo grafo, e com frequência saem
+    com a imagem espelhada da pose em que a classe é sempre desenhada. Espelhar em x é
+    seguro para a estereoquímica porque os traços em cunha são recalculados a partir do
+    grafo na hora de desenhar, e não guardados nas coordenadas.
     """
-    melhor, nota = None, -1.0
-    for gerar in (lambda m: rdCoordGen.AddCoords(m), lambda m: AllChem.Compute2DCoords(m)):
-        teste = Chem.Mol(mol)
+    alvo = Chem.MolFromSmarts(padrao)
+    match = mol.GetSubstructMatch(alvo) if alvo is not None else ()
+    if not match:
+        return
+    conf = mol.GetConformer()
+    xs = [conf.GetAtomPosition(i).x for i in range(mol.GetNumAtoms())]
+    centro = sum(xs) / len(xs)
+    anel = sum(conf.GetAtomPosition(i).x for i in match) / len(match)
+    if anel <= centro:
+        return
+    for i in range(mol.GetNumAtoms()):
+        p = conf.GetAtomPosition(i)
+        conf.SetAtomPosition(i, Geometry.Point3D(2 * centro - p.x, p.y, 0.0))
+    Chem.AssignStereochemistryFrom3D if False else None
+    for b in mol.GetBonds():
+        b.SetBondDir(Chem.BondDir.NONE)
+    Chem.AssignChiralTypesFromBondDirs(mol) if False else None
+
+
+def _cruzamentos(mol):
+    """Quantos pares de ligações se cruzam no desenho, sem compartilhar átomo."""
+    conf = mol.GetConformer()
+    seg = []
+    for b in mol.GetBonds():
+        i, j = b.GetBeginAtomIdx(), b.GetEndAtomIdx()
+        pi, pj = conf.GetAtomPosition(i), conf.GetAtomPosition(j)
+        seg.append((i, j, (pi.x, pi.y), (pj.x, pj.y)))
+
+    def lado(a, b, c):
+        return (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0])
+
+    n = 0
+    for x in range(len(seg)):
+        i1, j1, a, b = seg[x]
+        for y in range(x + 1, len(seg)):
+            i2, j2, c, d = seg[y]
+            if {i1, j1} & {i2, j2}:
+                continue
+            if ((lado(a, b, c) > 0) != (lado(a, b, d) > 0)) and \
+               ((lado(c, d, a) > 0) != (lado(c, d, b) > 0)):
+                n += 1
+    return n
+
+
+# Esqueleto do morfinano na pose de livro, usado como gabarito para os análogos que
+# perderam a ponte éter (levorfanol, dextrometorfano, levalorfano, butorfanol): sem o
+# éter para prender o desenho, os geradores automáticos cruzam a ponte etanamina.
+_TPL_MORFINANO = "CN1CCC23CCCCC2C1Cc1ccccc13"
+_tpl_cache = {}
+
+
+def _gabarito(mol):
+    """Gabarito 2D para a família do mol, ou None quando não há um que sirva."""
+    tpl = _tpl_cache.get("morfinano")
+    if tpl is None:
+        tpl = Chem.MolFromSmiles(_TPL_MORFINANO)
+        rdCoordGen.AddCoords(tpl)
+        _tpl_cache["morfinano"] = tpl
+    # moléculas que ainda têm o éter 4,5 (morfina e derivados) o CoordGen já desenha
+    # na pose canônica; forçar o gabarito do morfinano nelas estica a ponte éter.
+    if mol.HasSubstructMatch(Chem.MolFromSmarts("[OX2;R]")):
+        return None
+    return tpl if mol.HasSubstructMatch(tpl) else None
+
+
+def _coords2d(mol):
+    """Coordenadas 2D na pose canônica de livro.
+
+    O CoordGen (o mesmo motor do Maestro) reproduz o desenho clássico dos policíclicos
+    em ponte — é ele que põe a morfina na pose que todo livro usa, com a ponte éter no
+    alto e a piperidina embaixo —, por isso é a primeira escolha. Famílias que perdem o
+    éter recebem o gabarito do morfinano. O gerador clássico do RDKit só entra se o
+    CoordGen sobrepuser átomos.
+    """
+    gab = _gabarito(mol)
+    if gab is not None:
         try:
-            gerar(teste)
-            s = _separacao(teste)
+            AllChem.GenerateDepictionMatching2DStructure(mol, gab, acceptFailure=False)
+            _espelhar(mol)
+            return
         except Exception:
-            continue
-        if s > nota:
-            melhor, nota = teste, s
-    if melhor is not None:
-        mol.RemoveAllConformers()
-        mol.AddConformer(melhor.GetConformer(), assignId=True)
-    else:
+            pass
+    alvo = Chem.Mol(mol)
+    try:
+        rdCoordGen.AddCoords(alvo)
+        bom = _separacao(alvo) > 0.35
+    except Exception:
+        bom = False
+    if not bom:
+        alternativa = Chem.Mol(mol)
+        try:
+            AllChem.Compute2DCoords(alternativa)
+            if _separacao(alternativa) > _separacao(alvo):
+                alvo = alternativa
+        except Exception:
+            pass
+    mol.RemoveAllConformers()
+    try:
+        mol.AddConformer(alvo.GetConformer(), assignId=True)
+    except Exception:
         AllChem.Compute2DCoords(mol)
+    _espelhar(mol)
 
 
 def _legenda_papeis(papeis):

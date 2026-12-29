@@ -70,7 +70,7 @@ mecanismo([
            "importar ópio cultivado na Índia britânica. Ao mesmo tempo, na Inglaterra vitoriana, o "
            "láudano é vendido em mercearias, sem receita, inclusive em xaropes para bebês."},
  {"rotulo": "1804 · Sertürner isola a morfina",
-  "img": "img/serturner.png",
+  "img": "img/serturner.jpg",
   "texto": "Friedrich Sertürner, aprendiz de boticário em Paderborn, extrai do ópio um sólido "
            "cristalino e básico — o <b>primeiro alcaloide isolado de uma planta</b>. Testa em si "
            "mesmo e em três amigos, quase os mata, e batiza a substância de morfina, por Morfeu. "
@@ -88,7 +88,7 @@ mecanismo([
            "projeto da classe, e o estudaremos em detalhe: acetilar <i>não</i> muda o alvo, muda a "
            "velocidade de chegada — e é a velocidade que vicia."},
  {"rotulo": "1925–1952 · Estrutura e síntese",
-  "img": "img/serturner.png",
+  "img": "img/serturner.jpg",
   "texto": "Robinson e Gulland propõem a estrutura pentacíclica em 1925; Gates e Tschudi completam "
            "a síntese total em 1952. Entre as duas datas, a química medicinal passa a poder "
            "<i>desenhar</i> análogos em vez de apenas extrair."},
@@ -138,6 +138,8 @@ São três exigências:
 3. **Uma separação fixa** entre os dois, imposta pelo esqueleto — na morfina, cerca de 5 Å, com o
    nitrogênio deslocado para fora do plano do anel aromático.
 
+![O farmacóforo opioide no esquema clássico: a hidroxila fenólica fazendo ligação de hidrogênio, o nitrogênio protonado fazendo a ligação iônica e a superfície aromática em contato de van der Waals. É a representação que se usava antes de existirem estruturas do receptor — e que as estruturas vieram confirmar.](img/farmacoforo-classico.jpg){#fig-farmacoforo-classico width="90%"}
+
 ```{python}
 #| label: fig-3d-morfina
 #| fig-cap: "Conformação 3D da morfina com a distância entre o nitrogênio e o anel aromático — a medida que todo o resto do capítulo tenta reproduzir com esqueletos cada vez mais simples."
@@ -166,6 +168,13 @@ potência (vários análogos rígidos são inativos) nem protege do metabolismo.
 :::
 
 ## O alvo, em nível atômico: o receptor μ
+
+Antes do átomo, o circuito. A ação analgésica do opioide acontece, em boa medida, na primeira
+sinapse da dor, no corno dorsal da medula: o receptor μ **pré-sináptico** fecha canais de cálcio e
+corta a liberação de glutamato e substância P, enquanto o **pós-sináptico** abre canais de potássio
+e hiperpolariza o neurônio seguinte. O sinal chega mais fraco e encontra um alvo menos excitável.
+
+![As duas vias pela qual o receptor μ interrompe a transmissão da dor no corno dorsal: inibição pré-sináptica da liberação de neurotransmissor (↓Ca²⁺) e hiperpolarização pós-sináptica (↑K⁺).](img/sinapse-medular.jpg){#fig-sinapse-medular width="88%"}
 
 Durante quase dois séculos o farmacóforo opioide foi uma inferência indireta. Em 2012 a *Nature*
 publicou, no mesmo número, as primeiras estruturas cristalográficas dos receptores μ, δ e κ. Desde
@@ -304,6 +313,18 @@ explica por que a oxicodona de liberação prolongada triturada se tornou um pro
 pública: o comprimido inteiro é um perfil lento; triturado, é um pico.
 :::
 
+::: {layout-ncol=2}
+![Só a fração **não ionizada** atravessa a barreira hematoencefálica; dentro do cérebro o equilíbrio se refaz e é a fração **ionizada** que ativa o receptor. Toda a farmacocinética dos opioides sai desse duplo requisito.](img/bhe-ionizacao.jpg){#fig-bhe}
+
+![A heroína como pró-fármaco de distribuição: os dois acetilos mascaram as hidroxilas polares, a molécula entra depressa e as esterases cerebrais devolvem 6-acetilmorfina e morfina já dentro do SNC.](img/heroina-profarmaco.jpg){#fig-heroina}
+:::
+
+::: {layout-ncol=2}
+![A codeína só analgesia depois de passar pelo fígado: a O-desmetilação pela CYP2D6 converte cerca de 10 % da dose em morfina. É pouco — e é tudo.](img/codeina-cyp2d6.jpg){#fig-codeina-cyp}
+
+![O destino da morfina: ~90 % vira o 3-glicuronídeo (inativo, e possivelmente neuroexcitatório) e ~10 % o 6-glicuronídeo, que é **mais potente que a própria morfina** e se acumula na insuficiência renal.](img/glucuronidacao.jpg){#fig-glucuronidacao}
+:::
+
 ```{python}
 #| label: tbl-rea-36
 #| echo: false
@@ -338,6 +359,18 @@ rea([
   "adverso": "potência alta por via parenteral; baixa biodisponibilidade oral pelo metabolismo de primeira passagem"},
 ], referencia=O["morfina"])
 ```
+
+![As três modificações que separam a codeína da oxicodona: o 14-OH novo, a 6-cetona no lugar da hidroxila e a saturação da dupla 7,8.](img/codeina-oxicodona.jpg){#fig-codeina-oxicodona width="80%"}
+
+::: {.toxico}
+**O OxyContin e a crise dos opioides.** A oxicodona existe desde 1916, mas o que mudou a
+epidemiologia foi a **formulação**: o comprimido de liberação prolongada lançado em 1996, vendido
+com a alegação de que a liberação lenta tornaria o abuso improvável. A matriz podia ser desfeita
+triturando o comprimido, e a dose inteira virava um pico. O caso é o exemplo mais caro de que, em
+opioides, o perfil de concentração no tempo é parte do fármaco — e virou série de televisão.
+
+![O OxyContin na cultura popular: a série *Painkiller* (2023) dramatiza o marketing da Purdue Pharma e suas consequências.](img/painkiller.jpg){#fig-painkiller width="40%"}
+:::
 
 ::: {.sar}
 **A regra das três posições.** Até aqui o capítulo já estabeleceu as três alavancas do esqueleto
@@ -453,6 +486,12 @@ ativa. Confirme isso você mesmo na @fig-mu-regioes: o bolso verde está vazio q
 morfina e ocupado quando é a fentanila.
 :::
 
+::: {layout-ncol=2}
+![A cadeia N-fenetil alcançando o sítio de interação profundo — o esquema do capítulo original, que as estruturas de criomicroscopia confirmaram.](img/fenetil-sitio-profundo.jpg){#fig-fenetil-profundo}
+
+![O gatilho e a trava: a naltrexona (alto) ocupa o sítio hidrofóbico de um jeito que **estabiliza a conformação inativa**; a N-fenetilnormorfina e a fentanila (meio e baixo) ocupam o bolso lipofílico que **estabiliza a conformação ativa**.](img/gatilho-trava.jpg){#fig-gatilho-trava}
+:::
+
 ::: {.quiz data-resposta="4"}
 Um paciente em uso crônico de altas doses de morfina recebe, por engano, uma dose de **buprenorfina**
 (agonista parcial μ de altíssima afinidade). O que se espera?
@@ -477,6 +516,8 @@ foi: **de quantos dos cinco anéis da morfina realmente precisamos?** A resposta
 foi: de muito menos do que se imaginava.
 
 ### Degrau 1 — morfinanos: fora o anel E
+
+![A anatomia da morfina e o primeiro degrau: os cinco anéis A–E e o que resta quando a ponte éter (anel E) sai. Abaixo, os dois enantiômeros do morfinano — o levorfanol, analgésico, e o dextrometorfano, que foi para o xarope de tosse.](img/morfina-morfinanos.jpg){#fig-morfinanos width="92%"}
 
 Retirar a ponte éter 4,5 (o anel E) dá os **morfinanos**, tetracíclicos. A atividade não só
 sobrevive como melhora: sem o éter, a molécula fica mais lipofílica e a biodisponibilidade oral
@@ -512,6 +553,8 @@ estereoquímica importa em farmacologia.
 
 ### Degrau 2 — benzomorfanos: fora também o anel C
 
+![O segundo degrau: sai o anel C e sobra o tricíclico, preso pela ponte 2,6-metano. Abaixo, os representantes da classe — metazocina, dezocina e fenazocina.](img/benzomorfanos.jpg){#fig-benzomorfanos width="88%"}
+
 ```{python}
 #| label: fig-rea-benzomorfanos
 #| fig-cap: "Benzomorfanos: tricíclicos. A ponte 2,6-metano preserva a rigidez conformacional que mantém o farmacóforo no lugar."
@@ -533,6 +576,8 @@ rea([
 ```
 
 ### Degrau 3 — 4-fenilpiperidinas: sobra um anel
+
+![A escada inteira em um quadro: da morfina e dos benzomorfanos às 4-fenilpiperidinas (meperidina, cetobemidona) e daí às 4-anilidopiperidinas da série do fentanil.](img/escada-simplificacao.jpg){#fig-escada-dele width="92%"}
 
 Em 1939, Eisleb e Schaumann procuravam um espasmolítico em Hoechst e sintetizaram a **meperidina**.
 Só depois descobriram que era analgésica. O achado derrubou dois dogmas de uma vez: não é preciso o
@@ -589,7 +634,15 @@ rea([
 ], referencia=O["fentanila"], largura=330, altura=270)
 ```
 
+::: {layout-ncol=2}
+![A neuroleptoanalgesia: fentanila para a analgesia, droperidol (antagonista D₂) para bloquear o sinal emético na zona de gatilho quimiorreceptora. A combinação preserva os reflexos ventilatórios e a estabilidade cardiovascular.](img/neuroleptoanalgesia.jpg){#fig-neuroleptoanalgesia}
+
+![Duas saídas para o mesmo problema: a remifentanila usa um **éster lábil** (hidrólise por esterases, meia-vida de minutos); a alfentanila usa uma **tetrazolona polar**, que baixa o logP e o volume de distribuição.](img/remi-alfentanila.jpg){#fig-remi-alfentanila}
+:::
+
 ### Degrau 5 — difenilpropilaminas: nem anel sobra
+
+![A metadona e o par que transformou o tratamento da dependência: Vincent Dole e Marie Nyswander, que em 1964 mostraram que uma dose oral diária estável bloqueia a fissura sem produzir euforia.](img/metadona-dole.jpg){#fig-metadona-dole width="85%"}
 
 ```{python}
 #| label: fig-rea-metadona
@@ -614,6 +667,12 @@ rea([
   "adverso": "sem metabólito ativo e sem dependência da CYP2D6 — resolve a imprevisibilidade do tramadol; mantém a interação serotoninérgica"},
 ], papeis={"hidrofobico": "c1ccccc1", "cation": "[NX3;H0;!$(NC=O)]"})
 ```
+
+::: {layout-ncol=2}
+![O parentesco estrutural que explica o mecanismo duplo: tramadol e venlafaxina compartilham o esqueleto aril-ciclo-hexil, e os dois dependem da CYP2D6 para gerar o metabólito O-desmetilado.](img/tramadol-venlafaxina.jpg){#fig-tramadol-venlafaxina}
+
+![O componente monoaminérgico na sinapse: o bloqueio da recaptação de noradrenalina reforça as vias inibitórias descendentes da dor — no tapentadol, sem depender de bioativação.](img/tapentadol-ne.jpg){#fig-tapentadol-ne}
+:::
 
 ::: {.quiz data-resposta="2"}
 A remifentanila tem meia-vida de cerca de 3 minutos **independentemente** de quanto tempo durou a
@@ -705,6 +764,8 @@ Três leituras:
    e não tem fenol nenhum.
 :::
 
+![O mesmo contraste no esquema do capítulo original: a morfina depende da rede de água até a His297 (verde); a fentanila empilha diretamente com o Trp295 (amarelo) e ancora a cauda no bolso lipofílico. A numeração aqui é a do receptor de rato (His297, Trp295); nas estruturas de criomicroscopia usadas acima, os mesmos resíduos são His299 e Trp295.](img/morfina-fentanila-sitio.jpg){#fig-sitio-esquema width="70%"}
+
 ::: {.toxico}
 **A aritmética da margem.** Potência não é perigo por si; o perigo é a **inclinação da curva**
 somada à **escala de massa**. Uma dose analgésica de fentanila é de dezenas de microgramas; uma
@@ -716,6 +777,8 @@ naloxona de resgate passou a exigir doses repetidas.
 :::
 
 ## Orvinóis: a ponte 6,14 e a buprenorfina
+
+![A reação de Diels-Alder que criou a classe: a tebaína (aqui como oripavina) recebe a ponte 6,14, e o substituinte em C-7 projeta um braço para uma região do receptor que nenhum morfinano alcançava.](img/orvinois-diels-alder.jpg){#fig-orvinois-da width="88%"}
 
 Bentley, nos anos 1960, partiu da tebaína e fez uma reação de Diels-Alder: a ponte **6,14-etano**
 (ou **eteno**) acrescenta um braço rígido que projeta um substituinte volumoso para dentro de uma
@@ -740,6 +803,8 @@ rea([
   "adverso": "efeito **teto** para depressão respiratória — e é justamente isso que a torna o fármaco de escolha no transtorno por uso de opioides. Precipita abstinência se iniciada cedo demais"},
 ], referencia=O["etorfina"], largura=360, altura=300)
 ```
+
+![A etorfina no campo: o frasco M-99, com a potência que permite imobilizar um elefante com o volume que cabe num dardo.](img/etorfina-m99.jpg){#fig-etorfina-m99 width="75%"}
 
 ::: {.sar}
 **O mesmo esqueleto, três destinos.** Etorfina, diprenorfina e buprenorfina diferem em dois pontos:
@@ -774,6 +839,12 @@ rea([
   "adverso": "disforia e sedação pelo κ; antagoniza agonistas totais"},
 ], referencia=O["naltrexona"], largura=330, altura=280)
 ```
+
+::: {layout-ncol=2}
+![O substituinte do nitrogênio decidindo o papel: samidorfano (ciclopropilmetil), pentazocina (dimetilalil) e levalorfano (alil) — a mesma alavanca da @sec-nitrogenio em três esqueletos diferentes.](img/antagonistas-n.jpg){#fig-antagonistas-n}
+
+![Buprenorfina e butorfanol: dois perfis mistos. A primeira é agonista parcial μ e antagonista κ/δ; o segundo é o oposto — agonista κ e antagonista μ.](img/buprenorfina-butorfanol.jpg){#fig-bup-but}
+:::
 
 ::: {.historia}
 **Como a nalorfina inventou o conceito de subtipo.** A nalorfina revertia a morfina — portanto era
@@ -813,6 +884,14 @@ rea([
   "adverso": "em doses muito altas satura a glicoproteína-P e entra no SNC — abuso; e bloqueia canais cardíacos (hERG e sódio): síncope, QT longo e morte súbita"},
 ], papeis={"cation": "[$([NX3;H0;!$(NC=O)]),$([N+])]", "aceptor": "C(=O)[OX2H1]"})
 ```
+
+::: {layout-ncol=2}
+![Os três PAMORAs orais: o nitrogênio quaternário da metilnaltrexona, a cadeia de polietilenoglicol do naloxegol e a naldemedina.](img/pamoras.jpg){#fig-pamoras}
+
+![O alvimopan e sua estrutura zwitteriônica: amina protonada e carboxilato na mesma molécula, o que praticamente zera a absorção.](img/alvimopan.jpg){#fig-alvimopan}
+:::
+
+![Os antidiarreicos opioides: difenoxilato e loperamida. A loperamida é mantida fora do cérebro pela glicoproteína-P — até que doses muito altas saturem o transportador.](img/antidiarreicos-pgp.jpg){#fig-antidiarreicos width="80%"}
 
 ```{python}
 #| label: fig-ionizacao
@@ -888,7 +967,7 @@ recrutamento de **β-arrestina 2** vêm, em boa medida, a internalização do re
 parte da depressão respiratória. Um agonista que ativasse apenas o primeiro caminho seria o
 "opioide ideal" — é a hipótese do **agonismo enviesado**.
 
-![Compostos desenhados para o viés de sinalização: SR-17018 e AT-121, este último um ligante bifuncional μ/NOP.](img/bias-sr17018-at121.png){#fig-bias width="85%"}
+![Compostos desenhados para o viés de sinalização: SR-17018 e AT-121, este último um ligante bifuncional μ/NOP.](img/bias-sr17018-at121.jpg){#fig-bias width="85%"}
 
 A história, porém, pede cautela. O oliceridina, primeiro agonista enviesado aprovado (2020),
 mostrou margem de segurança respiratória menor do que a prometida, e trabalhos posteriores com
