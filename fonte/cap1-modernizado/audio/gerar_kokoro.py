@@ -3,9 +3,11 @@ replicando as pausas do app (0,22 s por frase, +0,45 s por parágrafo). Saída: 
 import re, sys, time, subprocess, pathlib
 import numpy as np, soundfile as sf
 from kokoro_onnx import Kokoro
-M = "/mnt/user-data/uploads/TTS-pc/models/"
+# uso: python gerar_kokoro.py PASTA_DOS_MODELOS [NN ...]  (pasta com kokoro-v1.0.onnx e voices-v1.0.bin)
+M = str(pathlib.Path(sys.argv.pop(1))) + "/"
 SR, SG, PG = 24000, 0.22, 0.45
-ROT = pathlib.Path("/home/user/cap1/audio/roteiros"); OUT = pathlib.Path("/home/user/cap1/audio/cap1"); OUT.mkdir(exist_ok=True)
+AQUI = pathlib.Path(__file__).parent
+ROT = AQUI / "roteiros"; OUT = AQUI / "cap1"; OUT.mkdir(exist_ok=True)
 k = Kokoro(M + "kokoro-v1.0.onnx", M + "voices-v1.0.bin")
 def frases(p):
     return [f for f in re.split(r"(?<=[.!?:])\s+", p.strip()) if re.search(r"\w", f)]
