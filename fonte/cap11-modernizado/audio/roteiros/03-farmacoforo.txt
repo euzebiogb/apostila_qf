@@ -1,0 +1,47 @@
+FAIXA 03 — O FARMACÓFORO OPIOIDE
+Seção da página: "O farmacóforo opioide"
+Duração estimada: 5 a 6 minutos
+
+[TEXTO PARA O SINTETIZADOR — começa aqui]
+
+Vamos agora ao conceito que organiza o capítulo inteiro: o farmacóforo.
+
+Farmacóforo é o conjunto mínimo de características que uma molécula precisa ter para ser reconhecida por um alvo. Repare na palavra características. O farmacóforo não é um grupo funcional específico, é um padrão espacial de propriedades: aqui uma região capaz de doar ou aceitar ligação de hidrogênio, ali uma carga positiva, acolá uma superfície aromática, e entre elas distâncias e ângulos definidos. Duas moléculas de esqueletos completamente diferentes podem satisfazer o mesmo farmacóforo. Vamos ver isso acontecer várias vezes neste capítulo.
+
+A morfina tem uma propriedade que foi um presente para a química medicinal: ela é pentacíclica e rígida. Cinco anéis fundidos, mais uma ponte éter, deixam a molécula praticamente sem liberdade conformacional. Ela quase não muda de forma em solução.
+
+Por que isso importa tanto?
+
+Pense no problema inverso. Se você tem uma molécula flexível e ativa, você sabe que uma das conformações dela é a bioativa, mas não sabe qual. Pode haver centenas de conformações acessíveis, e a que liga no receptor pode até ser uma conformação de energia relativamente alta. Você não tem como medir a geometria do farmacóforo, porque não sabe de qual geometria está falando.
+
+Com a morfina isso não acontece. A distância entre o anel aromático e o nitrogênio é essencialmente a mesma em qualquer conformação acessível. Ela pode ser medida. E, medida, serve de régua para projetar outras moléculas. Foi exatamente isso que Beckett e Casy fizeram, num trabalho clássico publicado no Jornal de Farmácia e Farmacologia em mil novecentos e cinquenta e quatro, propondo o modelo estereoquímico do sítio analgésico quase sessenta anos antes de existir qualquer estrutura do receptor.
+
+O farmacóforo opioide tem três exigências. Vou enumerar devagar, porque você vai usar essas três o capítulo inteiro.
+
+Exigência número um: um anel aromático, o anel A, carregando uma hidroxila fenólica na posição três. Esse fenol é o principal responsável pela afinidade.
+
+Exigência número dois: um nitrogênio básico, com pê Ká em torno de oito, portanto majoritariamente protonado no pê agá fisiológico. Ele vai formar uma ponte salina com um aspartato do receptor. É a interação que define a classe.
+
+Exigência número três: uma separação fixa entre os dois, imposta pelo esqueleto. Na morfina, essa separação é de aproximadamente cinco angstroms, com o nitrogênio deslocado para fora do plano do anel aromático. Não basta ter os dois grupos: eles precisam estar na geometria certa, e um precisa estar fora do plano do outro.
+
+Esses três elementos aparecem no esquema clássico da página, aquele que mostra a hidroxila fenólica fazendo ligação de hidrogênio, o nitrogênio protonado fazendo a ligação iônica e a superfície aromática fazendo contato de van der Waals. Esse desenho foi proposto quando não existia nenhuma estrutura experimental do receptor opioide. Ele foi deduzido de relações entre estrutura e atividade, puramente. E, quando as estruturas finalmente chegaram, elas confirmaram o essencial do modelo. Isso é uma das coisas mais bonitas da história da química medicinal, e vale a pena registrar: um modelo construído por inferência indireta resistiu ao teste experimental cinquenta anos depois.
+
+Agora, um ponto que gera muita confusão em prova, então preste atenção.
+
+Eu disse que o nitrogênio protonado faz a ponte salina. E eu também disse que a molécula precisa atravessar a barreira hematoencefálica para agir no sistema nervoso central. Mas é a fração neutra, não ionizada, que atravessa a barreira. Então temos uma exigência aparentemente contraditória: a molécula precisa estar neutra para entrar e precisa estar protonada para ligar.
+
+A contradição é só aparente, e a solução é o equilíbrio ácido-base. Com pê Ká em torno de oito e pê agá sanguíneo de sete vírgula quatro, existe sempre uma fração neutra disponível para atravessar. Do outro lado da barreira, o equilíbrio se refaz instantaneamente, e a fração protonada liga no receptor. É por isso que os opioides clássicos têm amina terciária e não amônio quaternário. A amina terciária não é um acidente: ela é o compromisso entre entrar e ligar.
+
+E, como todo bom conceito em química medicinal, esse compromisso pode ser usado como ferramenta de projeto. Se você quiser um opioide que não entre no cérebro, basta quebrar o compromisso: coloque uma carga permanente na molécula. Nós vamos fazer exatamente isso, de propósito, quando chegarmos aos antagonistas de ação periférica.
+
+Por último, a estereoquímica.
+
+Apenas a morfina natural, levógira, é analgésica. O enantiômero sintético, dextrógiro, é inativo. Isso não é um detalhe de rodapé: é uma consequência direta da ideia de farmacóforo. Se o reconhecimento depende de um arranjo tridimensional específico de grupos, então a imagem especular desse arranjo, em geral, não serve. Um receptor é um ambiente quiral, e discrimina enantiômeros como uma mão discrimina luvas.
+
+Guarde esse fato com carinho, porque ele vai voltar de uma forma espetacular quando chegarmos aos morfinanos. Lá, um enantiômero virou analgésico opioide de uso controlado, e o outro virou xarope de tosse vendido sem receita em farmácia. Mesma fórmula molecular, mesmo peso, mesmo espectro, mesmo ponto de fusão do racemato. Configuração absoluta diferente. Destinos clínicos opostos.
+
+[TEXTO PARA O SINTETIZADOR — termina aqui]
+
+REFERÊNCIAS CITADAS NESTA FAIXA
+Beckett AH, Casy AF. Synthetic analgesics: stereochemical considerations. J Pharm Pharmacol 1954. https://doi.org/10.1111/j.2042-7158.1954.tb11033.x
+(DOI resolvido e conferido; artigo não lido na íntegra — citado como origem histórica do modelo do farmacóforo opioide.)

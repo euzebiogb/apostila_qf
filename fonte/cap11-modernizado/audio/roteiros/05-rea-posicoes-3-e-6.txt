@@ -1,0 +1,51 @@
+FAIXA 05 — REA 1: AS POSIÇÕES 3 E 6 DA MORFINA
+Seção da página: "REA 1 — as posições 3 e 6 da morfina"
+Duração estimada: 7 a 8 minutos
+
+[TEXTO PARA O SINTETIZADOR — começa aqui]
+
+O primeiro conjunto de análogos da morfina nasceu da pergunta mais simples que alguém poderia fazer: e se mexermos nas duas hidroxilas?
+
+A resposta a essa pergunta é uma aula inteira de farmacocinética. E o motivo é o seguinte: nenhuma das modificações que vamos ver agora muda o alvo. Todas elas mudam a velocidade e a via de chegada. Se você sair desta faixa com uma só ideia, que seja essa.
+
+Vamos aos casos, um a um.
+
+Primeiro, a morfina, o protótipo. Ela tem o fenol livre na posição três e uma hidroxila alílica na posição seis. O pê Ká do nitrogênio é cerca de oito. O logaritmo do coeficiente de partição, o logP, é cerca de zero vírgula nove. Isso significa que a morfina é uma molécula bastante polar para um fármaco de ação central. Ela entra no cérebro devagar. A biodisponibilidade oral é de apenas vinte e cinco por cento, por conta do metabolismo de primeira passagem.
+
+Segundo caso, a codeína. A mudança é mínima: o fenol da posição três é metilado. Um grupo metila. O efeito é desproporcional: a afinidade pelo receptor mi cai cerca de duzentas vezes. A codeína quase não é analgésica por si.
+
+Então por que ela funciona na clínica? Porque ela é um pró-fármaco. A enzima citocromo P quatrocentos e cinquenta, dois D seis, abreviada como CYP dois D seis, faz a O-desmetilação de aproximadamente dez por cento da dose, devolvendo a morfina. É pouco. E é tudo. Toda a analgesia da codeína vem desses dez por cento.
+
+Agora pense no que acontece quando esses dez por cento não são dez por cento.
+
+A CYP dois D seis é a enzima mais polimórfica da farmacologia clínica. Existem pessoas sem alelos funcionais, os metabolizadores lentos, que simplesmente não sentem analgesia com codeína, por mais dose que recebam. E existem pessoas com duplicações ou multiplicações do gene, os metabolizadores ultrarrápidos, que convertem muito mais que dez por cento.
+
+Em dois mil e nove, o New England Journal of Medicine publicou um relato de Ciszkowski e colaboradores: uma criança que recebeu codeína após amigdalectomia e morreu, com concentração de morfina muito acima do esperado para a dose, e genótipo de metabolizador ultrarrápido confirmado. Casos semelhantes foram descritos também em lactentes amamentados por mães ultrarrápidas em uso de codeína. Foi por causa dessa série de mortes que agências regulatórias, incluindo a FDA americana e a EMA europeia, contraindicaram a codeína em menores de doze anos e, especificamente, após amigdalectomia.
+
+Lembra do Papiro de Ebers, lá na faixa da história, com a indicação de acalmar crianças que choram? Três mil e quinhentos anos depois, a mesma ideia, com uma molécula melhor caracterizada, ainda custou vidas. A diferença é que agora nós sabemos exatamente por quê, e isso tem nome: farmacogenética.
+
+Terceiro caso, a heroína. Aqui as duas hidroxilas, a da posição três e a da posição seis, são acetiladas. O logP sobe de zero vírgula nove para cerca de um vírgula seis. Com isso, a passagem pela barreira hematoencefálica fica cerca de cem vezes mais rápida.
+
+E agora o ponto que todo aluno precisa entender: a heroína, em si, tem afinidade menor que a morfina pelo receptor mi. Menor. Ela é, tecnicamente, um pró-fármaco de distribuição. Os acetilos mascaram as hidroxilas polares, a molécula entra depressa, e dentro do sistema nervoso central as esterases cerebrais hidrolisam os ésteres, devolvendo seis-acetilmorfina e morfina já do lado de dentro.
+
+Então por que a heroína vicia mais que a morfina, se o alvo é o mesmo e a afinidade é até menor?
+
+Porque o reforço depende da derivada, não do valor. O que produz o rush e o reforço comportamental não é o nível de ocupação dos receptores: é a velocidade com que esse nível sobe. Um pico abrupto de concentração central dispara o sistema de recompensa de um jeito que uma subida lenta não dispara, mesmo que as duas cheguem ao mesmo platô.
+
+Esse princípio, uma vez entendido, explica coisas que parecem desconexas. Explica por que a via de administração muda o potencial de abuso de uma mesma molécula. Explica por que a metadona oral trata a dependência e a morfina injetada não. E explica, como veremos adiante, por que uma formulação de liberação prolongada triturada virou um problema de saúde pública: o comprimido inteiro é um perfil lento, triturado é um pico.
+
+Quarto caso, a seis-acetilmorfina. É o que sobra quando o éster fenólico, mais lábil, é hidrolisado rápido e o éster da posição seis ainda resiste. É o metabólito ativo da heroína dentro do sistema nervoso, e é um agonista mi potente. Para a toxicologia forense ela tem uma utilidade específica: a presença de seis-acetilmorfina é marcador exclusivo de uso de heroína, porque ela distingue heroína de morfina terapêutica. Morfina no exame pode ter vindo de uma prescrição; seis-acetilmorfina, não.
+
+Quinto caso, a hidromorfona. Aqui há duas mudanças: a hidroxila da posição seis é oxidada a cetona, e a dupla ligação entre os carbonos sete e oito é reduzida. O resultado é cinco a sete vezes a potência da morfina, com uma vantagem metabólica: não se forma o metabólito seis-glicuronídeo.
+
+E já que falamos de glicuronidação, vale fechar com o destino metabólico da própria morfina, porque ele é contraintuitivo e cai em prova.
+
+Cerca de noventa por cento da morfina vira morfina-três-glicuronídeo, que não tem atividade opioide e que, em concentrações altas, pode ter efeito neuroexcitatório. E cerca de dez por cento vira morfina-seis-glicuronídeo, que é agonista mi e é mais potente que a própria morfina. Pense na consequência clínica: um metabólito ativo, mais potente que o fármaco original, eliminado por via renal. No paciente com insuficiência renal, ele se acumula. É por isso que a morfina exige cautela redobrada na doença renal crônica, e é por isso que a hidromorfona, que não gera esse metabólito, às vezes é preferida nesse cenário.
+
+Resumindo as alavancas desta seção. A posição três governa a afinidade: livre, afinidade máxima; metilada, perde cerca de duzentas vezes e vira pró-fármaco dependente de genótipo; acetilada, pró-fármaco rápido. A posição seis governa a farmacocinética: hidroxila significa glicuronidação e metabólitos ativos; cetona significa mais potência e um metabolismo mais limpo. E a lipofilia, que você ajusta mexendo nessas duas posições, governa a velocidade de entrada no cérebro, que por sua vez governa o potencial de abuso.
+
+[TEXTO PARA O SINTETIZADOR — termina aqui]
+
+REFERÊNCIAS CITADAS NESTA FAIXA
+Ciszkowski C, Madadi P, Phillips MS, Lauwers AE, Koren G. Codeine, ultrarapid-metabolism genotype, and postoperative death. N Engl J Med 2009. https://doi.org/10.1056/NEJMc0904266
+(DOI resolvido e conferido; não consta como retratado. Carta de pesquisa não lida na íntegra: citada como o caso que motivou a restrição regulatória da codeína em crianças.)

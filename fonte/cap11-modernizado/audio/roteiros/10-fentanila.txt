@@ -1,0 +1,55 @@
+FAIXA 10 — FENTANILA: POR QUE CEM VEZES
+Seção da página: "Fentanila: por que cem vezes"
+Duração estimada: 6 a 7 minutos
+
+[TEXTO PARA O SINTETIZADOR — começa aqui]
+
+Esta seção existe por um motivo muito específico, e eu quero que você entenda esse motivo antes dos números.
+
+Nós temos duas estruturas do mesmo receptor, no mesmo estado ativo, acopladas à mesma proteína G, diferindo apenas no ligante. Numa delas, morfina. Na outra, fentanila. São os arquivos oito E F seis e oito E F cinco, publicados por Zhuang e colaboradores na revista Cell em dois mil e vinte e dois.
+
+Isso é raríssimo e é precioso. Em geral, quando comparamos dois complexos, há sempre a dúvida: a diferença que eu estou vendo vem do ligante ou vem das condições experimentais, da construção da proteína, do estado conformacional? Aqui, não. É a comparação mais limpa possível. Tudo o que diferir entre as duas estruturas é atribuível ao ligante.
+
+E essa comparação responde às duas perguntas clássicas sobre a fentanila: por que ela é tão mais potente, e por que ela não precisa do fenol que parecia obrigatório.
+
+Vamos aos números. Todos eles foram medidos diretamente nos arquivos estruturais, e não copiados de esquemas.
+
+Primeiro, a ponte salina com o aspartato cento e quarenta e nove, a âncora iônica da classe. Na morfina, três vírgula seis sete angstroms. Na fentanila, três vírgula dois três angstroms. A fentanila ancora um pouco mais perto, mas, convenhamos, essa diferença sozinha não explica cem vezes de potência. Guarde isso: a âncora é condição necessária, não é o diferencial.
+
+Segundo, o número de resíduos em contato, considerando quatro vírgula cinco angstroms como critério. Com a morfina, doze resíduos. Com a fentanila, dezessete. A fentanila é uma molécula maior e mais estendida, e ela simplesmente toca mais coisas.
+
+Terceiro, e aqui começa a explicação de verdade: a distância mínima ao triptofano duzentos e noventa e cinco, o interruptor rotamérico da posição seis ponto quarenta e oito. Com a morfina, quatro vírgula três seis angstroms. Com a fentanila, três vírgula cinco seis angstroms.
+
+Três vírgula cinco seis angstroms entre dois sistemas aromáticos é distância de empilhamento pi-pi. Ou seja: o anel da anilida da fentanila está encostado no interruptor. A leitura é direta: a fentanila não espera que a conformação ativa apareça espontaneamente. Ela empurra o interruptor.
+
+Um parêntese técnico, porque isso aparece na página e pode confundir. No mapa de interação bidimensional, a distância até o triptofano aparece maior do que três vírgula cinco seis. Não é contradição: no mapa, a distância é medida entre os centroides dos dois anéis, enquanto no número que acabei de dar ela é medida entre os átomos mais próximos. São duas medidas diferentes da mesma geometria, e as duas são úteis. Sempre verifique, num artigo, qual critério foi usado.
+
+Quarto número, e este é o decisivo: a distância mínima ao triptofano cento e trinta e cinco, lá no bolso menor entre as hélices dois e três. Com a morfina, doze vírgula sete angstroms. Doze vírgula sete. Isso está fora de qualquer contato possível: a morfina sequer sabe que esse bolso existe. Com a fentanila, três vírgula nove um angstroms. Contato pleno.
+
+E, complementando, a fentanila faz contatos com a glutamina cento e vinte e seis e com a asparagina cento e vinte e nove, na hélice dois. A morfina não faz nenhum.
+
+Agora junte as peças.
+
+Leitura número um: a fentanila toca o interruptor conformacional diretamente, por empilhamento aromático.
+
+Leitura número dois: a fentanila alcança um bolso lipofílico que a morfina não alcança. E repare na coerência: esse é exatamente o mesmo bolso que explica a potência da N-fenetilnormorfina e da fenazocina. As três moléculas têm a mesma coisa em comum, uma cauda de dois carbonos terminada em anel. Três esqueletos diferentes, a mesma solução estrutural, o mesmo ganho de potência. Quando uma explicação estrutural vale para famílias químicas distintas, ela provavelmente está certa.
+
+Leitura número três, que responde a segunda pergunta clássica: por isso o fenol é dispensável. Lembra que a morfina depende de uma ponte de hidrogênio mediada por água até a histidina, para puxar a hélice seis? A fentanila não precisa dessa rota indireta. Ela mexe na hélice seis diretamente, pelo triptofano. E, de fato, a fentanila não tem fenol nenhum.
+
+Isso encerra um debate que durou décadas. O fenol não era uma exigência absoluta do farmacóforo: era a solução que a natureza tinha encontrado para ativar o receptor pela rota do subsítio polar. Existindo outra rota, outra química serve.
+
+Para fechar, uma reflexão de saúde pública que eu considero obrigatória num curso de química farmacêutica.
+
+Potência, por si só, não é perigo. Um fármaco potente usado por profissional treinado, com diluição adequada e monitorização, é seguro. O perigo nasce da combinação de três coisas: potência alta, curva dose-resposta íngreme e escala de massa minúscula.
+
+Faça a conta. Uma dose analgésica de fentanila está na casa de dezenas de microgramas. Uma dose letal de carfentanila está na casa do micrograma. Quando esses compostos aparecem como adulterantes de heroína ou em comprimidos falsificados, nenhuma mistura artesanal consegue homogeneizar microgramas de pó ativo em gramas de excipiente. O resultado é que comprimidos da mesma remessa têm doses que variam em ordens de grandeza.
+
+É por isso que a fentanila ilícita mudou a epidemiologia da overdose no mundo. E é por isso que a naloxona de resgate, que foi calibrada numa era de heroína, passou a exigir doses repetidas: a afinidade e a duração dos novos agonistas não são as mesmas.
+
+Uma molécula brilhantemente projetada para a sala de cirurgia tornou-se, fora dela, um problema de saúde pública de escala global. Vale pensar nisso: o mesmo raciocínio estrutural que nos permite projetar potência nos obriga a pensar no contexto de uso.
+
+[TEXTO PARA O SINTETIZADOR — termina aqui]
+
+REFERÊNCIAS CITADAS NESTA FAIXA
+Zhuang Y et al. Molecular recognition of morphine and fentanyl by the human μ-opioid receptor. Cell 2022. https://doi.org/10.1016/j.cell.2022.09.041
+(DOI resolvido e conferido; não consta como retratado. Artigo não lido na íntegra. Todas as distâncias e contagens de contato citadas nesta faixa foram medidas por nós nos arquivos PDB 8EF5 e 8EF6, com os critérios declarados no texto, e não retiradas do artigo.)

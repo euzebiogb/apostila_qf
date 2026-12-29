@@ -1,0 +1,50 @@
+FAIXA 08 — REA 4: A ESCADA DA SIMPLIFICAÇÃO, DEGRAUS 1 A 3
+Seção da página: "REA 4 — a escada da simplificação molecular", degraus 1, 2 e 3
+Duração estimada: 7 a 8 minutos
+
+[TEXTO PARA O SINTETIZADOR — começa aqui]
+
+Esta é a espinha dorsal do capítulo. A pergunta que organizou cinquenta anos de química medicinal foi simples de enunciar e difícil de responder: de quantos dos cinco anéis da morfina nós realmente precisamos?
+
+A resposta, degrau por degrau, foi: de muito menos do que se imaginava.
+
+Antes de descer a escada, vale lembrar por que alguém faria isso. Três motivos. Primeiro, síntese: cada anel a menos é uma rota mais curta e mais barata. Segundo, propriedade: tirar anéis polares em geral aumenta a lipofilia e melhora a via oral. E terceiro, e mais profundo, conhecimento: cada anel removido testa uma hipótese sobre o farmacóforo. Se a atividade some, aquele anel importava. Se a atividade sobrevive, ele não era essencial.
+
+Degrau um: os morfinanos. Fora o anel E.
+
+Retirar a ponte éter entre os carbonos quatro e cinco, que é o anel E, dá os morfinanos, tetracíclicos. E aqui veio a primeira surpresa: a atividade não só sobrevive como melhora. Sem o éter, a molécula fica mais lipofílica e a biodisponibilidade oral sobe.
+
+O representante clássico é o levorfanol: cerca de oito vezes a potência da morfina, meia-vida longa, boa via oral. Tem até um detalhe moderno interessante, que é apresentar agonismo relativamente enviesado para a via da proteína G. A meia-vida longa é faca de dois gumes: facilita o esquema de doses, mas dificulta a titulação e pode acumular no plasma. Em compensação, a tolerância cruzada incompleta com outros opioides é uma vantagem na chamada rotação de opioides, quando o paciente perde resposta a um fármaco e troca de molécula.
+
+E agora o par que eu prometi na faixa do farmacóforo.
+
+O enantiômero do levorfanol, com o fenol metilado, é o dextrometorfano. Ele não tem afinidade opioide significativa nenhuma. É antitussígeno de ação central e antagonista do receptor NMDA. Em doses supraterapêuticas produz dissociação e alucinações, justamente pelo bloqueio NMDA, e por isso tem abuso recreativo.
+
+Pare e aprecie o contraste. Um dos dois é opioide potente, controlado por receita amarela. O outro está no xarope de tosse vendido sem receita. Fórmula molecular idêntica. Massa molar idêntica. Espectro de infravermelho idêntico. Lipofilia idêntica. A única diferença é a configuração absoluta, e o receptor mi só reconhece uma delas. Se algum dia você precisar explicar em uma frase por que estereoquímica importa em farmacologia, use este par.
+
+Degrau dois: os benzomorfanos. Fora também o anel C.
+
+Agora removemos mais um anel, e sobra um sistema tricíclico, preso por uma ponte dois, seis-metano. Essa ponte é importante: ela preserva a rigidez conformacional que mantém o farmacóforo na geometria certa. Note que não estamos apenas cortando: estamos cortando e mantendo a restrição conformacional. Se simplesmente deixássemos a molécula flexível, perderíamos a vantagem que a rigidez da morfina nos deu.
+
+A metazocina é a prova de conceito: o esqueleto mínimo funciona, e ela é um agonista moderado. Nunca teve vantagem clínica, ficou como ferramenta de pesquisa. Mas provou o ponto: três anéis bastam.
+
+A fenazocina é a mesma estrutura com um nitrogênio fenetila. E, como a regra do nitrogênio prevê, ela é equipotente ou superior à morfina. Repare que estamos aplicando, num esqueleto completamente diferente, a mesma alavanca que aprendemos na seção anterior. É assim que se usa relação estrutura-atividade: a regra é transferível entre esqueletos quando o farmacóforo é o mesmo.
+
+A pentazocina tem um nitrogênio dimetilalila, também chamado prenila. Ela é agonista no receptor capa e agonista parcial ou antagonista no mi. O resultado clínico é analgesia com efeito teto e menor potencial de abuso. O preço é a disforia e as alucinações do capa, e o risco de precipitar abstinência em quem usa agonista total.
+
+Degrau três: as quatro-fenilpiperidinas. Sobra um anel além do aromático.
+
+Em mil novecentos e trinta e nove, Eisleb e Schaumann, na Hoechst, procuravam um espasmolítico, algo parecido com a atropina. Sintetizaram a meperidina, que no Brasil também é conhecida como petidina, e só depois descobriram que ela era analgésica.
+
+Esse achado acidental derrubou dois dogmas ao mesmo tempo. Primeiro, que seria necessário um esqueleto policíclico. E segundo, mais chocante na época, que seria necessária a hidroxila fenólica. A meperidina não tem fenol nenhum, e mesmo assim funciona.
+
+Ela tem cerca de um décimo da potência da morfina, é mais lipofílica e tem início rápido. Mas carrega três problemas que fizeram dela um fármaco em desuso crescente. O metabólito normeperidina acumula e é convulsivante, sobretudo em uso repetido e em insuficiência renal. Ela tem efeito antimuscarínico, que causa taquicardia. E tem risco de síndrome serotoninérgica em associação com inibidores da monoaminoxidase.
+
+A cetobemidona é a variação que vale citar: troca o éster por uma cetona e devolve o fenol, em posição meta. A potência sobe para o nível da morfina, porque a geometria da cetona imita melhor o arranjo do morfinano. É um belo exemplo de bioisosterismo com ganho de potência, ainda que o uso clínico seja restrito a poucos países.
+
+Olhando para trás, três degraus descidos: cinco anéis viraram quatro, depois três, depois praticamente um. E a atividade sobreviveu em todos. O farmacóforo é mais tolerante do que o esqueleto sugeria, e isso abriu a porta para o degrau seguinte, que produziu as moléculas mais potentes da medicina.
+
+[TEXTO PARA O SINTETIZADOR — termina aqui]
+
+REFERÊNCIAS CITADAS NESTA FAIXA
+Nenhuma referência primária nova; os marcos históricos desta faixa estão citados na própria página.

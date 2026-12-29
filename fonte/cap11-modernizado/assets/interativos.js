@@ -235,3 +235,39 @@
 
   pronto(() => { subtipos(); sinapses(); mecanismos(); casos(); });
 })();
+
+/* ---- faixa de narração por seção -------------------------------------
+   <div class="faixa" data-faixa="04" data-min="7"></div> procura o arquivo
+   audio/faixa-04.mp3 ao lado da página. Enquanto o arquivo não existir, o
+   bloco permanece oculto: a página funciona igual, com ou sem narração. */
+(function () {
+  function montar(el) {
+    var n = el.getAttribute("data-faixa");
+    if (!n) return;
+    var min = el.getAttribute("data-min");
+    var a = document.createElement("audio");
+    a.controls = true;
+    a.preload = "metadata";
+    a.src = (el.getAttribute("data-dir") || "audio/") + "faixa-" + n + ".mp3";
+    var ico = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    ico.setAttribute("class", "fx-ico");
+    ico.setAttribute("viewBox", "0 0 24 24");
+    ico.innerHTML = '<path fill="currentColor" d="M12 3a7 7 0 0 0-7 7v4a3 3 0 0 0 3 3h1v-6H7v-1a5 5 0 0 1 10 0v1h-2v6h1a3 3 0 0 0 3-3v-4a7 7 0 0 0-7-7z"/>';
+    var t = document.createElement("div");
+    t.className = "fx-txt";
+    t.innerHTML = "<b>Ouvir esta seção</b>" + (min ? "narração de cerca de " + min + " min" : "narração");
+    el.appendChild(ico); el.appendChild(t); el.appendChild(a);
+    a.addEventListener("error", function () { el.classList.remove("ok"); });
+    a.addEventListener("loadedmetadata", function () { el.classList.add("ok"); });
+    // o arquivo só é buscado agora, uma vez, para decidir se o bloco aparece
+    fetch(a.src, { method: "HEAD" })
+      .then(function (r) { if (r.ok) el.classList.add("ok"); })
+      .catch(function () {});
+  }
+  function iniciar() {
+    var fs = document.querySelectorAll(".faixa[data-faixa]");
+    for (var i = 0; i < fs.length; i++) montar(fs[i]);
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", iniciar);
+  else iniciar();
+})();

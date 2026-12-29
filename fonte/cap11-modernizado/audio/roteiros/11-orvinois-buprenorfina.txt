@@ -1,0 +1,45 @@
+FAIXA 11 — ORVINÓIS: A PONTE 6,14 E A BUPRENORFINA
+Seção da página: "Orvinóis: a ponte 6,14 e a buprenorfina"
+Duração estimada: 5 a 6 minutos
+
+[TEXTO PARA O SINTETIZADOR — começa aqui]
+
+Até agora, a história do capítulo foi de simplificação: tirar anéis, tirar grupos, chegar ao mínimo. Esta seção vai na direção oposta, e por isso ela é instrutiva.
+
+Nos anos mil novecentos e sessenta, Kenneth Bentley, trabalhando na empresa britânica Reckitt and Sons, partiu da tebaína e fez uma reação de Diels-Alder. A tebaína tem um sistema diênico no anel C, e isso a torna um dieno pronto para cicloadição. O resultado é uma ponte entre os carbonos seis e quatorze, que pode ser uma ponte etano ou uma ponte eteno, dependendo do dienófilo usado e do processamento posterior.
+
+Pense no que essa ponte faz geometricamente. Ela acrescenta um braço rígido, perpendicular ao plano do esqueleto, que projeta um substituinte volumoso para dentro de uma região do receptor que nenhum morfinano alcançava. Não é um ajuste fino: é acesso a um território novo.
+
+O trabalho de Bentley e Hardy, publicado no Jornal da Sociedade Americana de Química em mil novecentos e sessenta e sete, descreve essa classe, que ficou conhecida como orvinóis. E os resultados foram, em potência, os mais extremos já obtidos com esqueleto morfinânico.
+
+Vamos a três moléculas da família, porque elas demonstram um princípio em estado puro.
+
+A primeira é a etorfina. Ponte seis, quatorze-eteno. No carbono sete, um grupo com hidroxila e cadeia propílica. No nitrogênio, metila. Resultado: agonista total com potência de mil a três mil vezes a morfina.
+
+Essa é a molécula do frasco M noventa e nove, usada na medicina veterinária de grandes animais. É o fármaco que permite imobilizar um elefante com o volume que cabe num dardo. E, por isso mesmo, é letal para humanos por contato acidental. Veterinários que trabalham com ela mantêm o antagonista ao alcance da mão, por protocolo.
+
+A segunda é a diprenorfina. Mesma ponte. No carbono sete, um grupo dimetilcarbinol. E no nitrogênio, ciclopropilmetila. Resultado: antagonista. Ela é, justamente, o reversor da etorfina no campo.
+
+Pare e repare no que acabou de acontecer. Duas moléculas com o mesmo esqueleto, a mesma ponte, substituintes parecidos no carbono sete. Uma é o agonista mais potente que você vai encontrar em uso prático. A outra é o antagonista que a reverte. A diferença entre elas está, em essência, no substituinte do nitrogênio. É a mesma regra que aprendemos na faixa sete, agora aplicada no esqueleto mais exótico do capítulo. A regra é robusta.
+
+A terceira é a buprenorfina, e ela merece uma discussão própria porque é, hoje, um dos fármacos mais importantes do mundo em saúde pública.
+
+Ponte seis, quatorze-etano, portanto saturada. No carbono sete, um grupo terc-butila volumoso. No nitrogênio, ciclopropilmetila.
+
+A buprenorfina é agonista parcial no receptor mi, com afinidade altíssima, e antagonista no capa. Mas a característica que define o seu comportamento clínico não é nem a afinidade nem a eficácia parcial isoladamente: é a cinética. A dissociação do receptor é lentíssima, com meia-vida de dissociação que se mede em dezenas de horas. Na prática, uma meia-vida de efeito de vinte e quatro a sessenta horas.
+
+A consequência clínica é o efeito teto para depressão respiratória. Como agonista parcial, por mais que você aumente a dose, a ativação total do sistema não ultrapassa um certo nível. E é exatamente isso que faz dela o fármaco de escolha no transtorno por uso de opioides: ela ocupa os receptores, com afinidade enorme e por muito tempo, entregando ativação suficiente para evitar abstinência e fissura, mas com um limite superior de depressão respiratória.
+
+E o outro lado da mesma moeda, que já mencionei e repito porque é erro clínico comum: por ter afinidade muito maior, a buprenorfina desloca agonistas totais do receptor. Se o paciente ainda tem agonista total ocupando receptores, a troca abrupta derruba a ativação e precipita abstinência. Por isso a buprenorfina só é iniciada quando já há abstinência leve a moderada instalada.
+
+Para encerrar, a síntese desta seção, que eu considero uma das frases mais importantes do capítulo.
+
+Etorfina, diprenorfina e buprenorfina diferem em dois pontos: o substituinte do nitrogênio e o volume do grupo no carbono sete. O primeiro decide agonista contra antagonista. O segundo ajusta a afinidade e, principalmente, a cinética de dissociação.
+
+E a buprenorfina é o caso em que a cinética virou o mecanismo. O que a torna segura não é apenas a eficácia parcial: é o tempo de residência no receptor. Durante muitos anos a química medicinal otimizou afinidade de equilíbrio, aquele número que chamamos de K i. Hoje sabemos que, para muitos alvos, a constante de dissociação cinética, o tempo que a molécula permanece ligada, prevê melhor o comportamento in vivo do que a afinidade de equilíbrio. A buprenorfina é o exemplo clássico, e é por isso que ela aparece em quase toda revisão sobre tempo de residência de fármacos.
+
+[TEXTO PARA O SINTETIZADOR — termina aqui]
+
+REFERÊNCIAS CITADAS NESTA FAIXA
+Bentley KW, Hardy DG. Novel analgesics and molecular rearrangements in the morphine–thebaine group. J Am Chem Soc 1967. https://doi.org/10.1021/ja00989a030
+(DOI resolvido e conferido; não consta como retratado. Artigo não lido na íntegra: citado como a publicação original da classe dos orvinóis.)
