@@ -1,0 +1,1158 @@
+# Opioides {#sec-opioides}
+
+```{=html}
+<link rel="stylesheet" href="assets/interativos.css">
+<script src="assets/3Dmol-min.js"></script>   <!-- 3Dmol local: a página funciona sem internet -->
+<script src="assets/interativos.js"></script>
+```
+
+```{python}
+#| include: false
+from molviz import *          # padrão único de visualização do livro
+from opioides import SMILES as O, s
+```
+
+::: {.callout-tip title="Como estudar este capítulo" icon=false}
+Este capítulo tem um eixo só: **a estrutura da morfina foi sendo demolida, pedaço por pedaço, para
+descobrir o que era essencial**. Cada classe de opioide que existe hoje é um degrau dessa demolição.
+
+Cada fármaco é contado em quatro camadas, sempre com a mesma cor de caixa:
+
+* 📜 **História** — de onde veio a molécula e que problema ela resolvia;
+* ⚛️ **Nível atômico** — quais átomos do fármaco tocam quais átomos do receptor;
+* 🧪 **REA** — o que muda quando mudamos a estrutura;
+* ⚠️ **Estrutura → efeito adverso** — por que a molécula também faz o que não queremos.
+
+Os painéis de REA seguem sempre o mesmo formato: **o que muda → o efeito farmacológico →
+⚠️ a consequência clínica**, com os átomos alterados em verde sobre o protótipo. As figuras 3D
+usam o padrão do livro: **proteína em cinza**, **ligante com carbonos laranja**, **resíduos do
+sítio em azul-petróleo**, interações em tracejado. Os quadros "✍️ Teste rápido" corrigem na hora.
+:::
+
+**Objetivos de aprendizagem.** Ao final, você deverá ser capaz de: (1) desenhar o farmacóforo
+opioide e justificar cada um de seus elementos em termos de resíduos do receptor μ; (2) percorrer a
+escada da simplificação molecular — morfina → morfinano → benzomorfano → fenilpiperidina →
+anilidopiperidina → difenilpropilamina — explicando o que cada degrau ganha e o que perde;
+(3) prever se uma modificação no nitrogênio transforma agonista em antagonista; (4) explicar, com
+distâncias reais de estruturas experimentais, por que a fentanila é cem vezes mais potente que a
+morfina e por que ela dispensa a hidroxila fenólica; (5) relacionar lipofilia, pKa e grupos lábeis
+ao início de ação, à duração e ao potencial de abuso; (6) prever efeitos adversos a partir da
+estrutura.
+
+## Do ópio à morfina: seis mil anos em uma linha do tempo
+
+A papoula (*Papaver somniferum*) acompanha a medicina desde antes da escrita. O que muda, em 1804, é
+que pela primeira vez um princípio ativo é **isolado, pesado e dosado**. É dessa mudança — da
+preparação para a molécula — que nasce a química farmacêutica.
+
+```{python}
+#| label: fig-timeline
+#| fig-cap: "Linha do tempo do ópio e da morfina. Clique em cada marco."
+#| echo: false
+mecanismo([
+ {"rotulo": "≈3400 a.C. · Suméria",
+  "img": "img/papoula.jpg",
+  "texto": "Os sumérios cultivam a papoula e a chamam de <b>hul gil</b>, a “planta da alegria”. "
+           "O látex seco da cápsula imatura é o ópio: uma mistura de mais de vinte alcaloides."},
+ {"rotulo": "≈1550 a.C. · Papiro de Ebers",
+  "img": "img/papiro-ebers.jpg",
+  "texto": "O Egito já registra a papoula por escrito, com indicação e posologia — medicina baseada "
+           "em observação, não em magia. Entre os usos, acalmar crianças que choram, o que custaria "
+           "muitas vidas ao longo dos milênios seguintes."},
+ {"rotulo": "1527 · Láudano de Paracelso",
+  "img": "img/laudano.jpg",
+  "texto": "Paracelso dissolve ópio em álcool e cria o <b>láudano</b>. A inovação é farmacotécnica: "
+           "o etanol extrai os alcaloides e dá uma preparação líquida dosável — mas o teor de "
+           "morfina ainda varia de lote para lote, de planta para planta."},
+ {"rotulo": "séc. XIX · O ópio como commodity",
+  "img": "img/antro-opio.jpg",
+  "texto": "As Guerras do Ópio (1839–1842 e 1856–1858) são travadas para <i>forçar</i> a China a "
+           "importar ópio cultivado na Índia britânica. Ao mesmo tempo, na Inglaterra vitoriana, o "
+           "láudano é vendido em mercearias, sem receita, inclusive em xaropes para bebês."},
+ {"rotulo": "1804 · Sertürner isola a morfina",
+  "img": "img/serturner.png",
+  "texto": "Friedrich Sertürner, aprendiz de boticário em Paderborn, extrai do ópio um sólido "
+           "cristalino e básico — o <b>primeiro alcaloide isolado de uma planta</b>. Testa em si "
+           "mesmo e em três amigos, quase os mata, e batiza a substância de morfina, por Morfeu. "
+           "Pela primeira vez a dose é reprodutível."},
+ {"rotulo": "1853 · A seringa hipodérmica",
+  "img": "img/squibb-morfina.jpg",
+  "texto": "A injeção leva a morfina direto à circulação e contorna o metabolismo de primeira "
+           "passagem. Na Guerra Civil Americana a morfina é usada com generosidade; a epidemia de "
+           "dependência que se segue ganha o nome de “doença do soldado”. O frasco traz, lado a "
+           "lado, <b>POISON</b> e <b>MAY BE HABIT FORMING</b>."},
+ {"rotulo": "1874–1898 · A heroína",
+  "img": "img/papoula.jpg",
+  "texto": "C. R. Alder Wright acetila os dois hidroxilos da morfina. Em 1898 a Bayer lança o "
+           "produto como antitussígeno “sem risco de dependência”. É o primeiro grande erro de "
+           "projeto da classe, e o estudaremos em detalhe: acetilar <i>não</i> muda o alvo, muda a "
+           "velocidade de chegada — e é a velocidade que vicia."},
+ {"rotulo": "1925–1952 · Estrutura e síntese",
+  "img": "img/serturner.png",
+  "texto": "Robinson e Gulland propõem a estrutura pentacíclica em 1925; Gates e Tschudi completam "
+           "a síntese total em 1952. Entre as duas datas, a química medicinal passa a poder "
+           "<i>desenhar</i> análogos em vez de apenas extrair."},
+])
+```
+
+### Os três alcaloides que importam
+
+O ópio contém mais de vinte alcaloides, mas três sustentam o capítulo inteiro: a **morfina** é o
+protótipo; a **codeína** é a morfina metilada no fenol, e é um pró-fármaco; a **tebaína** não tem
+uso clínico próprio — é tóxica e convulsivante — mas é a matéria-prima semissintética de quase tudo
+o que veio depois, da oxicodona à buprenorfina.
+
+```{python}
+#| label: fig-alcaloides
+#| fig-cap: "Os três alcaloides do ópio que sustentam a classe. Em verde, o que difere da morfina."
+#| echo: false
+serie2d(s("morfina", "codeína", "tebaína"), referencia=O["morfina"])
+```
+
+::: {.historia}
+**A morfina e o nascimento da dose.** Antes de 1804, prescrever ópio era prescrever uma incógnita: o
+teor de morfina do látex varia com a cultivar, o clima e o ponto de colheita. Depois de Sertürner,
+pela primeira vez um médico pôde escrever um número e esperar o mesmo efeito. Toda a farmacologia
+quantitativa — curva dose-resposta, potência relativa, índice terapêutico — depende desse passo.
+:::
+
+## O farmacóforo opioide
+
+A morfina é **pentacíclica e rígida**. Essa rigidez foi um presente para a química medicinal: como a
+molécula quase não muda de conformação, a distância entre seus grupos funcionais é praticamente fixa,
+e foi possível deduzir o farmacóforo — o conjunto mínimo de características que um ligante precisa
+ter — muito antes de existir qualquer estrutura do receptor.
+
+```{python}
+#| label: fig-farmacoforo
+#| fig-cap: "Os três elementos do farmacóforo opioide na morfina: o anel aromático A com a hidroxila fenólica em C-3 (azul), o nitrogênio básico protonado em pH fisiológico (vermelho) e a separação rígida entre eles, imposta pelos anéis."
+#| echo: false
+estrutura2d(O["morfina"], "morfina",
+            papeis={"aceptor": "c1ccc(O)cc1", "cation": "[NX3;H0;!$(NC=O)]"})
+```
+
+São três exigências:
+
+1. **Um anel aromático**, o anel A, carregando uma hidroxila fenólica em C-3;
+2. **Um nitrogênio básico** (p*K*~a~ ≈ 8), protonado em pH fisiológico, que fará uma ponte salina;
+3. **Uma separação fixa** entre os dois, imposta pelo esqueleto — na morfina, cerca de 5 Å, com o
+   nitrogênio deslocado para fora do plano do anel aromático.
+
+```{python}
+#| label: fig-3d-morfina
+#| fig-cap: "Conformação 3D da morfina com a distância entre o nitrogênio e o anel aromático — a medida que todo o resto do capítulo tenta reproduzir com esqueletos cada vez mais simples."
+#| echo: false
+ligante3d(O["morfina"], "morfina", medir=[("[NX3;H0;!$(NC=O)]", "c1ccc(O)cc1")])
+```
+
+A estereoquímica é absoluta: apenas a (−)-morfina natural é analgésica. Seu enantiômero sintético,
+a (+)-morfina, é inativo. Guarde esse fato: ele voltará, com consequências comerciais, nos
+morfinanos — onde um enantiômero virou analgésico opioide e o outro virou xarope para tosse.
+
+::: {.quiz data-resposta="3"}
+Por que a rigidez da morfina foi uma vantagem para quem queria deduzir o farmacóforo?
+
+- Porque moléculas rígidas são sempre mais potentes que moléculas flexíveis
+- Porque a rigidez impede o metabolismo hepático
+- Porque com poucos graus de liberdade conformacional a geometria entre os grupos farmacofóricos é praticamente fixa, e pode ser medida
+- Porque só moléculas rígidas atravessam a barreira hematoencefálica
+
+::: {.quiz-exp}
+Uma molécula flexível adota muitas conformações, e não se sabe qual delas é a bioativa. Na morfina,
+a distância e o ângulo entre o anel A e o nitrogênio são essencialmente os mesmos em qualquer
+conformação acessível — por isso serviram de régua para projetar análogos. Rigidez não garante
+potência (vários análogos rígidos são inativos) nem protege do metabolismo.
+:::
+:::
+
+## O alvo, em nível atômico: o receptor μ
+
+Durante quase dois séculos o farmacóforo opioide foi uma inferência indireta. Em 2012 a *Nature*
+publicou, no mesmo número, as primeiras estruturas cristalográficas dos receptores μ, δ e κ. Desde
+2018 temos também estruturas de criomicroscopia eletrônica do receptor μ **ativo**, acoplado à
+proteína G~i~ e com agonistas clássicos no sítio. Duas delas sustentam este capítulo:
+
+| Estrutura | O que mostra | Ligante |
+|---|---|---|
+| **8EF6** | receptor μ ativo, acoplado a G~i~ | **morfina** |
+| **8EF5** | receptor μ ativo, acoplado a G~i~ | **fentanila** |
+| **4DKL** | receptor μ **inativo** | β-funaltrexamina (antagonista) |
+| **5C1M** | receptor μ ativo | BU72 (agonista morfinano N-fenetil) |
+
+: Estruturas usadas neste capítulo. Todas foram obtidas do RCSB PDB; os mapas de interação deste
+capítulo são **projetados a partir delas**, não copiados de esquemas.
+
+```{python}
+#| label: fig-mu-geral
+#| fig-cap: "O receptor μ-opioide (estrutura 8EF6, cadeia do receptor) com a morfina no sítio ortostérico. Sete hélices transmembranares; o sítio fica no terço extracelular do feixe."
+#| echo: false
+proteina("pdbs/8EF6_mu_morfina.pdb", cadeia="R", destacar_hetero=["MOI"],
+         titulo="receptor μ-opioide ativo com morfina (PDB 8EF6)")
+```
+
+### A morfina no sítio
+
+```{python}
+#| label: fig-morfina-sitio
+#| fig-cap: "A morfina no sítio do receptor μ. O nitrogênio protonado ancora no carboxilato do Asp149 (3.32); o esqueleto fica envolvido por Tyr150, Met153, Val238, Trp295, Ile298, His299 e Tyr328."
+#| echo: false
+complexo("pdbs/8EF6_mu_morfina.pdb", "MOI", cadeia="R",
+         titulo="morfina no receptor μ (PDB 8EF6)")
+```
+
+```{python}
+#| label: fig-morfina-mapa
+#| fig-cap: "Mapa de interação 2D da morfina, projetado a partir da estrutura 8EF6 — cada resíduo está na direção em que realmente se encontra, com a distância medida na própria estrutura."
+#| echo: false
+mapa2d("pdbs/8EF6_mu_morfina.pdb", "MOI", smiles=O["morfina"], cadeia="R",
+       titulo="morfina · receptor μ (8EF6)")
+```
+
+::: {.atomico}
+**Os números da estrutura 8EF6.** O nitrogênio protonado da morfina está a **3,67 Å** de um oxigênio
+do carboxilato do **Asp149** (posição 3.32 na numeração de Ballesteros-Weinstein) — a ponte salina
+que define a classe. O esqueleto pentacíclico fica cercado por uma parede hidrofóbica: Tyr150,
+Met153, Val238, Ile298, Val302, Ile324.
+
+Repare na ligação de hidrogênio de 2,8 Å com a **Tyr150** no mapa acima: ela é feita pelo oxigênio
+do **éter 4,5**, não pelo fenol. E a hidroxila fenólica em C-3? Nesta estrutura ela **não faz
+nenhuma ligação de hidrogênio direta com a proteína**: seu parceiro polar mais próximo, a mesma
+hidroxila da Tyr150, está a 4,75 Å, e o **His299** (6.52) está a 6,8 Å. Essa é exatamente a distância que se espera de uma ponte **mediada
+por uma molécula de água** — descrita em vários trabalhos e não modelada nesta densidade. Guarde
+esse detalhe: ele é a diferença entre a morfina e a fentanila, e volta na @sec-fentanila.
+:::
+
+Uma consequência prática da numeração: a literatura mais antiga, baseada no receptor de rato
+(estrutura 4DKL), fala em **Asp147, Trp293, His297 e Tyr326**. As estruturas de criomicroscopia
+recentes, com a construção humana, numeram os mesmos resíduos como **Asp149, Trp295, His299 e
+Tyr328**. Para evitar confusão, a literatura usa a numeração de Ballesteros-Weinstein, que é
+independente da espécie: **3.32, 6.48, 6.52 e 7.43**. Os três sistemas convivem no mesmo artigo com
+frequência incômoda.
+
+```{python}
+#| label: fig-mu-regioes
+#| fig-cap: "O sítio do receptor μ por função. Em vermelho a âncora iônica (Asp149, 3.32); em roxo o interruptor conformacional (Trp295, 6.48); em azul o subsítio polar do fenol (Tyr150 e His299); em verde o bolso menor entre TM2 e TM3 (Gln126, Asn129, Trp135), que fica vazio quando o ligante é a morfina."
+#| echo: false
+sitio3d("pdbs/8EF5_mu_fentanila.pdb",
+        [("âncora iônica (Asp149, 3.32)", "#c62828", [149]),
+         ("interruptor (Trp295, 6.48)", "#6a1b9a", [295]),
+         ("subsítio do fenol (Tyr150, His299)", "#1565c0", [150, 299]),
+         ("bolso menor TM2/TM3", "#2e7d32", [126, 129, 135])],
+        cadeia="R", ligante="7V7",
+        titulo="as quatro regiões funcionais do sítio μ (PDB 8EF5)")
+```
+
+::: {.quiz data-resposta="2"}
+A ponte salina entre o nitrogênio do opioide e o Asp149 (3.32) é indispensável para a ligação.
+O que acontece se trocarmos a amina terciária da morfina por um **amônio quaternário**, com carga
+permanente?
+
+- Perde a ponte salina, porque a carga deixa de existir
+- Mantém a ponte salina, mas a molécula deixa de atravessar a barreira hematoencefálica e perde o efeito central
+- Aumenta a potência central, porque a carga fica garantida
+- Não muda nada, porque a amina já está protonada em pH 7,4
+
+::: {.quiz-exp}
+A carga permanente **ajuda** na interação com o Asp149 — mas impede a travessia da barreira
+hematoencefálica, que exige uma fração não ionizada. É precisamente essa a estratégia da
+**metilnaltrexona**, um antagonista que age apenas na periferia, e que estudaremos nos PAMORAs.
+A amina terciária existe justamente para que haja equilíbrio: a fração neutra atravessa, a fração
+protonada liga.
+:::
+:::
+
+## REA 1 — as posições 3 e 6 da morfina {#sec-rea36}
+
+O primeiro conjunto de análogos da morfina nasceu da pergunta mais simples possível: *e se
+mexermos nas duas hidroxilas?* A resposta é uma aula inteira de farmacocinética, porque nenhuma
+dessas modificações muda o alvo — todas mudam a **velocidade e a via de chegada**.
+
+```{python}
+#| label: fig-rea-36
+#| fig-cap: "REA das posições 3 e 6 da morfina. Em verde, o que mudou em relação à morfina."
+#| echo: false
+rea([
+ {"nome": "morfina", "smiles": O["morfina"],
+  "muda": "protótipo: 3-OH fenólico e 6-OH alílico",
+  "efeito": "agonista total μ; p*K*~a~ ≈ 8,0; logP ≈ 0,9 — polar demais para entrar rápido no SNC",
+  "adverso": "constipação, depressão respiratória, dependência; só 25 % de biodisponibilidade oral"},
+ {"nome": "codeína", "smiles": O["codeína"],
+  "muda": "**3-OMe**: o fenol é metilado",
+  "efeito": "afinidade μ cai ~200×. É **pró-fármaco**: a CYP2D6 O-desmetila ~10 % em morfina",
+  "adverso": "metabolizadores ultrarrápidos (duplicação do gene CYP2D6) produzem morfina demais — mortes em crianças pós-amigdalectomia e em lactentes amamentados"},
+ {"nome": "heroína", "smiles": O["heroína"],
+  "muda": "**3-OAc e 6-OAc**: ambos os hidroxilos acetilados",
+  "efeito": "logP sobe de 0,9 para ~1,6; atravessa a barreira hematoencefálica ~100× mais rápido. Em si tem baixa afinidade: é pró-fármaco",
+  "adverso": "é a **velocidade** que vicia: o pico abrupto de concentração central é o que produz o *rush* e o reforço"},
+ {"nome": "6-acetilmorfina", "smiles": O["6-acetilmorfina"],
+  "muda": "só o **6-OAc** sobrevive à hidrólise rápida do éster fenólico",
+  "efeito": "é o metabólito ativo da heroína dentro do SNC, agonista μ potente",
+  "adverso": "marcador forense exclusivo do uso de heroína: distingue heroína de morfina terapêutica"},
+ {"nome": "hidromorfona", "smiles": O["hidromorfona"],
+  "muda": "**6-cetona** e redução da dupla 7,8",
+  "efeito": "5 a 7× mais potente que a morfina; não gera o metabólito 6-glicuronídeo",
+  "adverso": "potência alta em volume pequeno — útil na dor oncológica, perigoso em erro de diluição"},
+], referencia=O["morfina"])
+```
+
+::: {.toxico}
+**Por que a heroína vicia mais que a morfina, se o alvo é o mesmo?** Porque o reforço depende da
+**derivada**, não do valor. Acetilar as duas hidroxilas não aumenta a afinidade pelo receptor — a
+heroína tem afinidade *menor* que a morfina. O que ela faz é atravessar a barreira hematoencefálica
+muito mais depressa, produzindo um pico de ocupação de receptores em segundos. O mesmo princípio
+explica por que a oxicodona de liberação prolongada triturada se tornou um problema de saúde
+pública: o comprimido inteiro é um perfil lento; triturado, é um pico.
+:::
+
+```{python}
+#| label: tbl-rea-36
+#| echo: false
+rea_tabela([
+ ("Metilar o 3-OH (codeína)", "Afinidade μ cai ~200×; vira pró-fármaco da CYP2D6", "Analgesia imprevisível: depende do genótipo do paciente"),
+ ("Acetilar 3-OH e 6-OH (heroína)", "logP ↑; entrada no SNC muito mais rápida", "Potencial de abuso máximo da classe"),
+ ("Oxidar o 6-OH a cetona + saturar 7,8", "Potência ↑ 5–7× (hidromorfona)", "Dose equianalgésica em volume mínimo; erro de diluição é fatal"),
+])
+```
+
+## REA 2 — a família da tebaína: 14-OH e a 6-cetona
+
+A tebaína é inútil como fármaco e indispensável como matéria-prima. Dela saem, por oxidação e
+hidrogenação catalítica, os opioides semissintéticos que dominam a prescrição hospitalar.
+
+```{python}
+#| label: fig-rea-tebaina
+#| fig-cap: "A família semissintética derivada da tebaína. Em verde, o que mudou em relação à morfina."
+#| echo: false
+rea([
+ {"nome": "hidrocodona", "smiles": O["hidrocodona"],
+  "muda": "3-OMe + 6-cetona + 7,8-dihidro",
+  "efeito": "pró-fármaco da CYP2D6, como a codeína, mas mais potente; antitussígeno e analgésico",
+  "adverso": "mesma armadilha farmacogenética da codeína"},
+ {"nome": "oxicodona", "smiles": O["oxicodona"],
+  "muda": "acrescenta a **14-OH** à hidrocodona",
+  "efeito": "a hidroxila em C-14 aumenta a afinidade e, principalmente, dá atividade **própria**: a oxicodona não depende da CYP2D6 para funcionar",
+  "adverso": "biodisponibilidade oral alta (~60–87 %) e entrada rápida no SNC: o perfil que fez do OxyContin o epicentro da crise dos opioides"},
+ {"nome": "oximorfona", "smiles": O["oximorfona"],
+  "muda": "**3-OH livre** no lugar do 3-OMe da oxicodona",
+  "efeito": "o fenol livre devolve a afinidade máxima: ~10× a morfina. É também o metabólito ativo da oxicodona pela CYP2D6",
+  "adverso": "potência alta por via parenteral; baixa biodisponibilidade oral pelo metabolismo de primeira passagem"},
+], referencia=O["morfina"])
+```
+
+::: {.sar}
+**A regra das três posições.** Até aqui o capítulo já estabeleceu as três alavancas do esqueleto
+morfinânico:
+
+* **C-3 (fenol)** — governa a **afinidade**. Livre: afinidade máxima. Metilado: perde ~200× e vira
+  pró-fármaco. Acetilado: pró-fármaco rápido.
+* **C-6** — governa a **farmacocinética**. Hidroxila: glicuronidação e metabólitos ativos.
+  Cetona: mais potência e um metabolismo mais limpo.
+* **C-14 (hidroxila)** — governa a **eficácia intrínseca**: aumenta a afinidade e, combinada com o
+  substituinte certo no nitrogênio, é o que permite converter agonista em antagonista puro.
+:::
+
+::: {.quiz data-resposta="1"}
+Uma criança de 4 anos recebe codeína após amigdalectomia e evolui com apneia. O laboratório mostra
+concentração de morfina muito acima do esperado para a dose. A explicação mais provável é:
+
+- A criança é metabolizadora ultrarrápida da CYP2D6 e converteu codeína em morfina muito acima dos ~10 % habituais
+- A codeína se ligou diretamente ao receptor μ com afinidade alta
+- A criança não tem CYP2D6 funcional e acumulou codeína
+- A codeína inibiu a glicuronidação hepática da morfina
+
+::: {.quiz-exp}
+A codeína tem o fenol metilado e, por isso, afinidade μ cerca de 200 vezes menor que a morfina:
+ela praticamente **não é analgésica por si**. Todo o efeito vem da fração O-desmetilada pela
+CYP2D6. Quem tem duplicações do gene converte muito mais que os ~10 % esperados. O paciente **sem**
+CYP2D6 funcional tem o problema oposto — não sente analgesia alguma. Foi por causa dessas mortes
+que a FDA e a EMA contraindicaram codeína em menores de 12 anos e após amigdalectomia.
+:::
+:::
+
+## REA 3 — o nitrogênio é o interruptor {#sec-nitrogenio}
+
+Aqui está a descoberta mais elegante da classe: **o substituinte do nitrogênio decide se a molécula
+liga ou desliga o receptor**. A afinidade continua alta — a ponte salina com o Asp149 não depende do
+que está no nitrogênio. O que muda é a **eficácia intrínseca**: a capacidade de estabilizar a
+conformação ativa.
+
+A regra, estabelecida empiricamente nos anos 1950 e explicada estruturalmente só depois de 2012:
+
+* **N-metil** (morfina) → agonista total;
+* **N-fenetil** (N-fenetilnormorfina, fenazocina, fentanila) → agonista **mais potente**, porque a
+  cadeia alcança um bolso lipofílico extra;
+* **N-alil** (nalorfina) → agonista parcial / antagonista misto;
+* **N-ciclopropilmetil** (naltrexona, buprenorfina) → antagonista, ou agonista parcial de altíssima
+  afinidade.
+
+```{python}
+#| label: fig-matriz-n
+#| fig-cap: "O quadrado clássico da REA opioide. Ligue os dois interruptores e veja a molécula mudar de papel farmacológico. As barras são relativas, para comparação dentro do quadro."
+#| echo: false
+matriz_sar(
+  ["6-cetona + 14-OH (núcleo da oximorfona)", "N-alil no lugar do N-metil"],
+  {"00": {"nome": "morfina", "smiles": O["morfina"],
+          "texto": "O protótipo: agonista total do receptor μ.",
+          "barras": [("afinidade μ", 65), ("eficácia intrínseca", 100)]},
+   "10": {"nome": "oximorfona", "smiles": O["oximorfona"],
+          "texto": "A 14-OH e a 6-cetona aumentam a afinidade; o N-metil mantém o agonismo total. "
+                   "Cerca de 10× a potência da morfina.",
+          "barras": [("afinidade μ", 90), ("eficácia intrínseca", 100)]},
+   "01": {"nome": "nalorfina", "smiles": O["nalorfina"],
+          "texto": "Só trocando o N-metil pelo N-alil, a mesma molécula vira <b>antagonista</b> em μ "
+                   "(com agonismo em κ): reverte a depressão respiratória da morfina — mas causa "
+                   "disforia e alucinações, pelo κ.",
+          "barras": [("afinidade μ", 75), ("eficácia intrínseca", 20)]},
+   "11": {"nome": "naloxona", "smiles": O["naloxona"],
+          "texto": "As duas modificações juntas: afinidade altíssima e eficácia praticamente nula. "
+                   "O antídoto da overdose.",
+          "barras": [("afinidade μ", 95), ("eficácia intrínseca", 2)]}},
+  referencia=O["morfina"])
+```
+
+```{python}
+#| label: fig-rea-n
+#| fig-cap: "A série do nitrogênio, do agonista mais potente ao antagonista puro. Em verde, o que mudou em relação à morfina."
+#| echo: false
+rea([
+ {"nome": "normorfina", "smiles": O["normorfina"],
+  "muda": "**N-H**: sem substituinte nenhum",
+  "efeito": "afinidade e potência bem menores que a morfina — o nitrogênio precisa de um substituinte lipofílico",
+  "adverso": "sem uso clínico"},
+ {"nome": "morfina", "smiles": O["morfina"],
+  "muda": "**N-metil**",
+  "efeito": "agonista total; o metil preenche o começo do bolso hidrofóbico",
+  "adverso": "todos os efeitos de classe"},
+ {"nome": "N-fenetilnormorfina", "smiles": O["N-fenetilnormorfina"],
+  "muda": "**N-fenetil** no lugar do N-metil",
+  "efeito": "afinidade μ ~7× maior; 20–30× mais potente *in vivo*. O fenetil alcança o bolso menor entre TM2 e TM3",
+  "adverso": "nunca foi desenvolvida: potência alta demais num ambiente regulatório restritivo"},
+ {"nome": "nalorfina", "smiles": O["nalorfina"],
+  "muda": "**N-alil**",
+  "efeito": "antagonista μ, agonista κ: foi o primeiro reversor de overdose (1954) e revelou que existiam vários receptores",
+  "adverso": "disforia, ansiedade e alucinações — efeitos κ que a tiraram de uso"},
+ {"nome": "naloxona", "smiles": O["naloxona"],
+  "muda": "**N-alil + 14-OH + 6-cetona**",
+  "efeito": "antagonista competitivo puro nos três receptores; reverte em 1–2 min por via venosa",
+  "adverso": "meia-vida de 30–90 min, mais curta que a dos agonistas: o paciente pode voltar a depressão respiratória depois (*renarcotização*)"},
+ {"nome": "naltrexona", "smiles": O["naltrexona"],
+  "muda": "**N-ciclopropilmetil** no lugar do N-alil",
+  "efeito": "antagonista puro, mas com biodisponibilidade oral e meia-vida longa (o metabólito 6-β-naltrexol dura ~13 h)",
+  "adverso": "precipita abstinência aguda se usado antes da desintoxicação completa; hepatotoxicidade em doses altas"},
+], referencia=O["morfina"])
+```
+
+::: {.atomico}
+**Por que o alil desliga e o fenetil liga?** As estruturas explicam. No receptor μ, o
+**Trp295** (6.48) é o *rotamer toggle switch*: ele precisa girar para que a hélice 6 se afaste e
+abra o sítio da proteína G. Um substituinte **curto e rígido** como o alil ou o ciclopropilmetil se
+aloja no caminho desse giro e trava o receptor na conformação inativa. Um substituinte **longo e
+flexível** como o fenetil passa ao largo do interruptor e mergulha num bolso lipofílico lateral — o
+"bolso menor", entre TM2 e TM3 (Gln126, Asn129, Trp135) — puxando as hélices para a conformação
+ativa. Confirme isso você mesmo na @fig-mu-regioes: o bolso verde está vazio quando o ligante é a
+morfina e ocupado quando é a fentanila.
+:::
+
+::: {.quiz data-resposta="4"}
+Um paciente em uso crônico de altas doses de morfina recebe, por engano, uma dose de **buprenorfina**
+(agonista parcial μ de altíssima afinidade). O que se espera?
+
+- Nada, porque agonista parcial não tem efeito próprio
+- Analgesia muito mais intensa, por soma dos efeitos
+- Depressão respiratória grave, por soma dos efeitos
+- Síndrome de abstinência, porque a buprenorfina desloca a morfina do receptor e entrega menos eficácia por receptor ocupado
+
+::: {.quiz-exp}
+É a **abstinência precipitada**, armadilha clássica no início do tratamento com buprenorfina. Como
+sua afinidade é muito maior, ela expulsa o agonista total do receptor; como sua eficácia intrínseca
+é menor, a ativação total cai bruscamente. Por isso a buprenorfina só é iniciada quando o paciente
+já está em abstinência leve a moderada.
+:::
+:::
+
+## REA 4 — a escada da simplificação molecular {#sec-escada}
+
+Essa é a espinha dorsal do capítulo. A pergunta que organizou cinquenta anos de química medicinal
+foi: **de quantos dos cinco anéis da morfina realmente precisamos?** A resposta, degrau por degrau,
+foi: de muito menos do que se imaginava.
+
+### Degrau 1 — morfinanos: fora o anel E
+
+Retirar a ponte éter 4,5 (o anel E) dá os **morfinanos**, tetracíclicos. A atividade não só
+sobrevive como melhora: sem o éter, a molécula fica mais lipofílica e a biodisponibilidade oral
+sobe.
+
+```{python}
+#| label: fig-rea-morfinanos
+#| fig-cap: "Morfinanos: a retirada do anel E e a lição de estereoquímica mais cara da classe."
+#| echo: false
+rea([
+ {"nome": "morfina", "smiles": O["morfina"],
+  "muda": "pentacíclica, com a ponte éter 4,5 (anel E)",
+  "efeito": "o protótipo",
+  "adverso": "biodisponibilidade oral baixa"},
+ {"nome": "levorfanol", "smiles": O["levorfanol"],
+  "muda": "**sem o anel E** e sem o 6-OH",
+  "efeito": "~8× a potência da morfina, meia-vida longa, boa via oral; agonismo enviesado para proteína G",
+  "adverso": "acúmulo plasmático e dificuldade de titulação; tolerância cruzada incompleta — o que também é uma vantagem na rotação de opioides"},
+ {"nome": "dextrometorfano", "smiles": O["dextrometorfano"],
+  "muda": "**o enantiômero** do levorfanol, com o fenol metilado",
+  "efeito": "nenhuma afinidade opioide significativa; antitussígeno de ação central e antagonista NMDA",
+  "adverso": "em doses supraterapêuticas, dissociação e alucinações pelo bloqueio NMDA — abuso recreativo"},
+], referencia=O["morfina"])
+```
+
+::: {.sar}
+**Levorfanol e dextrometorfano são imagens especulares.** Um é um opioide potente, controlado por
+receita amarela. O outro está no xarope de tosse vendido sem receita. Nada muda na fórmula
+molecular, nas propriedades físico-químicas ou no espectro: muda só a configuração absoluta — e o
+receptor μ só reconhece uma delas. É o argumento mais curto que existe para explicar por que
+estereoquímica importa em farmacologia.
+:::
+
+### Degrau 2 — benzomorfanos: fora também o anel C
+
+```{python}
+#| label: fig-rea-benzomorfanos
+#| fig-cap: "Benzomorfanos: tricíclicos. A ponte 2,6-metano preserva a rigidez conformacional que mantém o farmacóforo no lugar."
+#| echo: false
+rea([
+ {"nome": "metazocina", "smiles": O["metazocina"],
+  "muda": "**tricíclica**: só o anel aromático, a piperidina e a ponte metano",
+  "efeito": "o esqueleto mínimo funciona: agonista moderado. Prova de conceito",
+  "adverso": "sem vantagem clínica — ficou como ferramenta de pesquisa"},
+ {"nome": "fenazocina", "smiles": O["fenazocina"],
+  "muda": "**N-fenetil** no mesmo esqueleto",
+  "efeito": "a mesma alavanca da @sec-nitrogenio: equipotente ou superior à morfina; menos espasmo do esfíncter de Oddi",
+  "adverso": "chegou tarde ao mercado e caiu em desuso"},
+ {"nome": "pentazocina", "smiles": O["pentazocina"],
+  "muda": "**N-dimetilalil** (prenil)",
+  "efeito": "agonista κ e agonista parcial/antagonista μ: analgesia com teto e menor potencial de abuso",
+  "adverso": "disforia e alucinações pelo κ; pode precipitar abstinência em quem usa agonista total"},
+], referencia=O["metazocina"])
+```
+
+### Degrau 3 — 4-fenilpiperidinas: sobra um anel
+
+Em 1939, Eisleb e Schaumann procuravam um espasmolítico em Hoechst e sintetizaram a **meperidina**.
+Só depois descobriram que era analgésica. O achado derrubou dois dogmas de uma vez: não é preciso o
+esqueleto policíclico, **e não é preciso nem a hidroxila fenólica**.
+
+```{python}
+#| label: fig-rea-fenilpiperidinas
+#| fig-cap: "4-fenilpiperidinas: um único anel além do fenil. Repare que a meperidina não tem fenol — e mesmo assim funciona."
+#| echo: false
+rea([
+ {"nome": "meperidina", "smiles": O["meperidina"],
+  "muda": "**monocíclica**: 4-fenilpiperidina com éster etílico; **sem fenol**",
+  "efeito": "~0,1× a potência da morfina, mas ativa. Mais lipofílica; início rápido",
+  "adverso": "o metabólito **normeperidina** acumula e é convulsivante; efeito antimuscarínico (taquicardia); risco de síndrome serotoninérgica com IMAO"},
+ {"nome": "cetobemidona", "smiles": O["cetobemidona"],
+  "muda": "**cetona** no lugar do éster e **fenol** de volta, em meta",
+  "efeito": "potência comparável à da morfina — a geometria da cetona imita melhor o morfinano",
+  "adverso": "uso restrito aos países escandinavos; substrato da glicoproteína-P"},
+], referencia=O["meperidina"])
+```
+
+### Degrau 4 — 4-anilidopiperidinas: a fentanila
+
+Paul Janssen partiu da meperidina com uma hipótese simples: se a potência vem da capacidade de
+chegar ao receptor, aumentar a lipofilia deve aumentar a potência. Trocou o éster por uma
+**anilida**, moveu o nitrogênio e acrescentou a cadeia N-fenetil que já se sabia benéfica desde os
+morfinanos. O resultado tem cem vezes a potência da morfina.
+
+```{python}
+#| label: fig-rea-fentanilas
+#| fig-cap: "A série do fentanil: cada substituinte resolve um problema farmacocinético diferente. Em verde, o que mudou em relação à fentanila."
+#| echo: false
+rea([
+ {"nome": "fentanila", "smiles": O["fentanila"],
+  "muda": "**anilida** no lugar do éster da meperidina, mais **N-fenetil**",
+  "efeito": "~100× a morfina; logP ~4; início em 1–2 min; sem liberação de histamina — estabilidade hemodinâmica",
+  "adverso": "lipofilia extrema → volume de distribuição ~5 L/kg e acúmulo em gordura: a meia-vida *contexto-dependente* cresce com a duração da infusão. Rigidez torácica em bolus rápido"},
+ {"nome": "sufentanila", "smiles": O["sufentanila"],
+  "muda": "**tienil** no lugar do fenil e **metoximetil** em C-4",
+  "efeito": "5–10× a fentanila (≈1000× a morfina); maior margem terapêutica",
+  "adverso": "potência que exige diluição cuidadosa; mesma cinética de acúmulo"},
+ {"nome": "alfentanila", "smiles": O["alfentanila"],
+  "muda": "**tetrazolona** polar na cauda",
+  "efeito": "logP cai para ~2,5 e o p*K*~a~ cai para ~6,5: a fração não ionizada em pH 7,4 é muito maior, então o início é mais rápido ainda, e o volume de distribuição é ~6× menor",
+  "adverso": "duração de ~40 min, dependente da CYP3A4 — interações com inibidores"},
+ {"nome": "remifentanila", "smiles": O["remifentanila"],
+  "muda": "**éster metílico** deliberadamente lábil na cauda",
+  "efeito": "*soft drug*: hidrolisada por esterases plasmáticas inespecíficas; meia-vida ~3 min **independente** da duração da infusão e da função hepática ou renal",
+  "adverso": "o efeito acaba junto com a infusão: exige analgesia de resgate planejada; hiperalgesia pós-infusão"},
+ {"nome": "carfentanila", "smiles": O["carfentanila"],
+  "muda": "**éster metílico em C-4**, mantendo o N-fenetil",
+  "efeito": "~10 000× a morfina",
+  "adverso": "uso exclusivamente veterinário (imobilização de grandes animais); contaminante de drogas ilícitas com letalidade em microgramas"},
+], referencia=O["fentanila"], largura=330, altura=270)
+```
+
+### Degrau 5 — difenilpropilaminas: nem anel sobra
+
+```{python}
+#| label: fig-rea-metadona
+#| fig-cap: "A simplificação extrema: sem nenhum anel fechado além dos fenilas. A cadeia flexível assume, em solução, uma conformação pseudo-cíclica que reproduz o farmacóforo."
+#| echo: false
+rea([
+ {"nome": "metadona", "smiles": O["metadona"],
+  "muda": "**acíclica**: difenilpropilamina com carbono quaternário",
+  "efeito": "agonista μ total, biodisponibilidade oral ~80 %, meia-vida de 15–60 h; também antagonista NMDA e inibidor de recaptação de monoaminas",
+  "adverso": "a meia-vida longa e variável acumula: as mortes ocorrem no 3º–5º dia de titulação. Prolonga o intervalo QT (bloqueio de hERG) — torsades de pointes"},
+ {"nome": "dextropropoxifeno", "smiles": O["dextropropoxifeno"],
+  "muda": "**éster** no lugar da cetona da metadona",
+  "efeito": "agonista fraco, potência inferior à da codeína",
+  "adverso": "retirado do mercado em 2009–2011: o metabólito **norpropoxifeno** bloqueia canais de sódio cardíacos e causa arritmia e convulsão em superdose"},
+ {"nome": "tramadol", "smiles": O["tramadol"],
+  "muda": "ciclo-hexanol com aril e dimetilaminometil — parente estrutural da venlafaxina",
+  "efeito": "**mecanismo duplo**: o (+)-O-desmetiltramadol (via CYP2D6) é o agonista μ; o (−)-tramadol inibe a recaptação de noradrenalina, ativando as vias inibitórias descendentes",
+  "adverso": "convulsões (abaixa o limiar) e síndrome serotoninérgica com ISRS ou IMAO; a analgesia depende do genótipo CYP2D6, como na codeína"},
+ {"nome": "tapentadol", "smiles": O["tapentadol"],
+  "muda": "fenol livre e amina terciária numa cadeia ainda mais simples",
+  "efeito": "a mesma dualidade **sem precisar de bioativação**: é agonista μ e inibidor de recaptação de noradrenalina por si",
+  "adverso": "sem metabólito ativo e sem dependência da CYP2D6 — resolve a imprevisibilidade do tramadol; mantém a interação serotoninérgica"},
+], papeis={"hidrofobico": "c1ccccc1", "cation": "[NX3;H0;!$(NC=O)]"})
+```
+
+::: {.quiz data-resposta="2"}
+A remifentanila tem meia-vida de cerca de 3 minutos **independentemente** de quanto tempo durou a
+infusão. Qual característica estrutural explica isso?
+
+- A tetrazolona polar, que reduz o volume de distribuição
+- O éster metílico na cadeia lateral, hidrolisado por esterases plasmáticas inespecíficas
+- O anel tienila, que acelera o metabolismo pela CYP3A4
+- A anilida, que impede a ligação a proteínas plasmáticas
+
+::: {.quiz-exp}
+É o éster lábil — a estratégia do *soft drug*: projetar a molécula para ser destruída por uma
+hidrólise universal, que não satura e não depende de fígado ou rim. A tetrazolona polar é da
+**alfentanila**, e resolve outro problema (volume de distribuição), não a independência da duração
+da infusão.
+:::
+:::
+
+### A escada inteira, numa régua
+
+```{python}
+#| label: fig-escala
+#| fig-cap: "Potência analgésica relativa dos opioides deste capítulo, em escala logarítmica. Quatro ordens de grandeza separam a codeína da carfentanila — e todas as moléculas obedecem ao mesmo farmacóforo."
+#| echo: false
+escala_log([
+ ("codeína", 0.1, "pró-fármaco; depende da CYP2D6"),
+ ("meperidina", 0.1, "o primeiro opioide sintético"),
+ ("tramadol", 0.1, "mecanismo duplo; bioativação"),
+ ("morfina", 1, "referência da classe"),
+ ("metadona", 1, "mas com meia-vida de 15–60 h"),
+ ("oxicodona", 1.5, "biodisponibilidade oral alta"),
+ ("hidromorfona", 5, "6-cetona + 7,8-dihidro"),
+ ("oximorfona", 10, "fenol livre + 14-OH"),
+ ("levorfanol", 8, "sem o anel E"),
+ ("buprenorfina", 40, "agonista **parcial** de altíssima afinidade"),
+ ("fentanila", 100, "anilidopiperidina + N-fenetil"),
+ ("sufentanila", 1000, "tienil + metoximetil"),
+ ("etorfina", 2000, "ponte 6,14-eteno; uso veterinário"),
+ ("carfentanila", 10000, "éster em C-4; só veterinário"),
+], titulo="potência analgésica relativa (morfina = 1)")
+```
+
+## Fentanila: por que cem vezes {#sec-fentanila}
+
+Esta seção existe porque o capítulo tem duas estruturas do **mesmo receptor, no mesmo estado
+ativo**, diferindo apenas no ligante: 8EF6 com morfina e 8EF5 com fentanila. É a comparação mais
+limpa possível, e ela responde às duas perguntas clássicas: por que a fentanila é tão mais potente,
+e por que ela não precisa do fenol que parecia obrigatório.
+
+```{python}
+#| label: fig-fentanila-mapa
+#| fig-cap: "Mapa de interação 2D da fentanila, projetado a partir da estrutura 8EF5. Compare com a @fig-morfina-mapa: é o mesmo receptor, no mesmo estado, com um ligante que ocupa muito mais espaço."
+#| echo: false
+mapa2d("pdbs/8EF5_mu_fentanila.pdb", "7V7", smiles=O["fentanila"], cadeia="R",
+       titulo="fentanila · receptor μ (8EF5)")
+```
+
+```{python}
+#| label: fig-fentanila-sitio
+#| fig-cap: "A fentanila no receptor μ. A cadeia N-fenetil (à esquerda) mergulha no bolso entre TM2 e TM3, região que a morfina não alcança."
+#| echo: false
+complexo("pdbs/8EF5_mu_fentanila.pdb", "7V7", cadeia="R",
+         titulo="fentanila no receptor μ (PDB 8EF5)")
+```
+
+::: {.atomico}
+**Os números, medidos nas duas estruturas.**
+
+| | morfina (8EF6) | fentanila (8EF5) |
+|---|---|---|
+| ponte salina N⁺···Asp149 (3.32) | 3,67 Å | 3,23 Å |
+| resíduos em contato (< 4,5 Å) | **12** | **17** |
+| distância mínima ao Trp295 (6.48), o interruptor | 4,36 Å | **3,56 Å** |
+| distância mínima ao Trp135, no bolso menor TM2/TM3 | **12,7 Å** | **3,91 Å** |
+| contatos com Gln126 e Asn129 (TM2) | nenhum | sim |
+
+Três leituras:
+
+1. **A fentanila toca o interruptor.** O anel anilida chega a 3,56 Å do Trp295, medindo entre os
+   átomos mais próximos — distância de empilhamento π-π. (No mapa 2D a distância aparece maior
+   porque ali ela é medida entre os **centroides** dos dois anéis.) A fentanila não espera que a
+   conformação ativa apareça: ela a empurra.
+2. **A fentanila alcança o bolso menor.** O Trp135 está a 12,7 Å da morfina — fora de qualquer
+   contato — e a 3,91 Å da fentanila. Esse é o "bolso menor" entre TM2 e TM3, e é ele que
+   explica tanto a potência da fentanila quanto a da N-fenetilnormorfina e a da fenazocina: as
+   três têm a mesma cauda de dois carbonos mais um anel.
+3. **Por isso o fenol é dispensável.** A morfina depende de uma ponte de hidrogênio mediada por
+   água até o His299 para puxar a hélice 6. A fentanila mexe na hélice 6 diretamente, pelo Trp295 —
+   e não tem fenol nenhum.
+:::
+
+::: {.toxico}
+**A aritmética da margem.** Potência não é perigo por si; o perigo é a **inclinação da curva**
+somada à **escala de massa**. Uma dose analgésica de fentanila é de dezenas de microgramas; uma
+dose letal de carfentanila está na casa do micrograma. Quando esses compostos aparecem como
+adulterantes de heroína ou de comprimidos falsificados, nenhuma mistura artesanal consegue
+homogeneizar microgramas em um pó — e comprimidos da mesma remessa têm doses que variam em ordens
+de grandeza. É por isso que a fentanila ilícita mudou a epidemiologia da overdose, e por que a
+naloxona de resgate passou a exigir doses repetidas.
+:::
+
+## Orvinóis: a ponte 6,14 e a buprenorfina
+
+Bentley, nos anos 1960, partiu da tebaína e fez uma reação de Diels-Alder: a ponte **6,14-etano**
+(ou **eteno**) acrescenta um braço rígido que projeta um substituinte volumoso para dentro de uma
+região do receptor que nenhum morfinano alcançava.
+
+```{python}
+#| label: fig-rea-orvinois
+#| fig-cap: "Orvinóis. A ponte 6,14 e o substituinte em C-7 dominam o comportamento; o nitrogênio decide o papel farmacológico, como sempre."
+#| echo: false
+rea([
+ {"nome": "etorfina", "smiles": O["etorfina"],
+  "muda": "ponte **6,14-eteno** + C-7 com C(CH₃)(OH)propil + **N-metil**",
+  "efeito": "agonista total de 1000 a 3000× a morfina",
+  "adverso": "uso exclusivamente veterinário — imobilização de elefantes e rinocerontes; letal para humanos por contato acidental"},
+ {"nome": "diprenorfina", "smiles": O["diprenorfina"],
+  "muda": "mesma ponte, mas **N-ciclopropilmetil** e C-7 com C(CH₃)₂OH",
+  "efeito": "antagonista: é o reversor da etorfina no campo",
+  "adverso": "ferramenta veterinária e de pesquisa"},
+ {"nome": "buprenorfina", "smiles": O["buprenorfina"],
+  "muda": "ponte **6,14-etano** + C-7 com **terc-butil** + **N-ciclopropilmetil**",
+  "efeito": "agonista **parcial** μ de afinidade altíssima e dissociação lentíssima (meia-vida de 24–60 h); antagonista κ",
+  "adverso": "efeito **teto** para depressão respiratória — e é justamente isso que a torna o fármaco de escolha no transtorno por uso de opioides. Precipita abstinência se iniciada cedo demais"},
+], referencia=O["etorfina"], largura=360, altura=300)
+```
+
+::: {.sar}
+**O mesmo esqueleto, três destinos.** Etorfina, diprenorfina e buprenorfina diferem em dois pontos:
+o substituinte do nitrogênio e o volume do grupo em C-7. O primeiro decide agonista × antagonista
+(a regra da @sec-nitrogenio); o segundo ajusta a afinidade e a cinética de dissociação. A
+buprenorfina é o caso em que **a cinética virou o mecanismo**: o que a torna segura não é só a
+eficácia parcial, é o tempo de residência no receptor.
+:::
+
+## Antagonistas e o nascimento da ideia de receptor
+
+```{python}
+#| label: fig-rea-antagonistas
+#| fig-cap: "Os antagonistas, do primeiro ao seletivo. Em verde, o que mudou em relação à naltrexona."
+#| echo: false
+rea([
+ {"nome": "naloxona", "smiles": O["naloxona"],
+  "muda": "N-alil + 14-OH + 6-cetona",
+  "efeito": "antagonista competitivo puro; via venosa, intranasal ou intramuscular",
+  "adverso": "duração curta (30–90 min): risco de renarcotização quando o agonista é de ação longa, como metadona ou fentanila em gordura"},
+ {"nome": "naltrexona", "smiles": O["naltrexona"],
+  "muda": "**N-ciclopropilmetil**",
+  "efeito": "boa via oral, meia-vida longa; usada na manutenção da abstinência de opioides e de álcool",
+  "adverso": "precipita abstinência; hepatotoxicidade em doses altas"},
+ {"nome": "naltrindol", "smiles": O["naltrindol"],
+  "muda": "**indol fundido** ao C-6/C-7",
+  "efeito": "antagonista seletivo **δ**: o indol funciona como um “endereço” que só encaixa no bolso do δ",
+  "adverso": "ferramenta de pesquisa, sem uso clínico"},
+ {"nome": "nalbufina", "smiles": O["nalbufina"],
+  "muda": "**N-ciclobutilmetil** e 6-OH restaurado",
+  "efeito": "agonista κ / antagonista μ: analgesia com teto de depressão respiratória",
+  "adverso": "disforia e sedação pelo κ; antagoniza agonistas totais"},
+], referencia=O["naltrexona"], largura=330, altura=280)
+```
+
+::: {.historia}
+**Como a nalorfina inventou o conceito de subtipo.** A nalorfina revertia a morfina — portanto era
+antagonista. Mas também era analgésica, e causava disforia e alucinações — portanto era agonista de
+*alguma coisa*. Em 1967, William Martin propôs que essa contradição só se resolvia com **mais de um
+receptor**. Em 1973, Candace Pert e Solomon Snyder usaram naloxona radiomarcada para mostrar sítios
+de ligação saturáveis e estereosseletivos no cérebro. A existência dos receptores opioides foi,
+portanto, **deduzida de uma anomalia de REA** antes de ser provada bioquimicamente.
+:::
+
+## PAMORAs: usar a barreira hematoencefálica como filtro de projeto
+
+A constipação induzida por opioides é mediada pelos mesmos receptores μ, só que nos plexos do tubo
+digestivo. Se o antagonista não puder entrar no cérebro, ele desfaz a constipação sem desfazer a
+analgesia. Transformar isso numa molécula é um exercício puro de físico-química.
+
+```{python}
+#| label: fig-rea-pamora
+#| fig-cap: "PAMORAs: três estratégias diferentes para a mesma meta — não atravessar a barreira hematoencefálica."
+#| echo: false
+rea([
+ {"nome": "naltrexona", "smiles": O["naltrexona"],
+  "muda": "o ponto de partida: amina terciária, neutra em parte",
+  "efeito": "atravessa a barreira e bloqueia a analgesia",
+  "adverso": "inútil para tratar só a constipação"},
+ {"nome": "metilnaltrexona", "smiles": O["metilnaltrexona"],
+  "muda": "**metilação do nitrogênio → amônio quaternário**",
+  "efeito": "carga positiva permanente: a fração neutra desaparece e a molécula não atravessa a barreira",
+  "adverso": "ação restrita ao intestino; não interfere na analgesia"},
+ {"nome": "alvimopan", "smiles": O["alvimopan"],
+  "muda": "estrutura **zwitteriônica** (amina + ácido carboxílico), fora do esqueleto morfinânico",
+  "efeito": "*K*~i~ μ ≈ 0,77 nM e biodisponibilidade oral de ~0,03 %: age quase só na luz intestinal. Usado no íleo pós-operatório",
+  "adverso": "uso hospitalar limitado a poucos dias por sinal de risco cardiovascular em uso prolongado"},
+ {"nome": "loperamida", "smiles": O["loperamida"],
+  "muda": "4-fenilpiperidina volumosa, **substrato da glicoproteína-P**",
+  "efeito": "o mesmo resultado por um caminho diferente: entra no cérebro e é bombeada para fora. Antidiarreico",
+  "adverso": "em doses muito altas satura a glicoproteína-P e entra no SNC — abuso; e bloqueia canais cardíacos (hERG e sódio): síncope, QT longo e morte súbita"},
+], papeis={"cation": "[$([NX3;H0;!$(NC=O)]),$([N+])]", "aceptor": "C(=O)[OX2H1]"})
+```
+
+```{python}
+#| label: fig-ionizacao
+#| fig-cap: "Fração não ionizada em função do pH. É a fração neutra que atravessa a barreira hematoencefálica — e é por isso que o amônio quaternário da metilnaltrexona a exclui do SNC, qualquer que seja o pH."
+#| echo: false
+calc_ionizacao([("morfina", 8.0), ("fentanila", 8.4), ("alfentanila", 6.5),
+                ("metadona", 8.9), ("metilnaltrexona", None)])
+```
+
+::: {.quiz data-resposta="3"}
+Por que a alfentanila tem início de ação **mais rápido** que a fentanila, apesar de ser menos
+potente e menos lipofílica?
+
+- Porque é menos ligada a proteínas plasmáticas
+- Porque é hidrolisada por esterases plasmáticas
+- Porque seu p*K*~a~ de ~6,5 deixa a maior parte das moléculas na forma neutra em pH 7,4, e é a forma neutra que atravessa a barreira
+- Porque tem maior volume de distribuição
+
+::: {.quiz-exp}
+Confira na figura acima: em pH 7,4 a fentanila (p*K*~a~ 8,4) está majoritariamente protonada, com
+menos de 10 % na forma neutra; a alfentanila (p*K*~a~ ~6,5) está majoritariamente neutra. Mesmo com
+lipofilia menor, há muito mais moléculas aptas a atravessar a cada instante. A hidrólise por
+esterases é da **remifentanila** e explica o fim do efeito, não o início.
+:::
+:::
+
+## Seletividade μ, δ e κ
+
+Os três receptores compartilham 49–58 % de identidade de sequência e um sítio ortostérico quase
+idêntico: o Asp3.32, o Trp6.48 e a parede hidrofóbica estão em todos. A seletividade, quando
+existe, vem das alças extracelulares e das bordas do bolso — a chamada estratégia
+**mensagem-endereço**: a "mensagem" é o farmacóforo opioide, comum aos três; o "endereço" é um
+apêndice volumoso que só cabe em um deles.
+
+```{python}
+#| label: fig-delta-kappa
+#| fig-cap: "O antagonista seletivo δ naltrindol no receptor δ (PDB 4N6H): o indol fundido é o “endereço” que o bolso do δ acomoda e o do μ não."
+#| echo: false
+complexo("pdbs/4N6H.pdb", "EJ4", cadeia="A", ocultar_resi_acima=1000,
+         titulo="naltrindol no receptor δ (PDB 4N6H)")
+```
+
+```{python}
+#| label: fig-subtipos
+#| fig-cap: "Os três receptores opioides: o que cada um faz, que fármacos agem neles e o que isso custa ao paciente."
+#| echo: false
+explorador_subtipos([
+ {"nome": "μ (MOR)", "cor": "#14375e",
+  "cadeia": ["agonista", "proteína Gi/o", "↓ AMPc, ↑ K⁺, ↓ Ca²⁺", "hiperpolarização", "analgesia"],
+  "onde": "corno dorsal da medula, substância cinzenta periaquedutal, tálamo, tronco encefálico, plexos entéricos",
+  "efeito": "analgesia supraespinhal e espinhal, euforia, miose",
+  "farmacos": "morfina, fentanila, oxicodona, metadona, buprenorfina (parcial)",
+  "adverso": "DEPRESSÃO RESPIRATÓRIA (tronco), dependência, constipação, retenção urinária, prurido"},
+ {"nome": "δ (DOR)", "cor": "#2e7d32",
+  "cadeia": ["agonista", "proteína Gi/o", "↓ AMPc", "modulação espinhal", "analgesia modesta"],
+  "onde": "córtex, bulbo olfatório, estriado, medula",
+  "efeito": "analgesia com menor potencial de dependência; efeitos ansiolíticos e antidepressivos em modelos animais",
+  "farmacos": "SNC80 e DPDPE (ferramentas); naltrindol (antagonista)",
+  "adverso": "CONVULSÕES com vários agonistas em doses terapêuticas — o que travou a classe"},
+ {"nome": "κ (KOR)", "cor": "#8e24aa",
+  "cadeia": ["agonista", "proteína Gi/o", "↓ AMPc", "↓ dopamina mesolímbica", "analgesia + disforia"],
+  "onde": "medula, hipotálamo, núcleo accumbens, pele (prurido)",
+  "efeito": "analgesia espinhal, antiprurido, diurese; NÃO causa depressão respiratória significativa",
+  "farmacos": "pentazocina, nalbufina, butorfanol (agonistas); nalfurafina (prurido, aprovada no Japão)",
+  "adverso": "DISFORIA, ANSIEDADE E ALUCINAÇÕES — o preço que inviabilizou o κ como alvo analgésico primário"},
+])
+```
+
+## O futuro: separar a analgesia do que vem junto
+
+O receptor μ sinaliza por dois caminhos. Pela **proteína G~i/o~** vem a analgesia. Pelo
+recrutamento de **β-arrestina 2** vêm, em boa medida, a internalização do receptor, a tolerância e
+parte da depressão respiratória. Um agonista que ativasse apenas o primeiro caminho seria o
+"opioide ideal" — é a hipótese do **agonismo enviesado**.
+
+![Compostos desenhados para o viés de sinalização: SR-17018 e AT-121, este último um ligante bifuncional μ/NOP.](img/bias-sr17018-at121.png){#fig-bias width="85%"}
+
+A história, porém, pede cautela. O oliceridina, primeiro agonista enviesado aprovado (2020),
+mostrou margem de segurança respiratória menor do que a prometida, e trabalhos posteriores com
+camundongos sem β-arrestina 2 questionaram a premissa original. A leitura atual é que boa parte do
+que se atribuía ao viés se explica por **baixa eficácia intrínseca** — ou seja, pelo mesmo princípio
+que já fazia da buprenorfina um fármaco com teto. Outras frentes: ligantes bifuncionais μ/NOP, como
+o **AT-121**, e agonistas que só se ativam em pH ácido (**NFEPP**), para agir no tecido inflamado
+periférico e não no tronco encefálico.
+
+## As sete alavancas deste capítulo
+
+```{python}
+#| label: tbl-alavancas
+#| echo: false
+rea_tabela([
+ ("Fenol em C-3 livre, metilado ou acetilado", "Governa a afinidade: livre = máxima; metilado = pró-fármaco da CYP2D6", "Codeína e tramadol dependem do genótipo; a analgesia é imprevisível"),
+ ("Acetilar as hidroxilas (lipofilia)", "Não muda o alvo: muda a velocidade de entrada no SNC", "É a velocidade que produz o *rush* e o reforço — heroína, oxicodona triturada"),
+ ("6-cetona e 14-OH", "Afinidade e eficácia ↑ (hidromorfona, oximorfona, oxicodona)", "Potência alta em volume pequeno: erro de diluição vira overdose"),
+ ("Substituinte do **nitrogênio**", "Metil = agonista; fenetil = agonista potente; alil/ciclopropilmetil = antagonista", "Define o antídoto (naloxona) e o fármaco de manutenção (buprenorfina)"),
+ ("Remover anéis (simplificação)", "O farmacóforo sobrevive até a metadona acíclica; lipofilia e via oral melhoram", "Cada degrau traz um efeito fora do alvo novo: NMDA, hERG, recaptação de monoaminas"),
+ ("Cauda que alcança o bolso TM2/TM3", "Potência ↑ 10–100× (fentanila, fenazocina, N-fenetilnormorfina)", "Dose em microgramas: margem de erro mínima fora do ambiente hospitalar"),
+ ("Carga permanente ou zwitteriônica", "Exclui a molécula do SNC (metilnaltrexona, alvimopan)", "Trata a constipação sem desfazer a analgesia"),
+])
+```
+
+## Dez casos para fechar o capítulo
+
+Todos podem ser resolvidos com o que está neste capítulo — mas nenhum é de resposta imediata.
+Pense antes de abrir a resolução.
+
+::: {.caso}
+**Puerpério, dia 12.** Uma lactante de 27 anos recebeu codeína para dor perineal. O bebê,
+amamentado exclusivamente, apresenta sonolência progressiva, dificuldade para mamar e, no 13º dia,
+é encontrado cianótico. A dosagem de morfina no leite materno está muito acima do esperado para a
+dose prescrita.
+
+**Qual é o mecanismo? Por que trocar por tramadol não resolveria?**
+
+<details><summary>Resolver</summary>
+
+A codeína tem o fenol metilado e afinidade μ cerca de 200 vezes menor que a morfina: praticamente
+não é analgésica por si. Todo o efeito depende da O-desmetilação pela **CYP2D6**, que normalmente
+converte ~10 % da dose. Portadores de **duplicação do gene** convertem muito mais, e a morfina
+resultante passa ao leite. O bebê, além disso, tem glicuronidação imatura e barreira
+hematoencefálica mais permeável.
+
+Trocar por tramadol não resolve porque o tramadol tem **exatamente a mesma dependência**: seu
+metabólito ativo, o (+)-O-desmetiltramadol, também é produzido pela CYP2D6. A alternativa correta
+é um analgésico que não precise de bioativação — e, se um opioide for necessário, um que seja ativo
+por si, como a morfina em dose titulada, ou o tapentadol, que foi desenhado justamente para
+eliminar essa etapa.
+</details>
+:::
+
+::: {.caso}
+**Ambulatório de dor, quarto dia.** Homem de 58 anos, dor oncológica, rotacionado de morfina oral
+para metadona. Nos dois primeiros dias relatou analgesia apenas razoável, e a dose foi aumentada
+duas vezes. No quarto dia é encontrado morto em casa.
+
+**O que aconteceu, e que característica estrutural da metadona está por trás disso?**
+
+<details><summary>Resolver</summary>
+
+A metadona é a simplificação extrema do farmacóforo: uma difenilpropilamina **acíclica e muito
+lipofílica**, que se distribui amplamente nos tecidos e tem meia-vida de eliminação de **15 a 60
+horas**, com enorme variabilidade interindividual. A analgesia, porém, dura 6 a 8 horas. O
+resultado é uma armadilha: o efeito analgésico pede uma nova dose muito antes de o fármaco ter
+alcançado o estado de equilíbrio, e aumentos sucessivos nos primeiros dias produzem acúmulo. As
+mortes por metadona concentram-se tipicamente entre o terceiro e o quinto dia de titulação.
+
+Some a isso o bloqueio do canal **hERG**: a metadona prolonga o intervalo QT e pode causar
+*torsades de pointes*, sobretudo em doses altas, com hipocalemia ou com outros fármacos que
+prolongam o QT. Titular metadona é esperar, não subir.
+</details>
+:::
+
+::: {.caso}
+**Serviço de dependência química, 8 h da manhã.** Paciente em uso diário de fentanila ilícita
+recebe a primeira dose de buprenorfina sublingual cerca de seis horas após o último uso. Em vinte
+minutos apresenta sudorese, cólicas, midríase, piloereção e agitação intensa.
+
+**Por que a buprenorfina, que é agonista, desencadeou abstinência? E por que esperar mais teria
+resolvido?**
+
+<details><summary>Resolver</summary>
+
+Dois parâmetros independentes: **afinidade** e **eficácia intrínseca**. A buprenorfina tem
+afinidade muito maior que a da fentanila — desloca-a do receptor. Mas é agonista **parcial**:
+entrega menos ativação por receptor ocupado. A troca produz uma queda abrupta do sinal total, que o
+organismo lê como retirada do opioide. É a **abstinência precipitada**.
+
+Esperar mais faz a ocupação pelo agonista total cair por si, e a diferença entre o que havia e o
+que a buprenorfina entrega deixa de ser abrupta — por isso a regra de só iniciar com o paciente já
+em abstinência leve a moderada. Com fentanila a espera é maior que com heroína, justamente porque
+sua lipofilia extrema a deposita em gordura, de onde ela retorna lentamente à circulação.
+</details>
+:::
+
+::: {.caso}
+**Resgate pré-hospitalar.** Jovem encontrado em apneia recebe naloxona intranasal e recupera
+consciência e respiração em dois minutos. Recusa transporte ao hospital. Quarenta minutos depois,
+é encontrado novamente em parada respiratória.
+
+**Explique, com farmacocinética, por que a recusa do transporte era o erro mais grave.**
+
+<details><summary>Resolver</summary>
+
+A naloxona é um antagonista competitivo com meia-vida de **30 a 90 minutos** — mais curta que a da
+maioria dos agonistas que causam overdose, e muito mais curta que a da fentanila depositada em
+tecido adiposo, da metadona ou do fentanil transdérmico. Quando a naloxona é eliminada, o agonista
+ainda presente volta a ocupar os receptores: é a **renarcotização**.
+
+A conduta correta é sempre observação hospitalar, com doses repetidas ou infusão contínua de
+naloxona, e monitorização respiratória. O caráter competitivo também explica por que overdoses de
+fentanila e análogos podem exigir doses de naloxona mais altas e repetidas: é preciso deslocar um
+ligante de afinidade alta.
+</details>
+:::
+
+::: {.caso}
+**UTI, dia 3.** Dois pacientes receberam sedação e analgesia por 72 horas: um com infusão contínua
+de fentanila, outro com remifentanila. Ao desligar as bombas, o segundo acorda em minutos; o
+primeiro leva horas, apesar de a meia-vida de eliminação da fentanila ser de apenas 3 a 4 horas.
+
+**Explique a diferença a partir da estrutura das duas moléculas.**
+
+<details><summary>Resolver</summary>
+
+A fentanila tem logP ≈ 4 e volume de distribuição ≈ 5 L/kg: durante a infusão ela se acumula em
+tecido adiposo e muscular. Ao parar a bomba, esses compartimentos devolvem fármaco à circulação, e
+a concentração plasmática cai devagar. É a **meia-vida contexto-dependente**: quanto mais longa a
+infusão, mais longo o despertar. A meia-vida terminal medida em dose única não descreve esse
+cenário.
+
+A remifentanila carrega um **éster metílico deliberadamente lábil**, hidrolisado por esterases
+plasmáticas e teciduais inespecíficas. A depuração não depende de redistribuição, de fígado ou de
+rim, e não satura: a meia-vida contexto-dependente fica em torno de 3 a 4 minutos **qualquer que
+seja** a duração da infusão. É a estratégia do *soft drug*, projetada na prancheta.
+
+O reverso da moeda: ao desligar a remifentanila o paciente fica sem analgesia nenhuma em minutos,
+e pode apresentar hiperalgesia. A analgesia de transição precisa ser iniciada **antes** do fim da
+infusão.
+</details>
+:::
+
+::: {.caso}
+**Emergência cardiológica.** Mulher de 24 anos, em recuperação de transtorno por uso de opioides,
+chega com síncope. O eletrocardiograma mostra QRS alargado e QT longo; segue-se uma taquicardia
+ventricular polimórfica. A família relata que ela vinha tomando "dezenas de comprimidos de remédio
+de diarreia" por dia.
+
+**Que fármaco é esse, por que ele normalmente não produz efeito central, e o que muda em doses
+altas?**
+
+<details><summary>Resolver</summary>
+
+É a **loperamida**, uma 4-fenilpiperidina volumosa. Em doses terapêuticas ela não produz efeito
+central por dois motivos somados: baixa absorção sistêmica e, principalmente, por ser **substrato
+da glicoproteína-P** na barreira hematoencefálica, que a bombeia de volta assim que entra.
+
+Em doses muito altas o transportador satura, e a loperamida alcança o SNC — é por isso que ela é
+usada em abuso, para automedicar abstinência. O problema é que, nessas concentrações, ela bloqueia
+canais cardíacos: **hERG** (QT longo, *torsades*) e canais de sódio (QRS alargado). A toxicidade
+que mata não é opioide; é de canal iônico. Naloxona reverte a parte opioide e não corrige a
+arritmia.
+</details>
+:::
+
+::: {.caso}
+**Cuidados paliativos.** Paciente com dor controlada por oxicodona apresenta constipação refratária
+a laxantes. O residente sugere "uma dose baixa de naloxona oral".
+
+**Discuta a proposta e apresente a alternativa correta, com o argumento físico-químico.**
+
+<details><summary>Resolver</summary>
+
+A naloxona é uma amina terciária: em pH 7,4 existe uma fração neutra apreciável, que atravessa a
+barreira hematoencefálica. O que for absorvido antagoniza a analgesia e pode precipitar
+abstinência. (Existem formulações orais de oxicodona **com** naloxona que exploram o altíssimo
+metabolismo de primeira passagem da naloxona — mas a margem é estreita e depende da função
+hepática.)
+
+A alternativa desenhada para isso são os **PAMORAs**. A **metilnaltrexona** resolve o problema com
+uma única modificação: metilar o nitrogênio, criando um **amônio quaternário**. A carga positiva é
+permanente, a fração neutra desaparece em qualquer pH, e a molécula fica confinada à periferia —
+onde bloqueia exatamente os mesmos receptores μ dos plexos entéricos. O **alvimopan** chega ao
+mesmo lugar por outro caminho: é zwitteriônico, com biodisponibilidade oral de ~0,03 %.
+</details>
+:::
+
+::: {.caso}
+**Pronto-socorro pediátrico.** Adolescente de 16 anos chega agitado, com nistagmo, ataxia,
+taquicardia e alucinações, após ingerir um frasco inteiro de xarope para tosse. As pupilas estão
+dilatadas. A naloxona não produz nenhuma mudança.
+
+**Qual é a substância, e por que a naloxona não funcionou, se ela deriva de um esqueleto opioide?**
+
+<details><summary>Resolver</summary>
+
+É o **dextrometorfano** — o enantiômero (+) do morfinano, com o fenol metilado. Exatamente por ser
+o enantiômero errado, ele **não tem afinidade significativa pelos receptores opioides**, e por isso
+a naloxona não tem alvo para antagonizar. Suas pupilas estão dilatadas, não puntiformes, o que já
+afasta a síndrome opioide clássica.
+
+O quadro é de **antagonismo NMDA**, do próprio dextrometorfano e do metabólito dextrorfano:
+dissociação, nistagmo, ataxia e alucinações, como em outros antagonistas NMDA. Esse caso é a
+demonstração clínica da aula de estereoquímica da @sec-escada: o levorfanol, imagem especular, é um
+opioide potente de receita controlada.
+</details>
+:::
+
+::: {.caso}
+**Enfermaria, pós-operatório de paciente com doença renal crônica.** Analgesia prescrita com
+meperidina em horários fixos. No terceiro dia o paciente apresenta tremores, mioclonias e uma crise
+convulsiva tônico-clônica. Não há sinais de abstinência nem de infecção.
+
+**Qual é o mecanismo? E por que aumentar a dose de naloxona seria contraproducente?**
+
+<details><summary>Resolver</summary>
+
+A meperidina é N-desmetilada a **normeperidina**, metabólito com meia-vida muito mais longa
+(15–30 h, bem mais na insuficiência renal) e com atividade **excitatória** no SNC: tremor,
+mioclonia e convulsão. Como o metabólito depende de depuração renal, ele acumula exatamente nesse
+paciente.
+
+A naloxona não reverte a neurotoxicidade da normeperidina — que não é mediada por receptor
+opioide — e, ao antagonizar o efeito μ da meperidina, **pode baixar ainda mais o limiar
+convulsivo**. A conduta é suspender a meperidina, dar suporte e trocar por um opioide sem
+metabólito neurotóxico. É por isso que a meperidina saiu da maioria das listas de analgesia de
+rotina.
+</details>
+:::
+
+::: {.caso}
+**Ambulatório.** Mulher de 45 anos, em uso de sertralina, recebe tramadol para lombalgia. Relata na
+primeira semana que "não fez efeito nenhum". A dose é dobrada. Dias depois chega ao pronto-socorro
+com agitação, hipertermia, hiper-reflexia, clônus e sudorese.
+
+**Explique os dois fenômenos — a falha analgésica inicial e o quadro final — a partir da estrutura
+do tramadol.**
+
+<details><summary>Resolver</summary>
+
+O tramadol tem **dois mecanismos em uma molécula racêmica**. O componente opioide depende da
+bioativação pela **CYP2D6** ao (+)-O-desmetiltramadol; o tramadol em si tem afinidade μ muito
+baixa. Em metabolizadoras lentas — e a sertralina, além disso, **inibe a CYP2D6** — essa conversão
+quase não ocorre: daí a falha analgésica.
+
+O componente monoaminérgico, por outro lado, não depende de bioativação: o (−)-tramadol inibe a
+recaptação de noradrenalina e, em menor grau, de serotonina. Somado a um ISRS e com a dose
+dobrada, produz **síndrome serotoninérgica** — a tríade de alteração do estado mental,
+hiperatividade autonômica e hiperexcitabilidade neuromuscular, com clônus como sinal mais
+característico. O tramadol ainda abaixa o limiar convulsivo.
+
+O **tapentadol** foi desenhado para resolver a primeira metade do problema: tem os dois mecanismos
+sem precisar de bioativação. A interação serotoninérgica, porém, permanece.
+</details>
+:::
+
+## Para fechar
+
+A morfina perdeu, ao longo deste capítulo, o anel E, o anel C, os anéis B e D e, por fim, todos os
+anéis fechados. Em cada degrau alguém perguntou "isto é mesmo necessário?" e a resposta foi não. O
+que sobreviveu a tudo foi o farmacóforo: **um anel aromático, um nitrogênio básico e a distância
+certa entre os dois**. E o que não mudou em dois séculos foi o problema: o mesmo receptor μ que
+produz a analgesia produz a depressão respiratória e a dependência. É por isso que a classe
+continua sendo o laboratório mais instrutivo — e mais caro — da química farmacêutica.
