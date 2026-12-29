@@ -170,44 +170,237 @@ def _cruzamentos(mol):
     return n
 
 
-# Esqueleto do morfinano na pose de livro, usado como gabarito para os análogos que
-# perderam a ponte éter (levorfanol, dextrometorfano, levalorfano, butorfanol): sem o
-# éter para prender o desenho, os geradores automáticos cruzam a ponte etanamina.
-_TPL_MORFINANO = "CN1CCC23CCCCC2C1Cc1ccccc13"
+# ---------------------------------------------------------------------------
+# Gabaritos fixos: a pose canônica da morfina, desenhada uma vez e congelada.
+#
+# Nenhum gerador automático (CoordGen, o clássico do RDKit) acerta de forma
+# confiável a orientação em que a família morfinânica é sempre impressa: anel A
+# fenólico no alto à esquerda, ponte éter 4,5 à esquerda, anel C embaixo com o
+# 6-OH à esquerda, ponte etanamina com o nitrogênio à direita. Os três blocos
+# abaixo guardam essa pose em coordenadas 2D fixas:
+#   _TPL_EPOXI     4,5-epoxi-morfinano — morfina, codeína, oxicodona, naloxona,
+#                  buprenorfina, etorfina, naltrindol…
+#   _TPL_MORFINANO morfinano sem a ponte éter — levorfanol, dextrometorfano,
+#                  levalorfano, butorfanol.
+#   _TPL_BENZO     benzomorfano — metazocina, pentazocina, fenazocina.
+# São testados nessa ordem (do mais específico ao mais geral); o desenho sai de
+# GenerateDepictionMatching2DStructure, que mantém a orientação do gabarito e
+# acomoda os substituintes em volta. Espelhar ou girar é seguro para a
+# estereoquímica: os traços em cunha são recalculados a partir do grafo na hora
+# de desenhar, e não ficam guardados nas coordenadas.
+# ---------------------------------------------------------------------------
+_TPL_EPOXI = """
+     RDKit          2D
+
+ 18 22  0  0  0  0  0  0  0  0999 V2000
+    1.6524   -1.2746    0.0000 N   0  0  0  0  0  0  0  0  0  0  0  0
+    0.6880   -1.8586    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0
+   -0.2762   -1.2741    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0
+   -0.1768   -0.1382    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0
+   -0.1790    0.8598    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0
+    0.6859    1.3742    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0
+    0.6885    2.3751    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0
+   -0.1776    2.8734    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0
+   -1.0566    2.3737    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0
+   -1.0554    1.3611    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0
+   -1.7157    0.3597    0.0000 O   0  0  0  0  0  0  0  0  0  0  0  0
+   -1.0544   -0.6512    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0
+   -1.0567   -1.6521    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0
+   -0.1779   -2.1497    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0
+    0.6892   -1.6514    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0
+    0.6880   -0.6403    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0
+    1.5660   -0.1387    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0
+    1.5677    0.8614    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0
+  1  2  1  0
+  2  3  1  0
+  3  4  1  0
+  4  5  1  0
+  5  6  2  0
+  6  7  1  0
+  7  8  2  0
+  8  9  1  0
+  9 10  2  0
+ 10 11  1  0
+ 11 12  1  0
+ 12 13  1  0
+ 13 14  1  0
+ 14 15  2  0
+ 15 16  1  0
+ 16 17  1  0
+ 17 18  1  0
+ 17  1  1  0
+ 12  4  1  0
+ 16  4  1  0
+ 10  5  1  0
+ 18  6  1  0
+M  END"""
+
+_TPL_MORFINANO = """
+     RDKit          2D
+
+ 17 20  0  0  0  0  0  0  0  0999 V2000
+    1.6524   -1.2746    0.0000 N   0  0  0  0  0  0  0  0  0  0  0  0
+    0.6880   -1.8586    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0
+   -0.2762   -1.2741    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0
+   -0.1768   -0.1382    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0
+   -0.1790    0.8598    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0
+    0.6859    1.3742    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0
+    0.6885    2.3751    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0
+   -0.1776    2.8734    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0
+   -1.0566    2.3737    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0
+   -1.0554    1.3611    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0
+   -1.0544   -0.6512    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0
+   -1.0567   -1.6521    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0
+   -0.1779   -2.1497    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0
+    0.6892   -1.6514    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0
+    0.6880   -0.6403    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0
+    1.5660   -0.1387    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0
+    1.5677    0.8614    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0
+  1  2  1  0
+  2  3  1  0
+  3  4  1  0
+  4  5  1  0
+  5  6  1  0
+  6  7  2  0
+  7  8  1  0
+  8  9  2  0
+  9 10  1  0
+ 11 12  1  0
+ 12 13  1  0
+ 13 14  2  0
+ 14 15  1  0
+ 15 16  1  0
+ 16 17  1  0
+ 16  1  1  0
+ 11  4  1  0
+ 15  4  1  0
+ 10  5  2  0
+ 17  6  1  0
+M  END"""
+
+_TPL_BENZO = """
+     RDKit          2D
+
+ 13 15  0  0  0  0  0  0  0  0999 V2000
+    1.6524   -1.2746    0.0000 N   0  0  0  0  0  0  0  0  0  0  0  0
+    0.6880   -1.8586    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0
+   -0.2762   -1.2741    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0
+   -0.1768   -0.1382    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0
+   -0.1790    0.8598    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0
+    0.6859    1.3742    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0
+    0.6885    2.3751    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0
+   -0.1776    2.8734    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0
+   -1.0566    2.3737    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0
+   -1.0554    1.3611    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0
+    0.6880   -0.6403    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0
+    1.5660   -0.1387    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0
+    1.5677    0.8614    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0
+  1  2  1  0
+  2  3  1  0
+  3  4  1  0
+  4  5  1  0
+  5  6  1  0
+  6  7  2  0
+  7  8  1  0
+  8  9  2  0
+  9 10  1  0
+ 11 12  1  0
+ 12 13  1  0
+ 12  1  1  0
+ 11  4  1  0
+ 10  5  2  0
+ 13  6  1  0
+M  END"""
+
 _tpl_cache = {}
 
 
-def _gabarito(mol):
-    """Gabarito 2D para a família do mol, ou None quando não há um que sirva."""
-    tpl = _tpl_cache.get("morfinano")
-    if tpl is None:
-        tpl = Chem.MolFromSmiles(_TPL_MORFINANO)
-        rdCoordGen.AddCoords(tpl)
-        _tpl_cache["morfinano"] = tpl
-    # moléculas que ainda têm o éter 4,5 (morfina e derivados) o CoordGen já desenha
-    # na pose canônica; forçar o gabarito do morfinano nelas estica a ponte éter.
-    if mol.HasSubstructMatch(Chem.MolFromSmarts("[OX2;R]")):
-        return None
-    return tpl if mol.HasSubstructMatch(tpl) else None
+def _gabaritos():
+    """Os três gabaritos já preparados como consulta (ordem: do mais específico)."""
+    if "lista" not in _tpl_cache:
+        ps = Chem.AdjustQueryParameters.NoAdjustments()
+        ps.makeBondsGeneric = True   # o anel C pode estar insaturado, saturado ou cetônico
+        lista = []
+        for bloco in (_TPL_EPOXI, _TPL_MORFINANO, _TPL_BENZO):
+            ref = Chem.MolFromMolBlock(bloco)
+            if ref is None:
+                continue
+            lista.append((ref, Chem.AdjustQueryProperties(ref, ps)))
+        _tpl_cache["lista"] = lista
+    return _tpl_cache["lista"]
+
+
+def _alinhar(mol, ref, consulta):
+    """Gira/espelha o desenho do mol até o núcleo ficar sobre o do gabarito.
+
+    Para os que têm pontes extras (orvinóis 6,14; o indol do naltrindol), copiar as
+    coordenadas do gabarito espreme o substituinte contra o núcleo. Aqui o desenho é
+    o do CoordGen, que acomoda a ponte, e só a orientação vem do gabarito: uma
+    transformação rígida (rotação, com reflexão quando ela aproxima mais) ajustada
+    pelos átomos do núcleo. Reflexão não mexe na estereoquímica, que é recalculada
+    do grafo na hora de desenhar.
+    """
+    ma, mb = mol.GetSubstructMatch(consulta), ref.GetSubstructMatch(consulta)
+    if not ma or len(ma) != len(mb):
+        return False
+    ca, cb = mol.GetConformer(), ref.GetConformer()
+    A = np.array([[ca.GetAtomPosition(i).x, ca.GetAtomPosition(i).y] for i in ma])
+    B = np.array([[cb.GetAtomPosition(i).x, cb.GetAtomPosition(i).y] for i in mb])
+    a0, b0 = A.mean(0), B.mean(0)
+    U, _, Vt = np.linalg.svd((A - a0).T @ (B - b0))
+    R = (U @ Vt).T            # reflexão permitida: não forçamos det = +1
+    for i in range(mol.GetNumAtoms()):
+        p = ca.GetAtomPosition(i)
+        x, y = (np.array([p.x, p.y]) - a0) @ R.T + b0
+        ca.SetAtomPosition(i, Geometry.Point3D(float(x), float(y), 0.0))
+    return True
+
+
+def _anel_extra(mol, match):
+    """Há anel fundido ou em ponte sobre o núcleo que o gabarito não prevê?
+
+    É o caso dos orvinóis (ponte 6,14-etano ou eteno da buprenorfina, da etorfina e
+    da diprenorfina) e do indol fundido do naltrindol. Copiar as coordenadas do
+    gabarito nesses casos espreme o anel novo contra o núcleo; eles recebem o
+    desenho do CoordGen, apenas girado até a pose do gabarito.
+    """
+    nucleo = set(match)
+    for anel in mol.GetRingInfo().AtomRings():
+        dentro = sum(1 for i in anel if i in nucleo)
+        if dentro >= 2 and dentro < len(anel):
+            return True
+    return False
 
 
 def _coords2d(mol):
     """Coordenadas 2D na pose canônica de livro.
 
-    O CoordGen (o mesmo motor do Maestro) reproduz o desenho clássico dos policíclicos
-    em ponte — é ele que põe a morfina na pose que todo livro usa, com a ponte éter no
-    alto e a piperidina embaixo —, por isso é a primeira escolha. Famílias que perdem o
-    éter recebem o gabarito do morfinano. O gerador clássico do RDKit só entra se o
-    CoordGen sobrepuser átomos.
+    Para a família morfinânica a orientação vem sempre dos gabaritos fixos. O
+    caminho normal é copiar as coordenadas do gabarito; quando isso aperta os
+    átomos (pontes extras), o desenho sai do CoordGen e só é girado até casar com
+    o gabarito. Quem não é morfinano fica com o CoordGen (o mesmo motor do
+    Maestro); o gerador clássico do RDKit só entra se o CoordGen sobrepuser átomos.
     """
-    gab = _gabarito(mol)
-    if gab is not None:
+    for ref, consulta in _gabaritos():
+        match = mol.GetSubstructMatch(consulta)
+        if not match:
+            continue
+        if _anel_extra(mol, match):
+            solto = Chem.Mol(mol)
+            try:
+                rdCoordGen.AddCoords(solto)
+            except Exception:
+                solto = None
+            if solto is not None and _alinhar(solto, ref, consulta):
+                mol.RemoveAllConformers()
+                mol.AddConformer(solto.GetConformer(), assignId=True)
+                return
         try:
-            AllChem.GenerateDepictionMatching2DStructure(mol, gab, acceptFailure=False)
-            _espelhar(mol)
+            AllChem.GenerateDepictionMatching2DStructure(
+                mol, ref, refPatt=consulta, acceptFailure=False)
             return
         except Exception:
-            pass
+            continue
     alvo = Chem.Mol(mol)
     try:
         rdCoordGen.AddCoords(alvo)
@@ -228,6 +421,21 @@ def _coords2d(mol):
     except Exception:
         AllChem.Compute2DCoords(mol)
     _espelhar(mol)
+
+
+def _recanonizar(m):
+    """Devolve a pose do gabarito depois de um alinhamento por MCS.
+
+    O alinhamento por subestrutura máxima serve para pintar de verde o que mudou em
+    relação à referência, mas pode girar ou espelhar a molécula: o MCS costuma ser
+    menor que o núcleo inteiro e, em esqueletos simétricos, casa de mais de um jeito.
+    Nos morfinanos a pose canônica vale mais que o alinhamento, e todos ficam na
+    mesma orientação de qualquer modo, porque a referência também está nela.
+    """
+    for _, consulta in _gabaritos():
+        if m.HasSubstructMatch(consulta):
+            _coords2d(m)
+            return
 
 
 def _legenda_papeis(papeis):
@@ -281,6 +489,7 @@ def serie2d(itens, referencia=None, papeis=None, por_linha=4, largura=260, altur
         if core is not None and m.HasSubstructMatch(core) and ref.HasSubstructMatch(core):
             try:
                 AllChem.GenerateDepictionMatching2DStructure(m, ref, refPatt=core)
+                _recanonizar(m)
                 alinhou = True
                 comum = set(m.GetSubstructMatch(core))
                 atoms = [a.GetIdx() for a in m.GetAtoms() if a.GetIdx() not in comum]
@@ -620,6 +829,7 @@ def matriz_sar(eixos, celulas, referencia=None, largura=300, altura=220):
             core = Chem.MolFromSmarts(mcs.smartsString)
             try:
                 AllChem.GenerateDepictionMatching2DStructure(m, ref, refPatt=core)
+                _recanonizar(m)
             except Exception:
                 _coords2d(m)
             comum = set(m.GetSubstructMatch(core))
@@ -950,6 +1160,7 @@ def rea(itens, referencia=None, papeis=None, por_linha=4, largura=300, altura=25
         if core is not None and m.HasSubstructMatch(core) and ref.HasSubstructMatch(core):
             try:
                 AllChem.GenerateDepictionMatching2DStructure(m, ref, refPatt=core)
+                _recanonizar(m)
                 alinhou = True
                 comum = set(m.GetSubstructMatch(core))
                 atoms = [a.GetIdx() for a in m.GetAtoms() if a.GetIdx() not in comum]
