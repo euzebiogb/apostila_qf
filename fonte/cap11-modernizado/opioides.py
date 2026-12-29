@@ -56,6 +56,32 @@ OPIOIDES: dict[str, tuple[str, str, float]] = {
     # --- antagonistas seletivos e periféricos --------------------------
     "naltrindol": ("C(C1CC1)N1CC[C@]23c4c5ccc(O)c4O[C@H]2C2=C(Nc4ccccc42)C[C@]3(O)[C@H]1C5", "C26H26N2O3", 414.50),
     "alvimopan": ("C[C@H]1CN(C[C@@H](Cc2ccccc2)C(=O)NCC(=O)O)CC[C@]1(C)c1cccc(O)c1", "C25H32N2O4", 424.54),
+
+    # --- metabolitos (ativos e inativos) --------------------------------
+    "morfina-3-glicuronídeo": ("CN1CC[C@]23c4c5ccc(O[C@@H]6O[C@H](C(=O)O)[C@@H](O)[C@H](O)[C@H]6O)c4O[C@H]2[C@@H](O)C=C[C@H]3[C@H]1C5", "C23H27NO9", 461.47),
+    "morfina-6-glicuronídeo": ("CN1CC[C@]23c4c5ccc(O)c4O[C@H]2[C@@H](O[C@@H]2O[C@H](C(=O)O)[C@@H](O)[C@H](O)[C@H]2O)C=C[C@H]3[C@H]1C5", "C23H27NO9", 461.47),
+    "normeperidina": ("CCOC(=O)C1(c2ccccc2)CCNCC1", "C14H19NO2", 233.31),
+    "norpropoxifeno": ("CCC(=O)O[C@](Cc1ccccc1)(c1ccccc1)[C@@H](C)CNC", "C21H27NO2", 325.45),
+    "O-desmetiltramadol": ("CN(C)C[C@H]1CCCC[C@@]1(O)c1cccc(O)c1", "C15H23NO2", 249.35),
+    "noroxicodona": ("N1CC[C@]23c4c5ccc(OC)c4O[C@H]2C(=O)CC[C@]3(O)[C@H]1C5", "C17H19NO4", 301.34),
+    "norbuprenorfina": ("CO[C@]12CC[C@@]3(C[C@@H]1[C@](C)(O)C(C)(C)C)[C@H]1Cc4ccc(O)c5c4[C@@]3(CCN1)[C@H]2O5", "C25H35NO4", 413.56),
+    "EDDP": ("CC=C1N(C)[C@@H](C)CC1(c1ccccc1)c1ccccc1", "C20H23N", 277.41),
+
+    # --- outros alcaloides e agonistas enviesados -----------------------
+    "oripavina": ("CN1CC[C@]23c4c5ccc(O)c4O[C@H]2C(OC)=CC=C3[C@H]1C5", "C18H19NO3", 297.35),
+    "oliceridina": ("COc1ccsc1CNCC[C@@]1(c2ccccn2)CCOC2(CCCC2)C1", "C22H30N2O2S", 386.56),
+    "NFEPP": ("CCC(=O)N(c1ccccc1)[C@H]1CCN(CCc2ccccc2)C[C@@H]1F", "C22H27FN2O", 354.47),
+    "dezocina": ("C[C@@]12CCCCC[C@@H](Cc3ccc(O)cc31)[C@@H]2N", "C16H23NO", 245.37),
+
+    # --- antagonistas periféricos e de subtipo --------------------------
+    "naloxegol": ("C=CCN1CC[C@]23c4c5ccc(O)c4O[C@H]2[C@@H](OCCOCCOCCOCCOCCOCCOCCOC)CC[C@@]3(O)[C@H]1C5", "C34H53NO11", 651.79),
+    "naldemedina": ("CC(C)(NC(=O)C1=C(O)[C@@H]2Oc3c(O)ccc4c3[C@@]23CCN(CC2CC2)[C@H](C4)[C@]3(O)C1)c1nc(-c2ccccc2)no1", "C32H34N4O6", 570.65),
+    "nalfurafina": ("CN(C(=O)/C=C/c1ccoc1)[C@@H]1CC[C@@]2(O)[C@H]3Cc4ccc(O)c5c4[C@@]2(CCN3CC2CC2)[C@H]1O5", "C28H32N2O5", 476.57),
+    "samidorfano": ("NC(=O)c1ccc2c(c1O)[C@]13CCN(CC4CC4)[C@H](C2)[C@]1(O)CCC(=O)C3", "C21H26N2O4", 370.45),
+
+    # --- nao opioides citados no capitulo -------------------------------
+    "droperidol": ("O=C(CCCN1CC=C(n2c(=O)[nH]c3ccccc32)CC1)c1ccc(F)cc1", "C22H22FN3O2", 379.44),
+    "venlafaxina": ("COc1ccc(C(CN(C)C)C2(O)CCCCC2)cc1", "C17H27NO2", 277.41),
 }
 
 SMILES = {n: v[0] for n, v in OPIOIDES.items()}

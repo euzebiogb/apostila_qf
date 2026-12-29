@@ -423,6 +423,30 @@ def _coords2d(mol):
     _espelhar(mol)
 
 
+def _pos_mcs(m, ref, core):
+    """Desenha o mol alinhado à referência pelo núcleo comum, sem espremer átomos.
+
+    O alinhamento por subestrutura máxima é o que permite pintar de verde só o que
+    mudou, mas ele impõe as coordenadas da referência ao núcleo e deixa os
+    substituintes novos se acomodarem como der — na série do fentanil, o éster em
+    C-4 da remifentanila e da carfentanila acabava por cima da anilida. Quando isso
+    acontece, o desenho passa a ser o do CoordGen, apenas girado até a orientação da
+    referência; o verde continua no lugar, porque ele é escolhido pelo grafo.
+    """
+    AllChem.GenerateDepictionMatching2DStructure(m, ref, refPatt=core)
+    _recanonizar(m)
+    if _separacao(m) >= 0.40:
+        return
+    solto = Chem.Mol(m)
+    try:
+        rdCoordGen.AddCoords(solto)
+    except Exception:
+        return
+    if _separacao(solto) > _separacao(m) and _alinhar(solto, ref, core):
+        m.RemoveAllConformers()
+        m.AddConformer(solto.GetConformer(), assignId=True)
+
+
 def _recanonizar(m):
     """Devolve a pose do gabarito depois de um alinhamento por MCS.
 
@@ -461,7 +485,7 @@ def estrutura2d(smiles, nome="", papeis=None, largura=340, altura=250):
     display(HTML(f'<div class="mv-2d">{svg}{leg}</div>'))
 
 
-def serie2d(itens, referencia=None, papeis=None, por_linha=4, largura=260, altura=200):
+def serie2d(itens, referencia=None, papeis=None, por_linha=None, largura=260, altura=200):
     """Série de análogos lado a lado, no mesmo padrão visual.
 
     itens: lista de (nome, smiles).
@@ -488,8 +512,7 @@ def serie2d(itens, referencia=None, papeis=None, por_linha=4, largura=260, altur
                 core = Chem.MolFromSmarts(mcs.smartsString)
         if core is not None and m.HasSubstructMatch(core) and ref.HasSubstructMatch(core):
             try:
-                AllChem.GenerateDepictionMatching2DStructure(m, ref, refPatt=core)
-                _recanonizar(m)
+                _pos_mcs(m, ref, core)
                 alinhou = True
                 comum = set(m.GetSubstructMatch(core))
                 atoms = [a.GetIdx() for a in m.GetAtoms() if a.GetIdx() not in comum]
@@ -502,6 +525,7 @@ def serie2d(itens, referencia=None, papeis=None, por_linha=4, largura=260, altur
             atoms, cores = _papeis(m, papeis)
         blocos.append(f'<div class="mv-cel">{_svg(m, nome, atoms=atoms, cores=cores, w=largura, h=altura)}</div>')
     leg = _legenda_papeis(list(papeis)) if papeis else (_legenda_papeis(["novo"]) if alinhou else "")
+    por_linha = por_linha or min(4, max(1, len(itens)))
     display(HTML(f'<div class="mv-grade" style="grid-template-columns:repeat({por_linha},1fr)">'
                  + "".join(blocos) + f"</div>{leg}"))
 
@@ -579,12 +603,12 @@ def _ler_pdb(caminho):
         return f.read()
 
 
-def _filtrar_pdb(pdb, cadeia):
-    """Mantém só a cadeia pedida, sem águas — o HTML fica muito menor e carrega mais rápido."""
+def _filtrar_pdb(pdb, cadeia, aguas=False):
+    """Mantém só a cadeia pedida; sem águas por padrão, o que deixa o HTML bem menor."""
     manter, seriais = [], set()
     for l in pdb.splitlines():
         if l.startswith(("ATOM", "HETATM")):
-            if l[21] == cadeia and l[17:20] not in ("HOH", "WAT", "DOD"):
+            if l[21] == cadeia and (aguas or l[17:20] not in ("HOH", "WAT", "DOD")):
                 manter.append(l)
                 seriais.add(l[6:11].strip())
     for l in pdb.splitlines():
@@ -686,7 +710,7 @@ def _rotulo(a):
 
 
 def complexo(arquivo_pdb, ligante, cadeia="A", raio=4.0, residuos=None, interacoes=True,
-             titulo="", ocultar_resi_acima=None, superficie=False,
+             titulo="", ocultar_resi_acima=None, superficie=False, aguas=False,
              largura=LARGURA, altura=ALTURA):
     """Complexo proteína–ligante no padrão do livro.
 
@@ -696,8 +720,12 @@ def complexo(arquivo_pdb, ligante, cadeia="A", raio=4.0, residuos=None, interaco
                 geometricamente e imprime uma tabela-resumo.
     ocultar_resi_acima: oculta resíduos com número maior (ex. 1000 para a lisozima
                         T4 fundida em estruturas de GPCR).
+    aguas: desenha as moléculas de água do arquivo como esferas, com as pontes de
+           hidrogênio até o ligante e até os resíduos do sítio. Use só quando as
+           águas forem relevantes para o argumento — e diga na legenda se elas foram
+           modeladas e não observadas na densidade.
     """
-    pdb = _filtrar_pdb(_ler_pdb(arquivo_pdb), cadeia)
+    pdb = _filtrar_pdb(_ler_pdb(arquivo_pdb), cadeia, aguas=aguas)
     atomos = _atomos(pdb)
     lig_sel = lambda a: a["resn"] == ligante and a["cad"] == cadeia
     lig = [a for a in atomos if lig_sel(a)]
@@ -749,6 +777,24 @@ def complexo(arquivo_pdb, ligante, cadeia="A", raio=4.0, residuos=None, interaco
                       "</tr></thead><tbody>" + "".join(linhas) + "</tbody></table>"
                       '<div class="mv-nota">Critérios: N/O···N/O ≤ 3,5 Å; N⁺···O⁻ (Asp/Glu) ≤ 4,5 Å; N catiônico···centróide aromático ≤ 5,0 Å; '
                       "centróide···centróide ≤ 5,5 Å. É uma triagem didática, não substitui PLIP/LigPlot.</div></details>")
+    if aguas:
+        w = [a for a in atomos if a["resn"] in ("HOH", "WAT", "DOD") and a["cad"] == cadeia]
+        if w:
+            v.addStyle({"resn": ["HOH", "WAT", "DOD"], "chain": cadeia},
+                       {"sphere": {"radius": 0.33, "color": "#1565c0"}})
+            polares = [a for a in atomos if a["el"] in ("N", "O")
+                       and (a["resn"] == ligante or (a["rec"] == "ATOM" and a["resi"] in residuos))]
+            for ag in w:
+                v.addLabel("H₂O", {"position": dict(zip("xyz", map(float, ag["xyz"]))),
+                                   "fontSize": 10, "fontColor": "#1565c0", "backgroundColor": "white",
+                                   "backgroundOpacity": 0.75, "borderThickness": 0})
+                for p in polares:
+                    d = float(np.linalg.norm(ag["xyz"] - p["xyz"]))
+                    if d <= 3.4:
+                        v.addCylinder({"start": dict(zip("xyz", map(float, ag["xyz"]))),
+                                       "end": dict(zip("xyz", map(float, p["xyz"]))),
+                                       "radius": 0.055, "dashed": True, "color": COR["hbond"],
+                                       "fromCap": 1, "toCap": 1})
     v.zoomTo({"resn": ligante, "chain": cadeia})
     v.zoom(0.8)
     _mostrar(v, titulo, legenda=True, extra=tabela)
@@ -828,8 +874,7 @@ def matriz_sar(eixos, celulas, referencia=None, largura=300, altura=220):
             mcs = rdFMCS.FindMCS([ref, m], timeout=5)
             core = Chem.MolFromSmarts(mcs.smartsString)
             try:
-                AllChem.GenerateDepictionMatching2DStructure(m, ref, refPatt=core)
-                _recanonizar(m)
+                _pos_mcs(m, ref, core)
             except Exception:
                 _coords2d(m)
             comum = set(m.GetSubstructMatch(core))
@@ -1112,8 +1157,13 @@ def sitio3d(arquivo_pdb, regioes, cadeia="A", ligante=None, superficie=True, tit
 
 def _enf(texto):
     """Escapa o texto e converte a marcação leve do markdown usada nos painéis:
-    **negrito**, *itálico*, ~subscrito~ e ^sobrescrito^."""
+    **negrito**, *itálico*, ~subscrito~, ^sobrescrito^ e [texto](#ancora).
+
+    Só links internos (começados por #) são aceitos — é o que o capítulo usa
+    para mandar o leitor de volta à seção onde o assunto foi visto."""
     s = html.escape(str(texto))
+    s = re.sub(r"\[([^\]\n]+?)\]\(#([A-Za-z0-9_:.-]+)\)",
+               r'<a class="mv-volta" href="#\2">\1</a>', s)
     s = re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", s)
     s = re.sub(r"(?<!\*)\*([^*\n]+?)\*(?!\*)", r"<i>\1</i>", s)
     s = re.sub(r"~([^~\s]{1,12})~", r"<sub>\1</sub>", s)
@@ -1121,7 +1171,7 @@ def _enf(texto):
     return s
 
 
-def rea(itens, referencia=None, papeis=None, por_linha=4, largura=300, altura=250,
+def rea(itens, referencia=None, papeis=None, por_linha=None, largura=300, altura=250,
         rotulo_muda="muda", rotulo_efeito="efeito"):
     """Painel de relação estrutura–atividade: a série desenhada + o que cada
     modificação faz.
@@ -1159,8 +1209,7 @@ def rea(itens, referencia=None, papeis=None, por_linha=4, largura=300, altura=25
                 core = Chem.MolFromSmarts(mcs.smartsString)
         if core is not None and m.HasSubstructMatch(core) and ref.HasSubstructMatch(core):
             try:
-                AllChem.GenerateDepictionMatching2DStructure(m, ref, refPatt=core)
-                _recanonizar(m)
+                _pos_mcs(m, ref, core)
                 alinhou = True
                 comum = set(m.GetSubstructMatch(core))
                 atoms = [a.GetIdx() for a in m.GetAtoms() if a.GetIdx() not in comum]
@@ -1186,6 +1235,7 @@ def rea(itens, referencia=None, papeis=None, por_linha=4, largura=300, altura=25
                     + f'<div class="rea-txt">{linhas}</div></div>')
 
     leg = _legenda_papeis(list(papeis)) if papeis else (_legenda_papeis(["novo"]) if alinhou else "")
+    por_linha = por_linha or min(4, max(1, len(norm)))
     display(HTML(f'<div class="rea" style="grid-template-columns:repeat({por_linha},1fr)">'
                  + "".join(cels) + f"</div>{leg}"))
 

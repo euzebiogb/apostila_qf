@@ -161,3 +161,67 @@ table.revelar td.oculto::after{content:"clique";color:#8a96a3;font-size:.75rem;p
 .rea-cel { padding: .55rem .7rem .7rem; }
 .rea .mv-nome { text-align: left; }
 .esc-barra b.dentro { color: #fff; }
+
+/* ---- faixa de narração por seção ---- */
+.faixa{display:none;align-items:center;gap:.7rem;margin:.9rem 0 1.4rem;padding:.55rem .8rem;
+  border:1px solid #dbe3ea;border-left:3px solid #14375e;border-radius:7px;background:#f7f9fb}
+.faixa.ok{display:flex}
+.faixa .fx-ico{flex:0 0 auto;width:1.45rem;height:1.45rem;color:#14375e}
+.faixa .fx-txt{flex:0 0 auto;font-size:.82rem;color:#44546a;line-height:1.25}
+.faixa .fx-txt b{display:block;color:#14375e;font-weight:600}
+.faixa audio{flex:1 1 auto;min-width:11rem;height:2.1rem}
+@media (max-width:620px){.faixa{flex-wrap:wrap}.faixa audio{width:100%}}
+@media print{.faixa{display:none !important}}
+
+/* link "rever" dentro dos painéis de REA e tabelas */
+.mv-volta {
+  color: #14375e;
+  text-decoration: none;
+  border-bottom: 1px dotted #14375e;
+  white-space: nowrap;
+  font-weight: 500;
+}
+.mv-volta::before { content: "↩ "; opacity: .7; }
+.mv-volta:hover { background: #eef2f6; }
+
+/* ---- caixas didáticas como blocos próprios (div, não callout) ---------
+   O capítulo usa ::: {.historia}, {.atomico}, {.sar}, {.toxico} e {.brasil}.
+   Cada uma ganha moldura, cor e rótulo, no mesmo padrão visual do quiz.    */
+div.historia, div.atomico, div.sar, div.toxico, div.brasil {
+  border: 1px solid var(--qf-borda);
+  border-left: 5px solid var(--qf-azul);
+  border-radius: 10px;
+  padding: .85rem 1.1rem .4rem;
+  margin: 1.3rem 0;
+  background: #fff;
+}
+div.historia::before, div.atomico::before, div.sar::before,
+div.toxico::before, div.brasil::before {
+  display: block;
+  font-size: .72rem;
+  font-weight: 700;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  margin-bottom: .45rem;
+}
+div.historia  { border-left-color: #8d6e63; background: #faf7f5; }
+div.historia::before  { content: "📜 História"; color: #6d4c41; }
+div.atomico   { border-left-color: var(--qf-azul); background: #f4f8fe; }
+div.atomico::before   { content: "⚛ Em nível atômico"; color: var(--qf-azul); }
+div.sar       { border-left-color: var(--qf-ok); background: #f3faf4; }
+div.sar::before       { content: "🔬 Estrutura e atividade"; color: var(--qf-ok); }
+div.toxico    { border-left-color: var(--qf-erro); background: #fdf6f5; }
+div.toxico::before    { content: "⚠ Estrutura e efeito adverso"; color: var(--qf-erro); }
+div.brasil    { border-left-color: #00695c; background: #f2faf8; }
+div.brasil::before    { content: "🇧🇷 No Brasil, na bancada"; color: #00695c; }
+div.brasil table { font-size: .85rem; margin: .5rem 0; }
+div.brasil td, div.brasil th { padding: .25rem .6rem; border-bottom: 1px solid var(--qf-borda); }
+
+@media print {
+  div.historia, div.atomico, div.sar, div.toxico, div.brasil { break-inside: avoid; }
+}
+
+/* os esquemas vetoriais do mecanismo das vias são maiores que as fotos */
+.mec-fig img[src$=".svg"], .mec-fig img[src^="data:image/svg"] {
+  max-height: none; width: 100%; max-width: 900px;
+}

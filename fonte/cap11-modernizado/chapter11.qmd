@@ -1,5 +1,7 @@
 # Opioides {#sec-opioides}
 
+<div class="faixa" data-faixa="01" data-min="4"></div>
+
 ```{=html}
 <link rel="stylesheet" href="assets/interativos.css">
 <script src="assets/3Dmol-min.js"></script>   <!-- 3Dmol local: a página funciona sem internet -->
@@ -40,6 +42,8 @@ ao início de ação, à duração e ao potencial de abuso; (6) prever efeitos a
 estrutura.
 
 ## Do ópio à morfina: seis mil anos em uma linha do tempo
+
+<div class="faixa" data-faixa="02" data-min="7"></div>
 
 A papoula (*Papaver somniferum*) acompanha a medicina desde antes da escrita. O que muda, em 1804, é
 que pela primeira vez um princípio ativo é **isolado, pesado e dosado**. É dessa mudança — da
@@ -118,6 +122,8 @@ quantitativa — curva dose-resposta, potência relativa, índice terapêutico �
 
 ## O farmacóforo opioide
 
+<div class="faixa" data-faixa="03" data-min="6"></div>
+
 A morfina é **pentacíclica e rígida**. Essa rigidez foi um presente para a química medicinal: como a
 molécula quase não muda de conformação, a distância entre seus grupos funcionais é praticamente fixa,
 e foi possível deduzir o farmacóforo — o conjunto mínimo de características que um ligante precisa
@@ -169,6 +175,8 @@ potência (vários análogos rígidos são inativos) nem protege do metabolismo.
 
 ## O alvo, em nível atômico: o receptor μ
 
+<div class="faixa" data-faixa="04" data-min="8"></div>
+
 Antes do átomo, o circuito. A ação analgésica do opioide acontece, em boa medida, na primeira
 sinapse da dor, no corno dorsal da medula: o receptor μ **pré-sináptico** fecha canais de cálcio e
 corta a liberação de glutamato e substância P, enquanto o **pós-sináptico** abre canais de potássio
@@ -217,6 +225,15 @@ mapa2d("pdbs/8EF6_mu_morfina.pdb", "MOI", smiles=O["morfina"], cadeia="R",
        titulo="morfina · receptor μ (8EF6)")
 ```
 
+```{python}
+#| label: fig-morfina-agua
+#| fig-cap: "A ponte indireta da água, modelada para visualização. O fenol 3-OH da morfina não alcança nenhum parceiro polar da proteína, mas uma água colocada entre ele e a hidroxila da Tyr150 fecha os dois contatos com 2,8 Å cada — a geometria canônica de uma ligação de hidrogênio. A esfera azul é a água; os tracejados, as duas pontes. Compare com a @fig-morfina-sitio, onde o fenol fica aparentemente sozinho."
+#| echo: false
+complexo("pdbs/8EF6_mu_morfina_agua.pdb", "MOI", cadeia="R", aguas=True,
+         residuos=[149, 150, 299], raio=4.6,
+         titulo="a ponte fenol–água–Tyr150 (modelada sobre o PDB 8EF6)")
+```
+
 ::: {.atomico}
 **Os números da estrutura 8EF6.** O nitrogênio protonado da morfina está a **3,67 Å** de um oxigênio
 do carboxilato do **Asp149** (posição 3.32 na numeração de Ballesteros-Weinstein) — a ponte salina
@@ -227,8 +244,17 @@ Repare na ligação de hidrogênio de 2,8 Å com a **Tyr150** no mapa acima: ela
 do **éter 4,5**, não pelo fenol. E a hidroxila fenólica em C-3? Nesta estrutura ela **não faz
 nenhuma ligação de hidrogênio direta com a proteína**: seu parceiro polar mais próximo, a mesma
 hidroxila da Tyr150, está a 4,75 Å, e o **His299** (6.52) está a 6,8 Å. Essa é exatamente a distância que se espera de uma ponte **mediada
-por uma molécula de água** — descrita em vários trabalhos e não modelada nesta densidade. Guarde
-esse detalhe: ele é a diferença entre a morfina e a fentanila, e volta na @sec-fentanila.
+por uma molécula de água**: o fenol doa para a água, a água doa para a Tyr150, e os dois contatos
+somados vencem os 4,75 Å que separam os dois oxigênios.
+
+A densidade de 8EF6 não resolve essa água — em criomicroscopia nesta resolução as águas raramente
+aparecem. Para que você *veja* o arranjo, nós a colocamos no arquivo: a posição da
+@fig-morfina-agua foi obtida por otimização geométrica, procurando o ponto que fica a 2,8 Å do
+fenol e a 2,8 Å da hidroxila da Tyr150 sem colidir com nenhum outro átomo pesado (o contato mais
+curto resultante é de 3,02 Å). **É um modelo didático, não um dado experimental** — e vale a
+distinção, porque é exatamente o tipo de água que um programa de docking precisa decidir se mantém
+ou se remove. Guarde esse detalhe: ele é a diferença entre a morfina e a fentanila, e volta na
+@sec-fentanila.
 :::
 
 Uma consequência prática da numeração: a literatura mais antiga, baseada no receptor de rato
@@ -271,6 +297,8 @@ protonada liga.
 :::
 
 ## REA 1 — as posições 3 e 6 da morfina {#sec-rea36}
+
+<div class="faixa" data-faixa="05" data-min="8"></div>
 
 O primeiro conjunto de análogos da morfina nasceu da pergunta mais simples possível: *e se
 mexermos nas duas hidroxilas?* A resposta é uma aula inteira de farmacocinética, porque nenhuma
@@ -326,6 +354,38 @@ pública: o comprimido inteiro é um perfil lento; triturado, é um pico.
 :::
 
 ```{python}
+#| label: fig-glicuronideos
+#| fig-cap: "Os dois glicuronídeos da morfina, desenhados lado a lado. Em verde, o açúcar acoplado. A diferença entre o metabólito inativo e o metabólito mais potente que o fármaco está em **qual** hidroxila recebeu o ácido glicurônico: a fenólica (3) ou a alílica (6)."
+#| echo: false
+rea([
+ {"nome": "morfina", "smiles": O["morfina"],
+  "muda": "fármaco de partida",
+  "efeito": "agonista total μ; meia-vida de 2 a 4 h",
+  "adverso": "depuração hepática e renal; nenhum dos dois passos é desprezível"},
+ {"nome": "morfina-3-glicuronídeo", "smiles": O["morfina-3-glicuronídeo"],
+  "muda": "**glicuronídeo no 3-OH fenólico** (~55 a 60 % da dose)",
+  "efeito": "o fenol é o farmacóforo: bloqueado, **perde a afinidade por μ**. É um metabólito sem analgesia",
+  "adverso": "não é inerte: associa-se a hiperalgesia, mioclonias e alodinia na neurotoxicidade por opioides"},
+ {"nome": "morfina-6-glicuronídeo", "smiles": O["morfina-6-glicuronídeo"],
+  "muda": "**glicuronídeo no 6-OH alílico** (~10 % da dose)",
+  "efeito": "o fenol continua livre: mantém a afinidade μ e, administrado diretamente no SNC, é **mais potente que a morfina**",
+  "adverso": "eliminação exclusivamente **renal**: na insuficiência renal acumula e produz sedação e depressão respiratória tardias, horas depois da última dose"},
+], referencia=O["morfina"], largura=330, altura=300)
+```
+
+::: {.toxico}
+**O caso clínico que esse par explica.** Paciente idoso, clearance de creatinina de 20 mL/min, em
+morfina oral para dor oncológica. Nos primeiros dias, analgesia adequada. No quarto dia, rebaixamento
+do nível de consciência e frequência respiratória de 8 irpm — sem que ninguém tenha aumentado a dose.
+
+A morfina em si não se acumulou de forma relevante: quem se acumulou foi o **M6G**, que depende do
+rim para sair e que é agonista μ ativo. A conduta é trocar por um opioide cujos metabólitos não
+tenham esse problema — **hidromorfona** (não gera 6-glicuronídeo, como você viu na @fig-rea-36),
+**fentanila** ou **metadona** (depuração hepática) — e não simplesmente reduzir a morfina.
+Por isso a frase da bula vira regra de prescrição: *morfina e insuficiência renal não combinam.*
+:::
+
+```{python}
 #| label: tbl-rea-36
 #| echo: false
 rea_tabela([
@@ -335,7 +395,21 @@ rea_tabela([
 ])
 ```
 
+::: {.brasil}
+**A morfina que o farmacêutico dispensa.** No Brasil a morfina oral chega como **Dimorf**
+(Cristália): comprimidos de 10 e 30 mg, solução oral e ampolas, além da forma de liberação
+controlada em 30, 60 e 100 mg. É **lista A1** da Portaria 344/98 — notificação de receita A, a
+amarela, retida na farmácia.
+
+A hidromorfona e a oximorfona, que você acabou de ver na figura, praticamente **não circulam** no
+mercado brasileiro: na prática, a escolha de um opioide forte oral aqui é entre morfina, oxicodona
+e metadona, com a fentanila transdérmica para quem não pode usar a via oral. Vale saber disso antes
+de recomendar uma rotação de opioide que a farmácia não consegue comprar.
+:::
+
 ## REA 2 — a família da tebaína: 14-OH e a 6-cetona
+
+<div class="faixa" data-faixa="06" data-min="6"></div>
 
 A tebaína é inútil como fármaco e indispensável como matéria-prima. Dela saem, por oxidação e
 hidrogenação catalítica, os opioides semissintéticos que dominam a prescrição hospitalar.
@@ -372,6 +446,22 @@ opioides, o perfil de concentração no tempo é parte do fármaco — e virou s
 ![O OxyContin na cultura popular: a série *Painkiller* (2023) dramatiza o marketing da Purdue Pharma e suas consequências.](img/painkiller.jpg){#fig-painkiller width="40%"}
 :::
 
+::: {.brasil}
+**A oxicodona brasileira já nasce com o antídoto dentro.** Além do **OxyContin** de liberação
+controlada (10, 20 e 40 mg), o mercado nacional tem o **Targin** (Mundipharma), que combina
+oxicodona com **naloxona** no mesmo comprimido.
+
+A lógica é pura farmacocinética, e fecha com os PAMORAs que vêm mais adiante: a naloxona oral sofre
+metabolismo de primeira passagem quase completo — menos de 2 % chega à circulação sistêmica. Ela
+atua, portanto, **só nos receptores μ da parede intestinal**, onde reduz a constipação, e não chega
+ao cérebro em concentração capaz de antagonizar a analgesia. O mesmo princípio físico-químico que
+você viu na metilnaltrexona, resolvido aqui por um caminho diferente: não é a molécula que não
+entra, é o fígado que não a deixa passar.
+
+Uma consequência prática: **triturar o Targin destrói essa separação**. Sem a primeira passagem, a
+naloxona entra, e o paciente dependente entra em abstinência — o que, aliás, era parte do projeto.
+:::
+
 ::: {.sar}
 **A regra das três posições.** Até aqui o capítulo já estabeleceu as três alavancas do esqueleto
 morfinânico:
@@ -403,6 +493,8 @@ que a FDA e a EMA contraindicaram codeína em menores de 12 anos e após amigdal
 :::
 
 ## REA 3 — o nitrogênio é o interruptor {#sec-nitrogenio}
+
+<div class="faixa" data-faixa="07" data-min="8"></div>
 
 Aqui está a descoberta mais elegante da classe: **o substituinte do nitrogênio decide se a molécula
 liga ou desliga o receptor**. A afinidade continua alta — a ponte salina com o Asp149 não depende do
@@ -511,6 +603,8 @@ já está em abstinência leve a moderada.
 
 ## REA 4 — a escada da simplificação molecular {#sec-escada}
 
+<div class="faixa" data-faixa="08" data-min="8"></div>
+
 Essa é a espinha dorsal do capítulo. A pergunta que organizou cinquenta anos de química medicinal
 foi: **de quantos dos cinco anéis da morfina realmente precisamos?** A resposta, degrau por degrau,
 foi: de muito menos do que se imaginava.
@@ -601,6 +695,8 @@ rea([
 
 ### Degrau 4 — 4-anilidopiperidinas: a fentanila
 
+<div class="faixa" data-faixa="09" data-min="9"></div>
+
 Paul Janssen partiu da meperidina com uma hipótese simples: se a potência vem da capacidade de
 chegar ao receptor, aumentar a lipofilia deve aumentar a potência. Trocou o éster por uma
 **anilida**, moveu o nitrogênio e acrescentou a cadeia N-fenetil que já se sabia benéfica desde os
@@ -640,9 +736,53 @@ rea([
 ![Duas saídas para o mesmo problema: a remifentanila usa um **éster lábil** (hidrólise por esterases, meia-vida de minutos); a alfentanila usa uma **tetrazolona polar**, que baixa o logP e o volume de distribuição.](img/remi-alfentanila.jpg){#fig-remi-alfentanila}
 :::
 
+::: {.brasil}
+**Onde cada fentanila aparece na prática brasileira.** A **fentanila** injetável (Cristália e
+genéricos) é o opioide de rotina do centro cirúrgico e da UTI; a **sufentanila** e a
+**remifentanila** também são de uso hospitalar, com a remifentanila em pó liofilizado, para infusão
+contínua em bomba. A **alfentanila** é a menos usada das quatro aqui.
+
+Fora do hospital, a forma que o farmacêutico dispensa é o **adesivo transdérmico** (Durogesic
+D-Trans e genéricos, de 12, 25, 50 e 100 µg/h) — e é justamente a forma que mais exige orientação:
+o adesivo leva **12 a 24 h** para atingir o estado de equilíbrio, mantém um depósito subcutâneo que
+continua liberando **por mais de 12 h depois de retirado**, e a absorção aumenta com a febre ou com
+calor local (bolsa térmica, banho muito quente, sauna). Adesivo usado ainda contém a maior parte da
+dose: dobrar com a face adesiva para dentro e devolver à farmácia. Todas são **lista A1**.
+:::
+
+```{python}
+#| label: fig-droperidol
+#| fig-cap: "O droperidol, o parceiro da fentanila na neuroleptoanalgesia. Não é um opioide: é uma butirofenona, da mesma família do haloperidol, e antagoniza o receptor D₂ da zona de gatilho quimiorreceptora. Repare no mesmo motivo de todas as butirofenonas — o para-fluorofenil-butirofenona ligado a uma piperidina por uma cadeia de três carbonos."
+#| echo: false
+estrutura2d(O["droperidol"], "droperidol",
+            papeis={"cation": "[NX3;H0;!$(NC=O)]", "aceptor": "c1ccc(F)cc1"})
+```
+
+::: {.toxico}
+**Por que o droperidol quase sumiu.** Em 2001 a FDA impôs tarja preta pelo prolongamento do
+intervalo QT: a butirofenona bloqueia o canal hERG, o mesmo mecanismo que você viu na metadona.
+Em doses antieméticas baixas (0,625 a 1,25 mg) o risco é pequeno, e o fármaco voltou a ser usado
+como antiemético de resgate — mas a história mostra como um efeito adverso de classe, ligado a um
+motivo estrutural (cadeia básica lipofílica com nitrogênio protonável), atravessa famílias
+farmacológicas inteiras.
+:::
+
 ### Degrau 5 — difenilpropilaminas: nem anel sobra
 
 ![A metadona e o par que transformou o tratamento da dependência: Vincent Dole e Marie Nyswander, que em 1964 mostraram que uma dose oral diária estável bloqueia a fissura sem produzir euforia.](img/metadona-dole.jpg){#fig-metadona-dole width="85%"}
+
+::: {.brasil}
+**Metadona aqui.** Comercializada como **Metadon** (Cristália), comprimidos de 5 e 10 mg e
+solução oral — **lista A1**. No Brasil ela é usada sobretudo como **analgésico** na dor oncológica
+e na dor neuropática, onde o componente antagonista NMDA ajuda, e muito menos como terapia de
+substituição, que é a aplicação clássica descrita por Dole e Nyswander.
+
+Duas armadilhas que a estrutura explica e que o farmacêutico precisa sinalizar: a **meia-vida de
+15 a 60 h** significa que o estado de equilíbrio só chega entre o terceiro e o quinto dia — é
+nesse intervalo que ocorrem as mortes por titulação apressada; e a razão de conversão com a
+morfina **não é fixa**, cresce com a dose prévia de opioide. E, pelo bloqueio de hERG, vale
+checar o ECG e a lista de medicamentos que também prolongam o QT.
+:::
 
 ```{python}
 #| label: fig-rea-metadona
@@ -672,6 +812,74 @@ rea([
 ![O parentesco estrutural que explica o mecanismo duplo: tramadol e venlafaxina compartilham o esqueleto aril-ciclo-hexil, e os dois dependem da CYP2D6 para gerar o metabólito O-desmetilado.](img/tramadol-venlafaxina.jpg){#fig-tramadol-venlafaxina}
 
 ![O componente monoaminérgico na sinapse: o bloqueio da recaptação de noradrenalina reforça as vias inibitórias descendentes da dor — no tapentadol, sem depender de bioativação.](img/tapentadol-ne.jpg){#fig-tapentadol-ne}
+:::
+
+```{python}
+#| label: fig-tramadol-venla-2d
+#| fig-cap: "O parentesco desenhado. Tramadol e venlafaxina têm o mesmo esqueleto: um anel aromático metoxilado, um ciclo-hexano com hidroxila terciária e uma dimetilaminometila. Os dois são O-desmetilados pela CYP2D6 ao metabólito mais ativo. É por isso que o tramadol carrega as interações de um antidepressivo — e o risco de síndrome serotoninérgica."
+#| echo: false
+serie2d(s("tramadol", "O-desmetiltramadol", "venlafaxina"), referencia=O["tramadol"],
+        largura=300, altura=230)
+```
+
+### Os metabólitos que mudam a conduta {#sec-metabolitos}
+
+Três degraus da escada deixaram o mesmo rastro: um metabólito **N-desmetilado** que não tem a
+atividade opioide do fármaco de origem, mas tem uma toxicidade própria. O prefixo *nor-* na
+nomenclatura significa exatamente isso — a perda de um grupo metila, quase sempre o do nitrogênio
+básico. E como a desmetilação destrói o substituinte que, na @sec-nitrogenio, você viu ser o
+interruptor da eficácia, o que sobra costuma ser uma molécula que *não* age no receptor μ e age em
+outro lugar.
+
+```{python}
+#| label: fig-metabolitos-nor
+#| fig-cap: "Os metabólitos *nor-* e o que cada um faz. Em quatro deles o que se perdeu foi o substituinte do nitrogênio; no O-desmetiltramadol, a metila do éter aromático; e o EDDP não é uma desmetilação, e sim o produto de uma ciclização. Nenhum é detalhe de prova: cada um aparece numa decisão clínica real."
+#| echo: false
+serie2d([("normeperidina", O["normeperidina"]),
+         ("norpropoxifeno", O["norpropoxifeno"]),
+         ("noroxicodona", O["noroxicodona"]),
+         ("EDDP", O["EDDP"]),
+         ("norbuprenorfina", O["norbuprenorfina"]),
+         ("O-desmetiltramadol", O["O-desmetiltramadol"])],
+        por_linha=3, largura=280, altura=220,
+        papeis={"cation": "[NX3;!$(NC=O)]"})
+```
+
+```{python}
+#| label: tbl-metabolitos-nor
+#| echo: false
+rea_tabela([
+ ("**Normeperidina** (meperidina)", "Metade da potência analgésica, mas **duas vezes** o efeito excitatório no SNC; meia-vida de 15–20 h contra 3 h do fármaco", "Mioclonias, tremor e convulsão em uso prolongado ou insuficiência renal — a razão pela qual a meperidina saiu dos protocolos de dor crônica"),
+ ("**Norpropoxifeno** (dextropropoxifeno)", "Bloqueia canais de sódio cardíacos, como um anestésico local; meia-vida de ~36 h", "Arritmia e parada cardíaca refratárias à naloxona em superdose — motivo da retirada mundial entre 2009 e 2011"),
+ ("**Noroxicodona** (oxicodona, via CYP3A4)", "Principal metabólito em massa, mas de baixa afinidade μ; a oximorfona, da CYP2D6, é a minoritária e potente", "Inibidores de CYP3A4 (claritromicina, ritonavir, suco de toranja) desviam a rota e **aumentam** a exposição ao fármaco original"),
+ ("**EDDP** (metadona)", "Ciclização intramolecular, não simples desmetilação: produto **inativo**, sem afinidade por μ", "É o marcador urinário que distingue quem toma metadona de quem adulterou a amostra com o comprimido — a metadona sozinha, sem EDDP, denuncia a fraude"),
+ ("**Norbuprenorfina** (buprenorfina, via CYP3A4)", "Agonista μ **total** de baixa potência, mas com baixa penetração no SNC (substrato da glicoproteína-P)", "Em neonatos e em inibidores de P-gp a barreira falha: é a via pela qual a buprenorfina, teto respiratório e tudo, pode deprimir a respiração"),
+ ("**O-desmetiltramadol** (tramadol, via CYP2D6)", "**200× mais afinidade μ** que o tramadol: é ele que faz a analgesia opioide", "Metabolizador lento não tem analgesia; ultrarrápido tem depressão respiratória — a mesma loteria genética da codeína"),
+])
+```
+
+::: {.toxico}
+**O trecho que vale decorar.** Meperidina, propoxifeno e tramadol compartilham um padrão: o
+problema não está no fármaco, está no **que o fígado faz com ele**. Em todos os três, a toxicidade
+limitante é não opioide (convulsão, arritmia, serotonina) e por isso **não responde à naloxona**.
+Diante de uma superdose de opioide que não melhora com naloxona, a primeira pergunta é qual opioide
+era — e a segunda é qual metabólito está fazendo o estrago.
+:::
+
+::: {.brasil}
+**Codeína e tramadol são os opioides que o balcão realmente vê.** Os dois estão na **lista A2** da
+Portaria 344/98, com uma exceção que define a rotina da farmácia: até **100 mg por unidade
+posológica**, a dispensação se faz com **Receita de Controle Especial** — a branca, em duas vias,
+retida, válida por 30 dias. Acima disso, notificação de receita A (amarela).
+
+É por isso que praticamente todas as apresentações brasileiras ficam abaixo desse limite:
+**Tylex** e **Codaten** (codeína 30 mg, com paracetamol e com diclofenaco), **Tramal** e seus
+genéricos em 50 e 100 mg, gotas a 100 mg/mL. O detalhe de química medicinal vira detalhe de
+balcão: a dose por comprimido foi escolhida tanto pela farmacocinética quanto pelo regulamento.
+
+E a consequência clínica das duas últimas figuras é dispensada junto: **nenhum dos dois analgesia
+sem a CYP2D6**, e os dois somam risco serotoninérgico com os antidepressivos — que o mesmo paciente
+quase sempre usa.
 :::
 
 ::: {.quiz data-resposta="2"}
@@ -716,6 +924,8 @@ escala_log([
 ```
 
 ## Fentanila: por que cem vezes {#sec-fentanila}
+
+<div class="faixa" data-faixa="10" data-min="7"></div>
 
 Esta seção existe porque o capítulo tem duas estruturas do **mesmo receptor, no mesmo estado
 ativo**, diferindo apenas no ligante: 8EF6 com morfina e 8EF5 com fentanila. É a comparação mais
@@ -778,6 +988,8 @@ naloxona de resgate passou a exigir doses repetidas.
 
 ## Orvinóis: a ponte 6,14 e a buprenorfina
 
+<div class="faixa" data-faixa="11" data-min="6"></div>
+
 ![A reação de Diels-Alder que criou a classe: a tebaína (aqui como oripavina) recebe a ponte 6,14, e o substituinte em C-7 projeta um braço para uma região do receptor que nenhum morfinano alcançava.](img/orvinois-diels-alder.jpg){#fig-orvinois-da width="88%"}
 
 Bentley, nos anos 1960, partiu da tebaína e fez uma reação de Diels-Alder: a ponte **6,14-etano**
@@ -815,6 +1027,8 @@ eficácia parcial, é o tempo de residência no receptor.
 :::
 
 ## Antagonistas e o nascimento da ideia de receptor
+
+<div class="faixa" data-faixa="12" data-min="6"></div>
 
 ```{python}
 #| label: fig-rea-antagonistas
@@ -855,7 +1069,9 @@ de ligação saturáveis e estereosseletivos no cérebro. A existência dos rece
 portanto, **deduzida de uma anomalia de REA** antes de ser provada bioquimicamente.
 :::
 
-## PAMORAs: usar a barreira hematoencefálica como filtro de projeto
+## PAMORAs: usar a barreira hematoencefálica como filtro de projeto {#sec-pamoras}
+
+<div class="faixa" data-faixa="13" data-min="7"></div>
 
 A constipação induzida por opioides é mediada pelos mesmos receptores μ, só que nos plexos do tubo
 digestivo. Se o antagonista não puder entrar no cérebro, ele desfaz a constipação sem desfazer a
@@ -891,6 +1107,57 @@ rea([
 ![O alvimopan e sua estrutura zwitteriônica: amina protonada e carboxilato na mesma molécula, o que praticamente zera a absorção.](img/alvimopan.jpg){#fig-alvimopan}
 :::
 
+```{python}
+#| label: fig-pamoras-2d
+#| fig-cap: "Dois PAMORAs ao lado da naltrexona que lhes deu origem. Em verde, o que mudou. A **metilnaltrexona** acrescenta uma metila ao nitrogênio e ganha carga permanente; a **naldemedina** acrescenta um apêndice volumoso com oxadiazol, que soma área polar e a torna substrato da glicoproteína-P. Nos dois, o farmacóforo opioide permanece intacto."
+#| echo: false
+serie2d(s("naltrexona", "metilnaltrexona", "naldemedina"),
+        referencia=O["naltrexona"], por_linha=3, largura=320, altura=270)
+```
+
+```{python}
+#| label: fig-naloxegol
+#| fig-cap: "O naloxegol, desenhado sozinho porque não cabe ao lado dos outros — e esse é exatamente o argumento. A naloxona recebeu uma cadeia de **polietilenoglicol de sete unidades** no oxigênio em C-6: a massa vai a 652 Da e a área polar a cerca de 127 Å². Nenhuma barreira hematoencefálica deixa passar isso."
+#| echo: false
+estrutura2d(O["naloxegol"], "naloxegol", largura=860, altura=260,
+            papeis={"cation": "[NX3;H0;!$(NC=O)]"})
+```
+
+::: {.atomico}
+**Três maneiras de reprovar no exame da barreira.** A barreira hematoencefálica aceita moléculas
+pequenas, pouco polares e neutras. Reprovar de propósito é um exercício de desenho:
+
+- **Carga permanente** (metilnaltrexona): o amônio quaternário nunca é neutro, em nenhum pH. Reprova
+  no requisito da fração não ionizada.
+- **Massa e área polar** (naloxegol): a cadeia de PEG com sete unidades leva a massa para 652 Da e a
+  área polar para ~127 Å². Reprova nos dois critérios da regra de Lipinski que mais pesam na entrada
+  no SNC — e, de quebra, vira substrato da glicoproteína-P.
+- **Despejo ativo** (naldemedina, e também a loperamida): mesmo o que entra é bombeado de volta pela
+  glicoproteína-P do endotélio. Reprova na saída, não na entrada.
+
+Nos três casos o farmacóforo opioide ficou **intacto** — afinidade μ preservada. O que mudou foi
+só o endereço.
+:::
+
+::: {.brasil}
+**O que existe aqui para a constipação induzida por opioides.** O **Relistor** (metilnaltrexona
+subcutânea) é o PAMORA registrado no país; o naloxegol e a naldemedina, que você acabou de ver
+desenhados, têm registro nos Estados Unidos e na Europa, e no Brasil a alternativa oral de mesmo
+efeito acaba sendo o **Targin**, pela naloxona retida na primeira passagem.
+
+Na prática, porém, a maior parte dos pacientes brasileiros recebe **laxante osmótico**
+(polietilenoglicol, lactulose) junto com o opioide, do primeiro dia — e essa é a recomendação
+correta: a constipação por opioide **não desenvolve tolerância**. Diferente da náusea e da
+sedação, que melhoram em alguns dias, ela dura o tratamento inteiro, porque o receptor μ entérico
+continua sendo ativado na mesma intensidade. Prescrever o laxante junto com o opioide, e não
+depois da queixa, é consequência direta da farmacologia.
+
+Dos antagonistas: a **naloxona** injetável é hospitalar (e, nos EUA, já existe o spray nasal, que
+aqui ainda não chegou ao balcão); a **naltrexona** oral de 50 mg (**Revia** e genéricos) é usada
+em dependência de álcool e de opioides, e exige o paciente **já desintoxicado** — dar naltrexona a
+quem ainda tem opioide no receptor precipita abstinência aguda.
+:::
+
 ![Os antidiarreicos opioides: difenoxilato e loperamida. A loperamida é mantida fora do cérebro pela glicoproteína-P — até que doses muito altas saturem o transportador.](img/antidiarreicos-pgp.jpg){#fig-antidiarreicos width="80%"}
 
 ```{python}
@@ -919,6 +1186,8 @@ esterases é da **remifentanila** e explica o fim do efeito, não o início.
 :::
 
 ## Seletividade μ, δ e κ
+
+<div class="faixa" data-faixa="14" data-min="8"></div>
 
 Os três receptores compartilham 49–58 % de identidade de sequência e um sítio ortostérico quase
 idêntico: o Asp3.32, o Trp6.48 e a parede hidrofóbica estão em todos. A seletividade, quando
@@ -960,24 +1229,176 @@ explorador_subtipos([
 ])
 ```
 
-## O futuro: separar a analgesia do que vem junto
+## O futuro: separar a analgesia do que vem junto {#sec-futuro}
 
 O receptor μ sinaliza por dois caminhos. Pela **proteína G~i/o~** vem a analgesia. Pelo
 recrutamento de **β-arrestina 2** vêm, em boa medida, a internalização do receptor, a tolerância e
 parte da depressão respiratória. Um agonista que ativasse apenas o primeiro caminho seria o
 "opioide ideal" — é a hipótese do **agonismo enviesado**.
 
+Essa é a parte do capítulo que mais se perde quando contada só em palavras, então ela está aqui em
+seis quadros. Clique de um em um: o receptor em repouso, o agonista que abre o TM6, a via da
+proteína G, a fosforilação da cauda, a chegada da β-arrestina e, por fim, o que um agonista
+enviesado faria — e o que a crítica diz que ele realmente faz.
+
+```{python}
+#| label: fig-vias-sinalizacao
+#| fig-cap: "As duas vias de sinalização do receptor μ, em seis quadros. Clique em cada etapa: do receptor em repouso até a ressalva sobre o agonismo enviesado."
+#| echo: false
+mecanismo([
+ {"rotulo": "Receptor em repouso", "img": "img/via-1.svg",
+  "texto": "O receptor μ é uma proteína de <b>sete hélices transmembranares</b>. Sem agonista, ele "
+           "oscila entre conformações e a proteína G heterotrimérica (α, β e γ) fica associada à "
+           "face intracelular, com GDP no sítio da subunidade α. A atividade basal existe, mas é baixa.",
+  "eletrons": "nada de química covalente aqui: tudo é interação não covalente e mudança de conformação."},
+ {"rotulo": "O agonista abre o TM6", "img": "img/via-2.svg",
+  "texto": "O agonista ancora o nitrogênio protonado no <b>Asp149 (3.32)</b> e preenche o bolso "
+           "hidrofóbico. O <b>Trp295 (6.48)</b> — o “interruptor” que você viu na @fig-mu-regioes — "
+           "gira, e o TM6 se afasta cerca de 10 Å na face intracelular. É esse afastamento que cria "
+           "a cavidade onde a hélice α5 da proteína G se encaixa.",
+  "eletrons": "a ponte salina N⁺···COO⁻ é a interação que paga o custo de desidratar a amina."},
+ {"rotulo": "Via 1 · proteína G", "img": "img/via-3.svg",
+  "texto": "A proteína G acoplada troca GDP por GTP e se dissocia. A <b>Gα~i~-GTP</b> inibe a "
+           "adenilil-ciclase (menos AMPc, menos PKA) e o dímero <b>Gβγ</b> faz o trabalho elétrico: "
+           "abre canais de potássio GIRK (a célula hiperpolariza) e fecha canais de cálcio "
+           "dependentes de voltagem (menos glutamato e menos substância P na fenda). Neurônio "
+           "hiperpolarizado e com menos neurotransmissor liberado é neurônio que não transmite dor.",
+  "eletrons": "é a mesma via Gi/o do receptor muscarínico M₂ e do α₂-adrenérgico: a classe muda, a química não."},
+ {"rotulo": "A cauda é fosforilada", "img": "img/via-4.svg",
+  "texto": "O receptor ativo não é só um transmissor: é também substrato. As <b>GRK2 e GRK5</b> "
+           "fosforilam serinas e treoninas da cauda C-terminal. Cada fosfato é uma carga negativa "
+           "acrescentada à cauda — e é essa assinatura de cargas que a β-arrestina reconhece.",
+  "eletrons": "transferência do fosfato γ do ATP para o oxigênio da hidroxila de Ser/Thr."},
+ {"rotulo": "Via 2 · β-arrestina 2", "img": "img/via-5.svg",
+  "texto": "A <b>β-arrestina 2</b> se liga à cauda fosforilada e ocupa, estericamente, o mesmo lugar "
+           "da proteína G: o receptor para de sinalizar (<i>dessensibilização</i>). Em seguida ela "
+           "recruta clatrina e o receptor é internalizado. Repetido por dias, esse ciclo é uma das "
+           "explicações clássicas da <b>tolerância</b>. A arrestina também inicia sinalização própria "
+           "(ERK, p38), independente da proteína G.",
+  "eletrons": "interação eletrostática entre os fosfatos da cauda e um sulco básico da arrestina."},
+ {"rotulo": "O agonista enviesado", "img": "img/via-6.svg",
+  "texto": "A hipótese, formulada a partir de camundongos sem β-arrestina 2 (que tinham analgesia "
+           "preservada e menos depressão respiratória): projetar um agonista que estabilize a "
+           "conformação que acopla a proteína G <b>sem</b> favorecer a que recruta a arrestina. "
+           "A oliceridina foi a primeira a chegar ao mercado com esse argumento (2020). "
+           "A ressalva veio depois: parte do que se media como “viés” é indistinguível de "
+           "<b>baixa eficácia intrínseca</b> — e a replicação dos camundongos nocaute não confirmou "
+           "a premissa original.",
+  "eletrons": "“viés” aqui não é química nova: é diferença de população conformacional."},
+])
+```
+
+### A molécula que testou a hipótese
+
+```{python}
+#| label: fig-oliceridina
+#| fig-cap: "A oliceridina (TRV130) ao lado dos dois clássicos. Note o farmacóforo intacto — amina básica, aromático, espaçador — num esqueleto que não é morfinano, não é fenilpiperidina e não é anilidopiperidina: é uma espiro-oxa-espiro[4.5]decano com um tiofeno metoxilado. Foi desenhada em triagem funcional, procurando compostos que ativassem a proteína G com pouco recrutamento de arrestina."
+#| echo: false
+serie2d(s("morfina", "fentanila", "oliceridina"), largura=300, altura=240,
+        papeis={"cation": "[NX3;!$(NC=O)]", "hidrofobico": "c1ccccc1"})
+```
+
+::: {.toxico}
+**O que a oliceridina ensinou — inclusive quando decepcionou.** Aprovada pela FDA em 2020 para dor
+aguda intravenosa em ambiente monitorado, com dose máxima diária fixada em 27 mg justamente por
+causa do prolongamento de QT. Em estudos clínicos a vantagem respiratória sobre a morfina em doses
+equianalgésicas foi modesta, e o comitê consultivo dividiu-se. Dois trabalhos independentes mostraram
+depois que camundongos sem β-arrestina 2 **continuam** deprimindo a respiração com morfina, e que o
+grau de “viés” medido depende fortemente do sistema de ensaio escolhido.
+
+A conclusão útil para quem projeta fármacos não é que a ideia estava errada — é que **eficácia
+intrínseca e viés são difíceis de separar experimentalmente**, e que um parâmetro medido em célula
+recombinante não é uma propriedade intrínseca da molécula. É o mesmo cuidado que vale para um valor
+de IC~50~ ou para uma energia de ligação calculada: o número existe dentro de um modelo.
+:::
+
+### As outras frentes
+
 ![Compostos desenhados para o viés de sinalização: SR-17018 e AT-121, este último um ligante bifuncional μ/NOP.](img/bias-sr17018-at121.jpg){#fig-bias width="85%"}
 
-A história, porém, pede cautela. O oliceridina, primeiro agonista enviesado aprovado (2020),
-mostrou margem de segurança respiratória menor do que a prometida, e trabalhos posteriores com
-camundongos sem β-arrestina 2 questionaram a premissa original. A leitura atual é que boa parte do
-que se atribuía ao viés se explica por **baixa eficácia intrínseca** — ou seja, pelo mesmo princípio
-que já fazia da buprenorfina um fármaco com teto. Outras frentes: ligantes bifuncionais μ/NOP, como
-o **AT-121**, e agonistas que só se ativam em pH ácido (**NFEPP**), para agir no tecido inflamado
-periférico e não no tronco encefálico.
+```{python}
+#| label: fig-nfepp
+#| fig-cap: "O NFEPP: a fentanila com um flúor no C-3 da piperidina. Em verde, a única diferença. O flúor é tão eletronegativo que derruba o p*K*~a~ da amina de ~8,4 para ~6,8 — a molécula praticamente não se protona em pH 7,4, e sem o nitrogênio protonado não há ponte salina com o Asp149. Só no tecido inflamado, onde o pH cai para 5–6, a fração protonada cresce o bastante para ativar o receptor."
+#| echo: false
+rea([
+ {"nome": "fentanila", "smiles": O["fentanila"],
+  "muda": "a referência: p*K*~a~ ≈ 8,4",
+  "efeito": "protonada em qualquer tecido — ativa o receptor no tronco encefálico tanto quanto na periferia inflamada",
+  "adverso": "depressão respiratória, sedação, dependência"},
+ {"nome": "NFEPP", "smiles": O["NFEPP"],
+  "muda": "**um flúor em C-3** da piperidina",
+  "efeito": "p*K*~a~ cai para ≈ 6,8: ativa o receptor μ **seletivamente em pH ácido**, isto é, no tecido inflamado",
+  "adverso": "em modelos animais, analgesia sem depressão respiratória, sem constipação e sem reforço — ainda sem ensaio clínico de fase III"},
+], referencia=O["fentanila"], largura=330, altura=260)
+```
+
+::: {.atomico}
+**Por que um único flúor muda tudo.** O flúor não faz nada no receptor — ele age antes, sobre o
+equilíbrio ácido-base. O efeito indutivo retira densidade eletrônica do nitrogênio vizinho,
+estabilizando a forma neutra e desestabilizando o amônio. A queda de 1,6 unidade de p*K*~a~ muda a
+fração protonada em pH 7,4 de cerca de 90 % para cerca de 20 %; em pH 5,5, inflamado, ela volta a
+subir. É uma **chave química de pH**, e a mesma lógica dos PAMORAs — usar físico-química, não
+seletividade de receptor, para escolher onde o fármaco age.
+:::
+
+Outras frentes que valem acompanhar: ligantes **bifuncionais μ/NOP** como o AT-121, que ativa o
+receptor de nociceptina ao mesmo tempo que o μ (em primatas, analgesia sem reforço e sem depressão
+respiratória); agonistas **κ periféricos**, como a difelicefalina, que não atravessam a barreira e
+por isso não produzem disforia; e a **nalfurafina**, agonista κ aprovada no Japão para o prurido
+urêmico, que mostra que o κ ainda serve para alguma coisa quando o alvo não é a dor.
+
+```{python}
+#| label: fig-futuro-estruturas
+#| fig-cap: "As três moléculas desta seção, lado a lado. Três esqueletos muito diferentes — um espiro-éter, um morfinano e uma anilidopiperidina — todos obedecendo ao mesmo farmacóforo: amina básica, aromático e espaçador na distância certa. A diferença entre elas não está no que ligam, e sim em **como** ligam e **onde**."
+#| echo: false
+serie2d(s("oliceridina", "nalfurafina", "NFEPP"), por_linha=2,
+        largura=400, altura=300, papeis={"cation": "[NX3;!$(NC=O)]"})
+```
 
 ## As sete alavancas deste capítulo
+
+<div class="faixa" data-faixa="15" data-min="6"></div>
+
+Sete decisões de desenho percorreram o capítulo inteiro. Cada uma está aqui com a molécula que
+melhor a representa e com o caminho de volta para a seção onde ela apareceu — clique no ↩ para
+rever o argumento completo.
+
+```{python}
+#| label: fig-alavancas
+#| fig-cap: "As sete alavancas, cada uma na molécula que a exemplifica. Em cada painel, o link ↩ devolve você à seção onde a alavanca foi desenvolvida."
+#| echo: false
+rea([
+ {"nome": "1 · codeína", "smiles": O["codeína"],
+  "muda": "**o fenol em C-3**: livre, metilado ou acetilado  [rever a REA das posições 3 e 6](#sec-rea36)",
+  "efeito": "livre = afinidade máxima; metilado = afinidade ~200× menor e dependência da CYP2D6",
+  "adverso": "analgesia refém do genótipo: metabolizador lento não analgesia, ultrarrápido faz overdose"},
+ {"nome": "2 · heroína", "smiles": O["heroína"],
+  "muda": "**acetilar as hidroxilas**: logP ↑, nada muda no alvo  [rever](#sec-rea36)",
+  "efeito": "não muda a afinidade — muda a **velocidade** de entrada no SNC",
+  "adverso": "é a derivada, não o valor, que produz o *rush*: heroína, oxicodona triturada, fentanila inalada"},
+ {"nome": "3 · oximorfona", "smiles": O["oximorfona"],
+  "muda": "**6-cetona + 14-OH** sobre o fenol livre  [rever a família da tebaína](#sec-rea36)",
+  "efeito": "afinidade e eficácia ↑: 10× a morfina",
+  "adverso": "dose equianalgésica em volume mínimo — o erro de diluição vira overdose"},
+ {"nome": "4 · naloxona", "smiles": O["naloxona"],
+  "muda": "**o substituinte do nitrogênio**: metil → alil  [rever o nitrogênio como interruptor](#sec-nitrogenio)",
+  "efeito": "a afinidade permanece; a **eficácia** vai a zero: agonista vira antagonista",
+  "adverso": "é a alavanca que dá o antídoto (naloxona) e o fármaco de manutenção (buprenorfina)"},
+ {"nome": "5 · metadona", "smiles": O["metadona"],
+  "muda": "**remover anéis** até a cadeia acíclica  [rever a escada da simplificação](#sec-escada)",
+  "efeito": "o farmacóforo sobrevive; lipofilia e biodisponibilidade oral melhoram",
+  "adverso": "cada degrau traz um alvo novo fora do receptor: NMDA, hERG, recaptação de monoaminas"},
+ {"nome": "6 · fentanila", "smiles": O["fentanila"],
+  "muda": "**a cauda que alcança o bolso TM2/TM3**  [rever por que cem vezes](#sec-fentanila)",
+  "efeito": "potência ↑ 10–100×: 17 resíduos a menos de 4,5 Å, contra 12 da morfina",
+  "adverso": "dose em microgramas: fora do ambiente hospitalar, a margem de erro é quase nula"},
+ {"nome": "7 · metilnaltrexona", "smiles": O["metilnaltrexona"],
+  "muda": "**carga permanente** (ou zwitteriônica)  [rever os PAMORAs](#sec-pamoras)",
+  "efeito": "exclui a molécula do SNC sem tocar na afinidade μ",
+  "adverso": "trata a constipação sem desfazer a analgesia — o alvo certo, no lugar certo"},
+], papeis={"cation": "[$([NX3;H0;!$(NC=O)]),$([N+])]"},
+   por_linha=3, largura=320, altura=330)
+```
 
 ```{python}
 #| label: tbl-alavancas
